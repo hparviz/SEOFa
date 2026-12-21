@@ -36,5 +36,24 @@ check( M.canonicalize( 'متن بی‌ربط', 'ترازو' ) === 'متن بی�
 check( M.canonicalize( null, 'ترازو' ) === null, 'null text passes through' );
 check( M.canonicalize( 'ترازو', '' ) === 'ترازو', 'empty keyphrase passes through' );
 
+// F4 writing checker.
+const Wr = require( path.join( __dirname, '../../SEOFa/assets/js/seofa-writing.js' ) );
+for ( const [ input, expected ] of require( '../fixtures/writing.json' ).cases ) {
+	const got = Wr.fixAll( input );
+	check( got === expected, `fixAll(${ JSON.stringify( input ) }) = ${ JSON.stringify( got ) }, want ${ JSON.stringify( expected ) }` );
+	if ( input === expected ) {
+		const n = Wr.suggest( input ).length;
+		check( n === 0, `suggest(${ JSON.stringify( input ) }) gave ${ n } suggestions, want none` );
+	}
+	// Applying one suggestion at a time, from a fresh check each time, must end in the same text.
+	let text = input;
+	for ( let i = 0, s; i < 50 && ( s = Wr.suggest( text ) ).length; i++ ) {
+		text = Wr.apply( text, s[ 0 ].edits );
+	}
+	check( text === expected, `one-by-one(${ JSON.stringify( input ) }) = ${ JSON.stringify( text ) }` );
+}
+const sug = Wr.suggest( 'این کار انجام می شود و تمام' );
+check( sug.length === 1 && sug[ 0 ].rule === 'mi' && sug[ 0 ].before.includes( 'می شود' ) && sug[ 0 ].after.includes( 'می\u200cشود' ), 'suggestion has rule, before and after' );
+
 console.log( `${ total - failed }/${ total } passed` );
 process.exit( failed ? 1 : 0 );

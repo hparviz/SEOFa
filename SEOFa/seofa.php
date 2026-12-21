@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       SEOfa
  * Plugin URI:        https://github.com/hparviz/SEOFa
- * Description:       Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, and a site search that finds Persian words in every spelling.
- * Version:           0.2.1
+ * Description:       Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker.
+ * Version:           0.3.0
  * Requires at least: 6.8
  * Requires PHP:      7.4
  * Author:            Hamid Parviz
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SEOFA_VERSION', '0.2.1' );
+define( 'SEOFA_VERSION', '0.3.0' );
 define( 'SEOFA_FILE', __FILE__ );
 define( 'SEOFA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SEOFA_URL', plugin_dir_url( __FILE__ ) );
@@ -25,6 +25,7 @@ require_once SEOFA_DIR . 'includes/class-normalizer.php';
 require_once SEOFA_DIR . 'includes/class-slugs.php';
 require_once SEOFA_DIR . 'includes/class-editor-analysis.php';
 require_once SEOFA_DIR . 'includes/class-search.php';
+require_once SEOFA_DIR . 'includes/class-writing.php';
 
 add_action(
 	'plugins_loaded',
@@ -32,5 +33,6 @@ add_action(
 		( new SEOfa\Slugs() )->register();
 		( new SEOfa\Editor_Analysis() )->register();
 		( new SEOfa\Search() )->register();
+		( new SEOfa\Writing() )->register();
 	}
 );

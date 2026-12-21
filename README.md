@@ -2,7 +2,7 @@
 
 # SEOfa · سئوفا
 
-افزونه وردپرس سئوفا به **رنک‌مث** و **یوست** فارسی یاد می‌دهد. با «ي» و «ك» عربی، نیم‌فاصله، جمع و کسره اضافه کنار می‌آید، برای نوشته‌های فارسی نامک تمیز می‌سازد و **جستجوی سایت و فروشگاه** را برای فارسی درست می‌کند. سئوفا جایگزین افزونه سئو نیست؛ کنار آن نصب می‌شود.
+افزونه وردپرس سئوفا به **رنک‌مث** و **یوست** فارسی یاد می‌دهد. با «ي» و «ك» عربی، نیم‌فاصله، جمع و کسره اضافه کنار می‌آید، برای نوشته‌های فارسی نامک تمیز می‌سازد **جستجوی سایت و فروشگاه** را برای فارسی درست می‌کند و در ویرایشگر **نیم‌فاصله و نگارش** را بررسی می‌کند. سئوفا جایگزین افزونه سئو نیست؛ کنار آن نصب می‌شود.
 
 [![Latest release](https://img.shields.io/github/v/release/hparviz/SEOFa?label=release&color=2563eb&logo=github&logoColor=white&cacheSeconds=300)](https://github.com/hparviz/SEOFa/releases/latest)
 ![WordPress 6.8+](https://img.shields.io/badge/WordPress-6.8%2B-21759b?logo=wordpress&logoColor=white)
@@ -20,7 +20,8 @@
 - [۲. عبارت کلیدی در رنک‌مث و یوست](#۲-عبارت-کلیدی-در-رنک%E2%80%8Cمث-و-یوست)
 - [۳. نامک فارسی](#۳-نامک-فارسی)
 - [۴. جستجوی فارسی سایت و فروشگاه](#۴-جستجوی-فارسی-سایت-و-فروشگاه)
-- [۵. محدودیت‌ها](#۵-محدودیت%E2%80%8Cها)
+- [۵. بررسی نیم‌فاصله و نگارش](#۵-بررسی-نیم%E2%80%8Cفاصله-و-نگارش)
+- [۶. محدودیت‌ها](#۶-محدودیت%E2%80%8Cها)
 - [سؤالات رایج](#سؤالات-رایج)
 - [برای توسعه‌دهندگان](#برای-توسعه%E2%80%8Cدهندگان)
 - [سازنده](#سازنده)
@@ -40,7 +41,7 @@
 
 نتیجه در عمل: در تست ما **یک «ي» عربی** امتیاز رنک‌مث یک نوشته کاملاً بهینه را از **۶۴ به ۴** رساند و یوست عبارت کلیدی را اصلاً پیدا نکرد. در جستجوی فروشگاه هم مشتری «کتاب» می‌نویسد و محصولی که «كتاب» ثبت شده پیدا نمی‌شود.
 
-سئوفا هر دو طرف مقایسه را به یک شکل استاندارد تبدیل می‌کند. **متن نوشته‌ها هیچ‌وقت تغییر نمی‌کند.**
+سئوفا هر دو طرف مقایسه را به یک شکل استاندارد تبدیل می‌کند. **متن نوشته‌ها خودبه‌خود تغییر نمی‌کند**؛ فقط بررسی نگارش پیشنهاد اصلاح می‌دهد و با تأیید شما اعمال می‌کند.
 
 ---
 
@@ -113,7 +114,25 @@
 
 ---
 
-## ۵. محدودیت‌ها
+## ۵. بررسی نیم‌فاصله و نگارش
+
+در ویرایشگر بلوکی، در نوار کناری «نوشته»، بخش **Persian writing (SEOfa)** اشتباه‌های رایج نگارش فارسی را در عنوان و متن پیدا می‌کند و هر کدام را با متن قبل و بعد از اصلاح نشان می‌دهد:
+
+| قبل | بعد | قاعده |
+|---|---|---|
+| می شود، نمی داند | می‌شود، نمی‌داند | نیم‌فاصله بعد از «می» و «نمی» |
+| کتاب ها، بزرگ ترین | کتاب‌ها، بزرگ‌ترین | نیم‌فاصله قبل از «ها» و «ترین» |
+| كتاب، علي | کتاب، علی | «ي» و «ك» عربی |
+| سلام ، خوبی ؟ | سلام، خوبی؟ | فاصله قبل و بعد از علائم |
+| "خوب" | «خوب» | گیومه فارسی |
+
+- تا روی «Fix» یا «Fix all» نزنید، چیزی تغییر نمی‌کند؛ «Ignore» پیشنهاد را کنار می‌گذارد و هر اصلاح با «واگرد» ویرایشگر برمی‌گردد.
+- بلوک کد، پیوندها و HTML دست نمی‌خورند.
+- برای کم کردن پیشنهاد غلط، قواعد محافظه‌کارانه‌اند: مثلاً «میز» و «میوه» یا «ها ها» پیشنهادی نمی‌گیرند.
+
+---
+
+## ۶. محدودیت‌ها
 
 - تحلیل عبارت کلیدی فعلاً فقط در **ویرایشگر بلوکی** کار می‌کند؛ ویرایشگر کلاسیک، المنتور و صفحه دسته‌ها در برنامه است.
 - یوست بررسی «عبارت کلیدی در نامک» را در یک پردازش جداگانه انجام می‌دهد که سئوفا به آن دسترسی ندارد؛ این یک مورد نارنجی می‌ماند.
@@ -127,7 +146,7 @@
 <details>
 <summary><b>آیا سئوفا متن نوشته‌های من را تغییر می‌دهد؟</b></summary>
 
-خیر. تحلیل عبارت کلیدی روی نسخه‌ای از متن در حافظه مرورگر انجام می‌شود و جستجو فقط کوئری پایگاه داده را تغییر می‌دهد. چیزی در نوشته‌ها ذخیره نمی‌شود.
+نه خودبه‌خود. تحلیل عبارت کلیدی روی نسخه‌ای از متن در حافظه مرورگر انجام می‌شود و جستجو فقط کوئری پایگاه داده را تغییر می‌دهد. بررسی نگارش فقط وقتی متن را عوض می‌کند که خودتان «Fix» را بزنید، و با «واگرد» برمی‌گردد.
 </details>
 
 <details>
@@ -166,6 +185,7 @@
 add_filter( 'seofa_analysis_enabled', '__return_false' ); // keyphrase matching in Rank Math / Yoast
 add_filter( 'seofa_slugs_enabled', '__return_false' );    // Persian-friendly slugs
 add_filter( 'seofa_search_enabled', '__return_false' );   // Persian site search
+add_filter( 'seofa_writing_enabled', '__return_false' );  // writing checker panel
 add_filter( 'seofa_search_query', function ( $rewrite, $query ) { return $rewrite; }, 10, 2 ); // per query
 ```
 
@@ -179,8 +199,8 @@ add_filter( 'seofa_search_query', function ( $rewrite, $query ) { return $rewrit
 SEOFa/                 the plugin (what seofa.zip contains, as the folder seofa/)
   seofa.php
   readme.txt           WordPress.org readme
-  includes/            Normalizer, Slugs, Editor_Analysis, Search
-  assets/js/           matcher + Rank Math / Yoast integration
+  includes/            Normalizer, Slugs, Editor_Analysis, Search, Writing
+  assets/js/           matcher + Rank Math / Yoast integration, writing checker + panel
 tests/                 JS and PHP unit tests, shared fixtures, end-to-end tests
 spike/                 feasibility spike and its report
 docs/PRD.md            product document (Persian)
@@ -195,7 +215,7 @@ bin/build.sh           builds seofa.zip in the root (not in git; also on Release
 <div dir="ltr">
 
 ```bash
-node tests/js/run.js        # matcher unit tests
+node tests/js/run.js        # matcher and writing checker unit tests
 php tests/php/run.php       # normalizer, slug and search unit tests
 composer install && vendor/bin/phpcs
 ```
@@ -204,7 +224,7 @@ composer install && vendor/bin/phpcs
 
 - با هر push و PR، GitHub Actions بررسی سینتکس PHP (۷.۴ تا ۸.۴)، تست‌های واحد، استاندارد کدنویسی وردپرس، Plugin Check وردپرس‌دات‌اورگ و تست‌های سرتاسری جستجو و نامک روی وردپرس واقعی با MySQL را اجرا می‌کند.
 - همین تست‌های سرتاسری با `tests/e2e/blueprint.json` روی WordPress Playground (SQLite) هم اجرا می‌شوند.
-- انتشار: با push یک تگ مثل `v0.2.0`، نسخه افزونه با تگ چک می‌شود و `seofa.zip` در Release همان تگ منتشر می‌شود. ساخت محلی: `bash bin/build.sh`
+- انتشار: با push یک تگ مثل `v0.3.0`، نسخه افزونه با تگ چک می‌شود و `seofa.zip` در Release همان تگ منتشر می‌شود. ساخت محلی: `bash bin/build.sh`
 - سند محصول (PRD): [docs/PRD.md](docs/PRD.md)
 
 ---

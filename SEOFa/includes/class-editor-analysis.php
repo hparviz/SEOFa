@@ -75,14 +75,14 @@ final class Editor_Analysis {
 			'seofa-matcher',
 			SEOFA_URL . 'assets/js/seofa-matcher.js',
 			array(),
-			$this->asset_version( 'assets/js/seofa-matcher.js' ),
+			self::asset_version( 'assets/js/seofa-matcher.js' ),
 			true
 		);
 		wp_enqueue_script(
 			'seofa-editor-analysis',
 			SEOFA_URL . 'assets/js/seofa-editor-analysis.js',
 			array( 'seofa-matcher', 'wp-hooks', 'wp-data' ),
-			$this->asset_version( 'assets/js/seofa-editor-analysis.js' ),
+			self::asset_version( 'assets/js/seofa-editor-analysis.js' ),
 			true
 		);
 	}
@@ -93,7 +93,7 @@ final class Editor_Analysis {
 	 * @param string $relative Path relative to the plugin directory.
 	 * @return string
 	 */
-	private function asset_version( $relative ) {
+	public static function asset_version( $relative ) {
 		$path = SEOFA_DIR . $relative;
 		return file_exists( $path ) ? SEOFA_VERSION . '.' . filemtime( $path ) : SEOFA_VERSION;
 	}

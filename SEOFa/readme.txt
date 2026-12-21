@@ -4,11 +4,11 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Makes Rank Math and Yoast SEO understand Persian (Farsi) keyphrases, gives Persian posts clean slugs, and fixes the site search for Persian.
+Makes Rank Math and Yoast SEO understand Persian (Farsi) keyphrases, fixes the site search for Persian, and checks Persian writing in the editor.
 
 == Description ==
 
@@ -48,6 +48,18 @@ The search box of your site, the WooCommerce product search and the admin post l
 
 Searches in English or other languages are not touched. No index table is created: the comparison is done in the database query itself.
 
+= Persian writing checker =
+
+A "Persian writing (SEOfa)" panel in the block editor sidebar lists common writing mistakes in the title and the text, each with the text before and after the fix:
+
+* a space instead of a zero-width non-joiner after «می» and «نمی»: «می شود» → «می‌شود»,
+* a space instead of a zero-width non-joiner before «ها» and «ترین»: «کتاب ها» → «کتاب‌ها», «بزرگ ترین» → «بزرگ‌ترین»,
+* Arabic «ي» and «ك»: «كتاب» → «کتاب»,
+* a space before «،», «؛», «؟», «.» or a missing space after them,
+* straight quotes around Persian text: "سلام" → «سلام».
+
+Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, links and HTML are never touched, and every fix can be undone with the editor's Undo.
+
 = Privacy =
 
 SEOfa makes no external requests, stores no data and adds no database tables.
@@ -59,7 +71,7 @@ SEOfa makes no external requests, stores no data and adds no database tables.
 * Site search: WordPress search and WooCommerce product search (any theme that uses the standard search).
 * MySQL, MariaDB and SQLite.
 
-Classic editor, Elementor, category pages and a typography checker are planned.
+Classic editor, Elementor and category pages are planned.
 
 Development happens on [GitHub](https://github.com/hparviz/SEOFa).
 
@@ -81,6 +93,12 @@ Development happens on [GitHub](https://github.com/hparviz/SEOFa).
 
 Publish a new post with a Persian title such as «لپ‌تاپ استوک». The slug becomes «لپ-تاپ-استوک». If you type a slug yourself, the same rules apply to it.
 
+= Writing checker =
+
+1. Open a post in the block editor and open the "Persian writing (SEOfa)" panel in the Post sidebar.
+2. Read each suggestion and click "Fix", "Ignore", or "Fix all".
+3. Save the post as usual.
+
 = Site search =
 
 Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ» or «كتاب»: posts and products written «لپ‌تاپ» or «کتاب» are found.
@@ -89,7 +107,7 @@ Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ�
 
 = Does SEOfa change my content? =
 
-No. It only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse while you edit.
+Not on its own. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all", and you can undo it.
 
 = Will my existing URLs change? =
 
@@ -97,7 +115,7 @@ No. SEOfa never touches a slug that is already saved.
 
 = Can I turn the features off? =
 
-Yes, with filters: `add_filter( 'seofa_slugs_enabled', '__return_false' );`, `add_filter( 'seofa_analysis_enabled', '__return_false' );` and `add_filter( 'seofa_search_enabled', '__return_false' );`. The filter `seofa_search_query` ( $rewrite, $query ) turns the search off for a single query.
+Yes, with filters: `add_filter( 'seofa_slugs_enabled', '__return_false' );`, `add_filter( 'seofa_analysis_enabled', '__return_false' );`, `add_filter( 'seofa_search_enabled', '__return_false' );` and `add_filter( 'seofa_writing_enabled', '__return_false' );`. The filter `seofa_search_query` ( $rewrite, $query ) turns the search off for a single query.
 
 = Does the search slow down my site? =
 
@@ -108,6 +126,9 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.3.0 =
+* New: Persian writing checker in the block editor: zero-width non-joiner after «می» and before «ها», Arabic letters, punctuation spacing and Persian quotation marks. Suggestions only; nothing changes until you click Fix.
 
 = 0.2.1 =
 * Code hardening: every value in the search query goes through $wpdb->prepare(), and typed slugs are sanitized before use.
