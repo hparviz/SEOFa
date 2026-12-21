@@ -1,0 +1,70 @@
+{
+	"_comment": "tests/php/run.php: Normalizer::search_key(input) and search_stem(search_key(input)).",
+	"cases": [
+		{
+			"input": "ترازو دیجیتال",
+			"search_key": "ترازودیجیتال",
+			"search_stem": "ترازودیجیتال"
+		},
+		{
+			"input": "كتاب",
+			"search_key": "کتاب",
+			"search_stem": "کتاب"
+		},
+		{
+			"input": "ديجيتال",
+			"search_key": "دیجیتال",
+			"search_stem": "دیجیتال"
+		},
+		{
+			"input": "لپ‌تاپ",
+			"search_key": "لپتاپ",
+			"search_stem": "لپتاپ"
+		},
+		{
+			"input": "لپتاپ",
+			"search_key": "لپتاپ",
+			"search_stem": "لپتاپ"
+		},
+		{
+			"input": "ترازوهای",
+			"search_key": "ترازوهای",
+			"search_stem": "ترازو"
+		},
+		{
+			"input": "ترازو‌ها",
+			"search_key": "ترازوها",
+			"search_stem": "ترازو"
+		},
+		{
+			"input": "ترازوی",
+			"search_key": "ترازوی",
+			"search_stem": "ترازو"
+		},
+		{
+			"input": "کالاهایی",
+			"search_key": "کالاهایی",
+			"search_stem": "کالا"
+		},
+		{
+			"input": "مثلاً",
+			"search_key": "مثلا",
+			"search_stem": "مثلا"
+		},
+		{
+			"input": "تنها",
+			"search_key": "تنها",
+			"search_stem": "تنها"
+		},
+		{
+			"input": "کتابی",
+			"search_key": "کتابی",
+			"search_stem": "کتابی"
+		},
+		{
+			"input": "laptop",
+			"search_key": "laptop",
+			"search_stem": "laptop"
+		}
+	]
+}

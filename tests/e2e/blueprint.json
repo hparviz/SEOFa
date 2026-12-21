@@ -9,7 +9,7 @@
 		{ "step": "activatePlugin", "pluginPath": "seofa/seofa.php" },
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/plugins/seofa/spike/fixtures/setup.php'; $seofa_results_file = '/results/slugs.json'; require '/wordpress/wp-content/plugins/seofa/tests/e2e/slugs.php';"
+			"code": "<?php require '/wordpress/wp-load.php'; require '/repo/spike/fixtures/setup.php'; $seofa_results_file = '/results/e2e.json'; require '/repo/tests/e2e/run.php';"
 		}
 	]
 }
