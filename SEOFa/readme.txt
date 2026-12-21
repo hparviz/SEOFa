@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,28 @@ Classic editor, Elementor, category pages and a typography checker are planned.
 
 Development happens on [GitHub](https://github.com/hparviz/SEOFa).
 
+== Installation ==
+
+1. In your WordPress admin, go to Plugins > Add New Plugin, search for "SEOfa" and click Install Now. Or upload the `seofa.zip` file under Plugins > Add New Plugin > Upload Plugin.
+2. Activate SEOfa.
+3. That is all. SEOfa has no settings page: every feature works as soon as the plugin is active.
+
+== How to use ==
+
+= Keyphrase matching =
+
+1. Install and activate Rank Math SEO or Yoast SEO, if you have not already.
+2. Open a post in the block editor and enter a Persian focus keyphrase in the Rank Math or Yoast SEO panel as usual.
+3. The content analysis now counts every spelling of the keyphrase. For example, the keyphrase «ترازو دیجیتال» is found in a text that says «ترازوي ديجيتال» or «ترازوهای دیجیتال».
+
+= Slugs =
+
+Publish a new post with a Persian title such as «لپ‌تاپ استوک». The slug becomes «لپ-تاپ-استوک». If you type a slug yourself, the same rules apply to it.
+
+= Site search =
+
+Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ» or «كتاب»: posts and products written «لپ‌تاپ» or «کتاب» are found.
+
 == Frequently Asked Questions ==
 
 = Does SEOfa change my content? =
@@ -87,9 +109,12 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 
 == Changelog ==
 
+= 0.2.1 =
+* Code hardening: every value in the search query goes through $wpdb->prepare(), and typed slugs are sanitized before use.
+* Readme: installation and how-to-use sections.
+
 = 0.2.0 =
 * New: Persian site search. Arabic/Persian letters, ZWNJ, space or joined words, plurals, ezafe and diacritics all find the same posts and products.
-* The plugin now lives in the seofa/ folder of the repository; the release zip is built by bin/build.sh.
 
 = 0.1.0 =
 * First release: Persian keyphrase matching for Rank Math and Yoast SEO in the block editor, and Persian-friendly slugs for new posts.
