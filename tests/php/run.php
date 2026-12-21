@@ -6,7 +6,7 @@
  */
 
 define( 'ABSPATH', __DIR__ . '/' );
-require __DIR__ . '/../../seofa/includes/class-normalizer.php';
+require __DIR__ . '/../../seofa/SEOFa/includes/class-normalizer.php';
 
 use SEOfa\Normalizer;
 

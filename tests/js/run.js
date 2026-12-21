@@ -1,8 +1,8 @@
-/* Run: node tests/js/run.js — unit tests for seofa/assets/js/seofa-matcher.js. */
+/* Run: node tests/js/run.js — unit tests for seofa/SEOFa/assets/js/seofa-matcher.js. */
 'use strict';
 
 const path = require( 'path' );
-const M = require( path.join( __dirname, '../../seofa/assets/js/seofa-matcher.js' ) );
+const M = require( path.join( __dirname, '../../seofa/SEOFa/assets/js/seofa-matcher.js' ) );
 const normalizeCases = require( '../fixtures/normalize.json' ).cases;
 const matcherCases = require( '../fixtures/matcher.json' ).cases;
 

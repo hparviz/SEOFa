@@ -171,20 +171,21 @@ add_filter( 'seofa_search_query', function ( $rewrite, $query ) { return $rewrit
 
 </div>
 
-ساختار مخزن: خود افزونه در پوشه `seofa/` است و بقیه فایل‌ها (مستندات، تست‌ها، اسپایک و CI) در ریشه مخزن:
+ساختار مخزن: خود افزونه و فایل زیپ آن در پوشه `seofa/SEOFa/` هستند و بقیه فایل‌ها (مستندات، تست‌ها، اسپایک و CI) در ریشه مخزن:
 
 <div dir="ltr">
 
 ```text
-seofa/                 the plugin (this folder is what seofa.zip contains)
+seofa/SEOFa/           the plugin (what seofa.zip contains, as the folder seofa/)
   seofa.php
   readme.txt           WordPress.org readme
   includes/            Normalizer, Slugs, Editor_Analysis, Search
   assets/js/           matcher + Rank Math / Yoast integration
+  seofa.zip            built by bin/build.sh (not in git; also on Releases)
 tests/                 JS and PHP unit tests, shared fixtures, end-to-end tests
 spike/                 feasibility spike and its report
 docs/PRD.md            product document (Persian)
-bin/build.sh           builds dist/seofa.zip
+bin/build.sh           builds seofa/SEOFa/seofa.zip
 .github/workflows/     CI and release
 ```
 

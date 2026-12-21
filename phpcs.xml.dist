@@ -6,7 +6,7 @@
 	<exclude-pattern>/spike/*</exclude-pattern>
 	<exclude-pattern>/build/*</exclude-pattern>
 	<exclude-pattern>/tests/*</exclude-pattern>
-	<exclude-pattern>/seofa/assets/*</exclude-pattern>
+	<exclude-pattern>/seofa/SEOFa/assets/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg value="s"/>
@@ -25,8 +25,8 @@
 		</properties>
 	</rule>
 
-	<!-- Class files use the class-*.php naming WordPress expects; the main file is seofa/seofa.php. -->
+	<!-- Class files use the class-*.php naming WordPress expects; the main file is seofa/SEOFa/seofa.php. -->
 	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
-		<exclude-pattern>/seofa/includes/*</exclude-pattern>
+		<exclude-pattern>/seofa/SEOFa/includes/*</exclude-pattern>
 	</rule>
 </ruleset>

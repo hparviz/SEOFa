@@ -56,7 +56,7 @@ jobs:
       - name: Build the release zip
         run: |
           bash bin/build.sh
-          mkdir -p build && unzip -q dist/seofa.zip -d build
+          mkdir -p build && unzip -q seofa/SEOFa/seofa.zip -d build
       - uses: wordpress/plugin-check-action@v1
         with:
           build-dir: build/seofa
@@ -86,7 +86,7 @@ jobs:
           wp core download --quiet
           wp config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1 --dbcharset=utf8mb4
           wp core install --url=http://localhost --title=SEOfa --admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email
-          ln -s "$GITHUB_WORKSPACE/seofa" wp-content/plugins/seofa
+          ln -s "$GITHUB_WORKSPACE/seofa/SEOFa" wp-content/plugins/seofa
           wp plugin activate seofa
       - name: Search and slug tests
         working-directory: /tmp/wp
