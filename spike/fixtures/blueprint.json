@@ -1,0 +1,14 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/edit.php",
+	"steps": [
+		{ "step": "login", "username": "admin" },
+		{ "step": "setSiteLanguage", "language": "fa_IR" },
+		{ "step": "activatePlugin", "pluginPath": "seo-by-rank-math/rank-math.php" },
+		{ "step": "activatePlugin", "pluginPath": "wordpress-seo/wp-seo.php" },
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require '/spike/fixtures/setup.php';"
+		}
+	]
+}

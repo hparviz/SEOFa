@@ -1,0 +1,14 @@
+/.git
+/.github
+/docs
+/spike
+/tests
+/node_modules
+/vendor
+.gitignore
+.distignore
+README.md
+composer.json
+composer.lock
+package.json
+phpcs.xml.dist

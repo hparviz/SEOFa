@@ -1,0 +1,14 @@
+{
+	"_comment": "Shared by tests/js/run.js (SEOfaMatcher.normalize) and tests/php/run.php (SEOfa\\Normalizer). input -> normalize, slug_source.",
+	"cases": [
+		{ "input": "ترازو دیجیتال", "normalize": "ترازو دیجیتال", "slug_source": "ترازو دیجیتال" },
+		{ "input": "ترازو ديجيتال", "normalize": "ترازو دیجیتال", "slug_source": "ترازو دیجیتال" },
+		{ "input": "كتاب", "normalize": "کتاب", "slug_source": "کتاب" },
+		{ "input": "مصطفى", "normalize": "مصطفی", "slug_source": "مصطفی" },
+		{ "input": "كِتابُ", "normalize": "کتاب", "slug_source": "کتاب" },
+		{ "input": "خـــوب", "normalize": "خوب", "slug_source": "خوب" },
+		{ "input": "لپ‌تاپ استوک", "normalize": "لپ‌تاپ استوک", "slug_source": "لپ-تاپ استوک" },
+		{ "input": "Laptop 2026", "normalize": "Laptop 2026", "slug_source": "Laptop 2026" },
+		{ "input": "", "normalize": "", "slug_source": "" }
+	]
+}
