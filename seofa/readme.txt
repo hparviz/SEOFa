@@ -1,14 +1,14 @@
 === SEOfa ===
 Contributors: hparviz
-Tags: persian, farsi, seo, slug, rtl
+Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Makes Rank Math and Yoast SEO understand Persian (Farsi) keyphrases, and gives Persian posts clean slugs.
+Makes Rank Math and Yoast SEO understand Persian (Farsi) keyphrases, gives Persian posts clean slugs, and fixes the site search for Persian.
 
 == Description ==
 
@@ -20,6 +20,8 @@ Rank Math and Yoast SEO match the focus keyphrase letter by letter. Persian text
 * diacritics and tatweel.
 
 In our tests a single Arabic «ي» dropped the Rank Math score of a well-optimised post from 64 to 4, and Yoast SEO did not find the keyphrase at all.
+
+The WordPress site search (and the WooCommerce product search) has the same problem: a visitor who types «کتاب» does not find a product written «كتاب», and «لپتاپ» does not find «لپ‌تاپ».
 
 SEOfa runs next to Rank Math or Yoast SEO (it does not replace them) and fixes this:
 
@@ -35,6 +37,17 @@ WordPress deletes the ZWNJ when it builds a slug, so «لپ‌تاپ استوک�
 
 **Slugs that are already saved are never changed.** Only a slug created on first publish, or one you type yourself, is affected.
 
+= Persian site search =
+
+The search box of your site, the WooCommerce product search and the admin post lists find every spelling of a Persian word:
+
+* «کتاب» and «كتاب», «دیجیتال» and «ديجيتال»,
+* «لپ‌تاپ», «لپ تاپ» and «لپتاپ»,
+* «ترازوهای» and «ترازوی» also find «ترازو»,
+* «مثلا» finds «مثلاً».
+
+Searches in English or other languages are not touched. No index table is created: the comparison is done in the database query itself.
+
 = Privacy =
 
 SEOfa makes no external requests, stores no data and adds no database tables.
@@ -43,10 +56,12 @@ SEOfa makes no external requests, stores no data and adds no database tables.
 
 * Block editor (Gutenberg).
 * Rank Math SEO (free) and Yoast SEO (free). Either one, or both.
+* Site search: WordPress search and WooCommerce product search (any theme that uses the standard search).
+* MySQL, MariaDB and SQLite.
 
-Classic editor, Elementor, category pages and on-site search are planned.
+Classic editor, Elementor, category pages and a typography checker are planned.
 
-Development happens on [GitHub](https://github.com/hparviz/seofa).
+Development happens on [GitHub](https://github.com/hparviz/SEOFa).
 
 == Frequently Asked Questions ==
 
@@ -60,13 +75,21 @@ No. SEOfa never touches a slug that is already saved.
 
 = Can I turn the features off? =
 
-Yes, with filters: `add_filter( 'seofa_slugs_enabled', '__return_false' );` and `add_filter( 'seofa_analysis_enabled', '__return_false' );`.
+Yes, with filters: `add_filter( 'seofa_slugs_enabled', '__return_false' );`, `add_filter( 'seofa_analysis_enabled', '__return_false' );` and `add_filter( 'seofa_search_enabled', '__return_false' );`. The filter `seofa_search_query` ( $rewrite, $query ) turns the search off for a single query.
+
+= Does the search slow down my site? =
+
+WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few text replacements to that same query, and only when the search contains Persian or Arabic letters. On very large stores a dedicated search plugin (with an index) is still the better choice.
 
 = Yoast SEO still shows the slug check as orange =
 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.2.0 =
+* New: Persian site search. Arabic/Persian letters, ZWNJ, space or joined words, plurals, ezafe and diacritics all find the same posts and products.
+* The plugin now lives in the seofa/ folder of the repository; the release zip is built by bin/build.sh.
 
 = 0.1.0 =
 * First release: Persian keyphrase matching for Rank Math and Yoast SEO in the block editor, and Persian-friendly slugs for new posts.

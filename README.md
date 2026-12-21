@@ -1,36 +1,222 @@
+<div dir="rtl">
+
 # SEOfa · سئوفا
 
-Makes **Rank Math** and **Yoast SEO** understand Persian (Farsi). A companion plugin, not a replacement.
+افزونه وردپرس سئوفا به **رنک‌مث** و **یوست** فارسی یاد می‌دهد. با «ي» و «ك» عربی، نیم‌فاصله، جمع و کسره اضافه کنار می‌آید، برای نوشته‌های فارسی نامک تمیز می‌سازد و **جستجوی سایت و فروشگاه** را برای فارسی درست می‌کند. سئوفا جایگزین افزونه سئو نیست؛ کنار آن نصب می‌شود.
 
-- **Persian keyphrase matching** in the block editor: Arabic «ي/ك» vs Persian «ی/ک», ZWNJ / space / joined («لپ‌تاپ»، «لپ تاپ»، «لپتاپ»), plural and ezafe («ترازوهای»، «ترازوی»), diacritics and tatweel. Only the analysed copy changes, never your content.
-- **Persian-friendly slugs**: «لپ‌تاپ استوک» → `لپ-تاپ-استوک` instead of `لپتاپ-استوک`. Saved slugs are never changed.
+[![Latest release](https://img.shields.io/github/v/release/hparviz/SEOFa?label=release&color=2563eb&logo=github&logoColor=white&cacheSeconds=300)](https://github.com/hparviz/SEOFa/releases/latest)
+![WordPress 6.8+](https://img.shields.io/badge/WordPress-6.8%2B-21759b?logo=wordpress&logoColor=white)
+![PHP 7.4 – 8.4](https://img.shields.io/badge/PHP-7.4%20%E2%80%93%208.4-777bb4?logo=php&logoColor=white)
+![Rank Math and Yoast](https://img.shields.io/badge/Rank%20Math%20%7C%20Yoast-compatible-e0533a)
+![WooCommerce compatible](https://img.shields.io/badge/WooCommerce-compatible-96588a?logo=woocommerce&logoColor=white)
+[![CI](https://github.com/hparviz/SEOFa/actions/workflows/ci.yml/badge.svg)](https://github.com/hparviz/SEOFa/actions/workflows/ci.yml)
 
-## Results
+**[⬇️ دانلود آخرین نسخه (seofa.zip)](https://github.com/hparviz/SEOFa/releases/latest/download/seofa.zip)**
 
-Eight test posts, each using one Persian variant of the focus keyphrase five times (details in [spike/REPORT.md](spike/REPORT.md)):
+## فهرست
 
-| Variant in the post | Rank Math without → with SEOfa | Yoast (intro / density / title) without → with |
+- [۰. مشکل چیست؟](#۰-مشکل-چیست)
+- [۱. نصب و فعال‌سازی](#۱-نصب-و-فعال%E2%80%8Cسازی)
+- [۲. عبارت کلیدی در رنک‌مث و یوست](#۲-عبارت-کلیدی-در-رنک%E2%80%8Cمث-و-یوست)
+- [۳. نامک فارسی](#۳-نامک-فارسی)
+- [۴. جستجوی فارسی سایت و فروشگاه](#۴-جستجوی-فارسی-سایت-و-فروشگاه)
+- [۵. محدودیت‌ها](#۵-محدودیت%E2%80%8Cها)
+- [سؤالات رایج](#سؤالات-رایج)
+- [برای توسعه‌دهندگان](#برای-توسعه%E2%80%8Cدهندگان)
+- [سازنده](#سازنده)
+
+---
+
+## ۰. مشکل چیست؟
+
+رنک‌مث، یوست و جستجوی وردپرس کلمه‌ها را **حرف به حرف** مقایسه می‌کنند. در فارسی یک کلمه چند شکل نوشتاری دارد که خواننده فرقی بینشان نمی‌بیند، ولی برای کامپیوتر کلمه‌های متفاوتی هستند:
+
+| شکل‌های یک کلمه | علت |
+|---|---|
+| «دیجیتال» و «ديجيتال»، «کتاب» و «كتاب» | «ي» و «ك» عربی؛ با کیبورد عربی یا متن کپی‌شده از جای دیگر |
+| «لپ‌تاپ»، «لپ تاپ» و «لپتاپ» | نیم‌فاصله، فاصله یا چسبیده |
+| «ترازو»، «ترازوها»، «ترازوهای» و «ترازوی» | جمع و کسره اضافه |
+| «مثلاً» و «مثلا»، «خـــوب» و «خوب» | اعراب، تنوین و کشیده |
+
+نتیجه در عمل: در تست ما **یک «ي» عربی** امتیاز رنک‌مث یک نوشته کاملاً بهینه را از **۶۴ به ۴** رساند و یوست عبارت کلیدی را اصلاً پیدا نکرد. در جستجوی فروشگاه هم مشتری «کتاب» می‌نویسد و محصولی که «كتاب» ثبت شده پیدا نمی‌شود.
+
+سئوفا هر دو طرف مقایسه را به یک شکل استاندارد تبدیل می‌کند. **متن نوشته‌ها هیچ‌وقت تغییر نمی‌کند.**
+
+---
+
+## ۱. نصب و فعال‌سازی
+
+1. فایل **seofa.zip** را از [آخرین Release](https://github.com/hparviz/SEOFa/releases/latest) دانلود کنید (فایل را از حالت فشرده خارج نکنید).
+2. در پیشخوان وردپرس به **افزونه‌ها ← افزودن ← بارگذاری افزونه** بروید.
+3. فایل را انتخاب کنید و «هم‌اکنون نصب کن» را بزنید.
+4. «فعال‌سازی افزونه» را بزنید.
+
+سئوفا صفحه تنظیمات ندارد و بلافاصله بعد از فعال‌سازی کار می‌کند. هر بخش را می‌توانید با یک فیلتر خاموش کنید ([برای توسعه‌دهندگان](#برای-توسعه%E2%80%8Cدهندگان)).
+
+> 💡 **پیشنهاد:** اول روی نسخه آزمایشی (Staging) سایت نصب و تست کنید، بعد روی سایت اصلی.
+
+---
+
+## ۲. عبارت کلیدی در رنک‌مث و یوست
+
+در ویرایشگر بلوکی (گوتنبرگ)، سئوفا به تحلیل محتوای رنک‌مث و یوست می‌فهماند که همه شکل‌های بالا **یک عبارت کلیدی** هستند: در متن، مقدمه، زیرعنوان‌ها، عنوان سئو، توضیحات متا و (در رنک‌مث) آدرس.
+
+فقط نسخه‌ای از متن که این افزونه‌ها تحلیل می‌کنند تغییر می‌کند؛ نوشته شما همان‌طور که هست ذخیره می‌شود.
+
+نتیجه روی ۸ نوشته آزمایشی که در هرکدام یک شکل از عبارت کلیدی ۵ بار تکرار شده (رنک‌مث و یوست رایگان، وردپرس ۷.۲، زبان فارسی):
+
+| شکل عبارت در نوشته | رنک‌مث بدون سئوفا ← با سئوفا | یوست (مقدمه، چگالی، عنوان) |
 |---|---|---|
-| Arabic «ي» | 4 → 64 | red → green |
-| Plural «ترازوهای» | 7 → 64 | red → green |
-| Ezafe «ترازوی» | 7 → 64 | red → green |
-| ZWNJ typed as space | 4 → 64 | red → green |
-| Keyphrase typed with Arabic «ي» | 4 → 64 | red → green |
+| همان شکل عبارت کلیدی (نوشته کنترل) | ۶۴ ← ۶۴ | سبز ← سبز |
+| «ي» عربی | ۴ ← ۶۴ | قرمز ← سبز |
+| جمع «ترازوهای» | ۷ ← ۶۴ | قرمز ← سبز |
+| کسره اضافه «ترازوی» | ۷ ← ۶۴ | قرمز ← سبز |
+| فاصله به‌جای نیم‌فاصله «لپ تاپ» | ۴ ← ۶۴ | قرمز ← سبز |
+| چسبیده «لپتاپ» | ۶۴ ← ۶۴ | قرمز ← سبز |
+| عبارت کلیدی با «ي» عربی تایپ شده | ۴ ← ۶۴ | قرمز ← سبز |
+| همان شکل، با نیم‌فاصله | ۶۱ ← ۶۴ | سبز ← سبز |
 
-64 is the score of the exact-match control post. Rank Math (free) and Yoast SEO (free), WordPress 7.2, `fa_IR`.
+با سئوفا هر ۷ بررسی عبارت کلیدی رنک‌مث در همه نوشته‌ها پاس می‌شوند. جزئیات و روش تست در [spike/REPORT.md](spike/REPORT.md).
 
-## Development
+---
+
+## ۳. نامک فارسی
+
+وردپرس موقع ساختن نامک، نیم‌فاصله را **حذف** می‌کند و دو کلمه به هم می‌چسبند. سئوفا نیم‌فاصله را به خط تیره تبدیل می‌کند و «ي» و «ك» عربی را فارسی می‌نویسد:
+
+| عنوان | نامک وردپرس | نامک با سئوفا |
+|---|---|---|
+| لپ‌تاپ استوک | `لپتاپ-استوک` | `لپ-تاپ-استوک` |
+| ترازو ديجيتال | `ترازو-ديجيتال` | `ترازو-دیجیتال` |
+| پیش‌نویس (بعد از انتشار) | `پیشنویس` | `پیش-نویس` |
+
+> ✅ **نامک‌هایی که قبلاً ذخیره شده‌اند هرگز تغییر نمی‌کنند**؛ پس هیچ آدرسی از قبل خراب نمی‌شود. فقط نامکی که هنگام اولین انتشار ساخته می‌شود، یا نامکی که خودتان تایپ می‌کنید، اصلاح می‌شود.
+
+---
+
+## ۴. جستجوی فارسی سایت و فروشگاه
+
+جستجوی خود وردپرس، جستجوی محصولات ووکامرس در سایت و جستجوی فهرست نوشته‌ها در پیشخوان، همه شکل‌های یک کلمه را پیدا می‌کنند:
+
+| مشتری جستجو می‌کند | بدون سئوفا پیدا می‌شود | با سئوفا پیدا می‌شود |
+|---|---|---|
+| کتاب | فقط «کتاب» | «کتاب» و «كتاب» |
+| لپتاپ | فقط «لپتاپ» | «لپتاپ»، «لپ‌تاپ» و «لپ تاپ» |
+| ترازوهای | فقط «ترازوهای» | «ترازو»، «ترازوها»، «ترازوهای» و «ترازوی» |
+| ديجيتال (با «ي» عربی) | فقط «ديجيتال» | «دیجیتال» و «ديجيتال» |
+| مثلا | فقط «مثلا» | «مثلا» و «مثلاً» |
+
+- نوشته‌هایی که عنوانشان با جستجو منطبق است، مثل وردپرس، بالاتر نمایش داده می‌شوند.
+- علامت منفی هم کار می‌کند: «لپتاپ ‎-گیمینگ».
+- جستجوهای انگلیسی و زبان‌های دیگر دست نمی‌خورند.
+- جدول یا ایندکس جدیدی ساخته نمی‌شود؛ مقایسه در همان کوئری جستجوی وردپرس انجام می‌شود (MySQL، MariaDB و SQLite).
+
+---
+
+## ۵. محدودیت‌ها
+
+- تحلیل عبارت کلیدی فعلاً فقط در **ویرایشگر بلوکی** کار می‌کند؛ ویرایشگر کلاسیک، المنتور و صفحه دسته‌ها در برنامه است.
+- یوست بررسی «عبارت کلیدی در نامک» را در یک پردازش جداگانه انجام می‌دهد که سئوفا به آن دسترسی ندارد؛ این یک مورد نارنجی می‌ماند.
+- جستجو جایگزین افزونه‌های جستجوی ایندکس‌دار (مثل Relevanssi یا FiboSearch) نیست و روی آن‌ها اثری ندارد.
+- جستجوی محصول در پیشخوان ووکامرس و API ووکامرس مسیر جداگانه‌ای دارند و هنوز پوشش داده نشده‌اند.
+
+---
+
+## سؤالات رایج
+
+<details>
+<summary><b>آیا سئوفا متن نوشته‌های من را تغییر می‌دهد؟</b></summary>
+
+خیر. تحلیل عبارت کلیدی روی نسخه‌ای از متن در حافظه مرورگر انجام می‌شود و جستجو فقط کوئری پایگاه داده را تغییر می‌دهد. چیزی در نوشته‌ها ذخیره نمی‌شود.
+</details>
+
+<details>
+<summary><b>آدرس نوشته‌های قبلی من عوض می‌شود؟</b></summary>
+
+خیر. سئوفا به نامکی که قبلاً ذخیره شده دست نمی‌زند.
+</details>
+
+<details>
+<summary><b>جستجو سایت را کند نمی‌کند؟</b></summary>
+
+جستجوی وردپرس همین حالا هم همه نوشته‌ها را با `LIKE '%…%'` می‌خواند. سئوفا فقط چند جایگزینی متنی به همان کوئری اضافه می‌کند، آن هم فقط وقتی عبارت جستجو حروف فارسی یا عربی دارد. برای فروشگاه‌های خیلی بزرگ، افزونه جستجوی ایندکس‌دار همچنان انتخاب بهتری است.
+</details>
+
+<details>
+<summary><b>با رنک‌مث پرو یا یوست پرمیوم کار می‌کند؟</b></summary>
+
+با نسخه‌های رایگان تست شده است. نسخه‌های پولی همان تحلیلگر را دارند و انتظار می‌رود کار کند، ولی هنوز تست نشده‌اند.
+</details>
+
+<details>
+<summary><b>چرا امتیاز رنک‌مث بعد از نصب بلافاصله عوض نشد؟</b></summary>
+
+رنک‌مث فقط وقتی تحلیل می‌کند که نوار کناری آن در ویرایشگر باز باشد. نوار کناری رنک‌مث را باز کنید یا صفحه ویرایشگر را یک بار تازه کنید.
+</details>
+
+---
+
+## برای توسعه‌دهندگان
+
+فیلترها:
+
+<div dir="ltr">
+
+```php
+add_filter( 'seofa_analysis_enabled', '__return_false' ); // keyphrase matching in Rank Math / Yoast
+add_filter( 'seofa_slugs_enabled', '__return_false' );    // Persian-friendly slugs
+add_filter( 'seofa_search_enabled', '__return_false' );   // Persian site search
+add_filter( 'seofa_search_query', function ( $rewrite, $query ) { return $rewrite; }, 10, 2 ); // per query
+```
+
+</div>
+
+ساختار مخزن: خود افزونه در پوشه `seofa/` است و بقیه فایل‌ها (مستندات، تست‌ها، اسپایک و CI) در ریشه مخزن:
+
+<div dir="ltr">
+
+```text
+seofa/                 the plugin (this folder is what seofa.zip contains)
+  seofa.php
+  readme.txt           WordPress.org readme
+  includes/            Normalizer, Slugs, Editor_Analysis, Search
+  assets/js/           matcher + Rank Math / Yoast integration
+tests/                 JS and PHP unit tests, shared fixtures, end-to-end tests
+spike/                 feasibility spike and its report
+docs/PRD.md            product document (Persian)
+bin/build.sh           builds dist/seofa.zip
+.github/workflows/     CI and release
+```
+
+</div>
+
+تست‌ها:
+
+<div dir="ltr">
 
 ```bash
-node tests/js/run.js          # matcher unit tests
-php tests/php/run.php         # normalizer unit tests (same fixtures as JS)
+node tests/js/run.js        # matcher unit tests
+php tests/php/run.php       # normalizer, slug and search unit tests
 composer install && vendor/bin/phpcs
 ```
 
-End-to-end: `tests/e2e/blueprint.json` starts WordPress Playground with Rank Math, Yoast, SEOfa and the test posts, and runs the slug tests (`tests/e2e/slugs.php`).
+</div>
 
-Product document (Persian): [docs/PRD.md](docs/PRD.md).
+- با هر push و PR، GitHub Actions بررسی سینتکس PHP (۷.۴ تا ۸.۴)، تست‌های واحد، استاندارد کدنویسی وردپرس، Plugin Check وردپرس‌دات‌اورگ و تست‌های سرتاسری جستجو و نامک روی وردپرس واقعی با MySQL را اجرا می‌کند.
+- همین تست‌های سرتاسری با `tests/e2e/blueprint.json` روی WordPress Playground (SQLite) هم اجرا می‌شوند.
+- انتشار: با push یک تگ مثل `v0.2.0`، نسخه افزونه با تگ چک می‌شود و `seofa.zip` در Release همان تگ منتشر می‌شود. ساخت محلی: `bash bin/build.sh`
+- سند محصول (PRD): [docs/PRD.md](docs/PRD.md)
 
-## License
+---
 
-GPL-2.0-or-later.
+## سازنده
+
+**حمید پرویز** (HamiD ParviZ)
+
+- 🌐 وب‌سایت: [hparviz.ir](https://hparviz.ir)
+- 📣 کانال تلگرام: [t.me/hparvizir](https://t.me/hparvizir)
+- 💼 لینکدین: [linkedin.com/in/hparviz](https://www.linkedin.com/in/hparviz/)
+
+مجوز: GPL-2.0-or-later
+
+</div>

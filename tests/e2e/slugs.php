@@ -1,15 +1,10 @@
 <?php
 /**
- * F3 integration test — run inside WordPress (wp-load.php already required).
- * Writes results to $seofa_results_file as JSON: [ name, expected, got, pass ].
+ * F3 integration test (slugs). Loaded by tests/e2e/run.php, which defines $check.
  *
  * @package SEOfa
  */
 
-$results = array();
-$check   = static function ( $name, $expected, $got ) use ( &$results ) {
-	$results[] = array( $name, $expected, $got, $expected === $got );
-};
 $slug    = static function ( $id ) {
 	return rawurldecode( (string) get_post_field( 'post_name', $id ) );
 };
@@ -65,5 +60,3 @@ remove_all_filters( 'wp_insert_post_data' );
 add_filter( 'seofa_slugs_enabled', '__return_false' );
 ( new SEOfa\Slugs() )->register();
 $check( 'Disabled via filter = WordPress default', 'خاموشروشن', $slug( $insert( "خاموش\u{200C}روشن" ) ) );
-
-file_put_contents( $seofa_results_file, wp_json_encode( $results, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ) );
