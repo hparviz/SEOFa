@@ -77,7 +77,7 @@ final class Search {
 		$normalized_t = $this->sql_normalized( "{$wpdb->posts}.post_title" );
 
 		foreach ( $terms as $term ) {
-			$term    = (string) $term;
+			$term    = sanitize_text_field( (string) $term );
 			$exclude = $exclusion && 0 === strpos( $term, $exclusion );
 			if ( $exclude ) {
 				$term = substr( $term, strlen( $exclusion ) );
@@ -93,16 +93,16 @@ final class Search {
 
 			if ( $n && ! $exclude ) {
 				$title_expr = $persian ? $normalized_t : "{$wpdb->posts}.post_title";
-				$orderby[]  = $wpdb->prepare( "{$title_expr} LIKE %s", '%' . $wpdb->esc_like( $needle ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- column expression built from constants.
+				$orderby[]  = $title_expr . ' LIKE ' . $wpdb->prepare( '%s', '%' . $wpdb->esc_like( $needle ) . '%' );
 			}
 
 			$column_parts = array();
 			foreach ( $columns as $column ) {
 				$expr           = $persian ? $this->sql_normalized( "{$wpdb->posts}.{$column}" ) : "{$wpdb->posts}.{$column}";
-				$column_parts[] = $wpdb->prepare( "({$expr} {$like_op} %s)", $like ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- column expression and operator are constants.
+				$column_parts[] = '(' . $expr . ' ' . $like_op . ' ' . $wpdb->prepare( '%s', $like ) . ')';
 			}
 			if ( $by_filename ) {
-				$column_parts[] = $wpdb->prepare( "(sq1.meta_value {$like_op} %s)", $n . $wpdb->esc_like( $term ) . $n ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- operator is a constant.
+				$column_parts[] = '(sq1.meta_value ' . $like_op . ' ' . $wpdb->prepare( '%s', $n . $wpdb->esc_like( $term ) . $n ) . ')';
 			}
 			$parts[] = '(' . implode( " {$andor_op} ", $column_parts ) . ')';
 		}
@@ -123,7 +123,10 @@ final class Search {
 
 	/**
 	 * SQL expression that normalizes a column the way Normalizer::search_key() normalizes the
-	 * term: nested REPLACE() calls, which MySQL, MariaDB and SQLite all support.
+	 * term: nested REPLACE() calls, which MySQL, MariaDB and SQLite all support. The column is one
+	 * of self::COLUMNS (see columns()) and the replaced characters are fixed letters from
+	 * Normalizer::search_map(), so no user input reaches this expression; the search term itself
+	 * is always passed through $wpdb->prepare().
 	 *
 	 * @param string $column Column, with table prefix.
 	 * @return string

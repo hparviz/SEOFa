@@ -53,8 +53,12 @@ final class Slugs {
 			return $data;
 		}
 
-		$typed  = isset( $unsanitized_postarr['post_name'] ) ? (string) $unsanitized_postarr['post_name'] : '';
-		$source = '' !== $typed ? rawurldecode( $typed ) : (string) $data['post_title'];
+		/*
+		 * The slug the user typed, before WordPress stripped the ZWNJ from it. It is sanitized here
+		 * as plain text, and the result goes through sanitize_title() below before it is saved.
+		 */
+		$typed  = isset( $unsanitized_postarr['post_name'] ) ? sanitize_text_field( rawurldecode( (string) $unsanitized_postarr['post_name'] ) ) : '';
+		$source = '' !== $typed ? $typed : (string) $data['post_title'];
 
 		if ( '' === $source || ! Normalizer::needs_slug_fix( $source ) ) {
 			return $data;

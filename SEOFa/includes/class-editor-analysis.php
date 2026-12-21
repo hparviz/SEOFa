@@ -94,7 +94,7 @@ final class Editor_Analysis {
 	 * @return string
 	 */
 	private function asset_version( $relative ) {
-		$mtime = @filemtime( SEOFA_DIR . $relative ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		return SEOFA_VERSION . ( $mtime ? '.' . $mtime : '' );
+		$path = SEOFA_DIR . $relative;
+		return file_exists( $path ) ? SEOFA_VERSION . '.' . filemtime( $path ) : SEOFA_VERSION;
 	}
 }
