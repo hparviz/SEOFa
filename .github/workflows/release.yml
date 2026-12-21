@@ -29,9 +29,9 @@ jobs:
       - name: Check that the tag matches the plugin version
         run: |
           TAG="${GITHUB_REF_NAME#v}"
-          HEADER=$(grep -m1 -E '^\s*\* Version:' seofa/SEOFa/seofa.php | awk '{print $NF}')
-          CONST=$(grep -m1 "define( 'SEOFA_VERSION'" seofa/SEOFa/seofa.php | sed -E "s/.*'([0-9.]+)'.*/\1/")
-          STABLE=$(grep -m1 '^Stable tag:' seofa/SEOFa/readme.txt | awk '{print $NF}')
+          HEADER=$(grep -m1 -E '^\s*\* Version:' SEOFa/seofa.php | awk '{print $NF}')
+          CONST=$(grep -m1 "define( 'SEOFA_VERSION'" SEOFa/seofa.php | sed -E "s/.*'([0-9.]+)'.*/\1/")
+          STABLE=$(grep -m1 '^Stable tag:' SEOFa/readme.txt | awk '{print $NF}')
           echo "tag=$TAG header=$HEADER constant=$CONST stable=$STABLE"
           test "$TAG" = "$HEADER" && test "$TAG" = "$CONST" && test "$TAG" = "$STABLE"
 
@@ -40,7 +40,7 @@ jobs:
 
       - name: Release notes from readme.txt
         run: |
-          awk -v v="= ${GITHUB_REF_NAME#v} =" '$0==v{f=1;next} /^= /{f=0} f' seofa/SEOFa/readme.txt > notes.md
+          awk -v v="= ${GITHUB_REF_NAME#v} =" '$0==v{f=1;next} /^= /{f=0} f' SEOFa/readme.txt > notes.md
           test -s notes.md || echo "SEOfa ${GITHUB_REF_NAME}" > notes.md
           cat notes.md
 
@@ -49,7 +49,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" seofa/SEOFa/seofa.zip --clobber
+            gh release upload "$GITHUB_REF_NAME" seofa.zip --clobber
           else
-            gh release create "$GITHUB_REF_NAME" seofa/SEOFa/seofa.zip --title "SEOfa ${GITHUB_REF_NAME#v}" --notes-file notes.md
+            gh release create "$GITHUB_REF_NAME" seofa.zip --title "SEOfa ${GITHUB_REF_NAME#v}" --notes-file notes.md
           fi
