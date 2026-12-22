@@ -1,5 +1,6 @@
 /**
- * SEOfa — hooks the Persian matcher into Rank Math and Yoast SEO analysis in the block editor.
+ * SEOfa — hooks the Persian matcher into Rank Math and Yoast SEO analysis in the block editor,
+ * the classic editor and Elementor.
  *
  * Fail-safe: if a plugin's API is missing or throws, SEOfa does nothing for that plugin.
  */
