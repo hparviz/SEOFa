@@ -1,6 +1,7 @@
 name: Release
 
-# Push a tag such as v0.2.0 to publish a GitHub release with the installable seofa.zip.
+# Push a tag such as v0.2.0 to publish a GitHub release with both editions: seofa.zip (GitHub,
+# updates itself from these releases) and seofa-wordpress-org.zip (for WordPress.org).
 on:
   push:
     tags: [ 'v*' ]
@@ -35,7 +36,7 @@ jobs:
           echo "tag=$TAG header=$HEADER constant=$CONST stable=$STABLE"
           test "$TAG" = "$HEADER" && test "$TAG" = "$CONST" && test "$TAG" = "$STABLE"
 
-      - name: Build seofa.zip
+      - name: Build the zips
         run: bash bin/build.sh
 
       - name: Release notes from readme.txt
@@ -49,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" seofa.zip --clobber
+            gh release upload "$GITHUB_REF_NAME" seofa.zip seofa-wordpress-org.zip --clobber
           else
-            gh release create "$GITHUB_REF_NAME" seofa.zip --title "SEOfa ${GITHUB_REF_NAME#v}" --notes-file notes.md
+            gh release create "$GITHUB_REF_NAME" seofa.zip seofa-wordpress-org.zip --title "SEOfa ${GITHUB_REF_NAME#v}" --notes-file notes.md
           fi

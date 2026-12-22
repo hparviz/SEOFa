@@ -1,0 +1,42 @@
+{
+	"domain": "messages",
+	"locale_data": {
+		"messages": {
+			"": {
+				"domain": "messages",
+				"lang": "fa_IR",
+				"plural-forms": "nplurals=1; plural=0;"
+			},
+			"Arabic letters «ي» or «ك»": [
+				"حرف عربی «ي» یا «ك»"
+			],
+			"Fix": [
+				"اصلاح"
+			],
+			"Fix all": [
+				"اصلاح همه"
+			],
+			"Ignore": [
+				"نادیده بگیر"
+			],
+			"No suggestions. The Persian text looks fine.": [
+				"پیشنهادی نیست؛ متن فارسی درست به نظر می‌رسد."
+			],
+			"Persian quotation marks «»": [
+				"گیومه‌ی فارسی «»"
+			],
+			"Spacing around punctuation": [
+				"فاصله کنار نشانه‌های نگارشی"
+			],
+			"Suggestions: %d": [
+				"پیشنهادها: %d"
+			],
+			"Zero-width non-joiner after «می»": [
+				"نیم‌فاصله بعد از «می»"
+			],
+			"Zero-width non-joiner before «ها» or «ترین»": [
+				"نیم‌فاصله قبل از «ها» یا «ترین»"
+			]
+		}
+	}
+}

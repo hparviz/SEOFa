@@ -136,7 +136,7 @@
 	}
 
 	function build() {
-		root = node( 'div', '', 'position:fixed;bottom:16px;right:16px;z-index:99999;font-family:inherit;direction:ltr;', { id: 'seofa-writing-elementor' } );
+		root = node( 'div', '', 'position:fixed;bottom:16px;right:16px;z-index:99999;font-family:inherit;direction:' + ( 'rtl' === getComputedStyle( document.body ).direction ? 'rtl' : 'ltr' ) + ';', { id: 'seofa-writing-elementor' } );
 		panel = node( 'div', '', 'display:none;width:320px;max-height:60vh;overflow:auto;background:#fff;color:#1f2124;border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.25);padding:12px;margin-bottom:8px;font-size:13px;' );
 		toggle = node( 'button', '', 'cursor:pointer;background:#1f2124;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.3);', { type: 'button' } );
 		toggle.addEventListener( 'click', function () {

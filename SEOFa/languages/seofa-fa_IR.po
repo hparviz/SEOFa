@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SEOfa\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: seofa\n"
+
+#: seofa.php includes/class-updater.php:206
+msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker."
+msgstr "به رنک‌مث و یوست سئو فارسی یاد می‌دهد: «ي/ی» و «ك/ک»، نیم‌فاصله، جمع‌ها و کسره‌ی اضافه در عبارت کلیدی؛ نامک (آدرس) فارسیِ تمیز؛ جستجوی سایت که کلمه‌های فارسی را با هر املایی پیدا می‌کند؛ و بررسی نگارش فارسی."
+
+#: seofa.php includes/class-updater.php:199
+msgid "Hamid Parviz"
+msgstr "حمید پرویز"
+
+#: includes/class-admin.php:48
+msgid "Telegram channel"
+msgstr "کانال تلگرام"
+
+#: includes/class-admin.php:49
+msgid "Guide"
+msgstr "راهنما"
+
+#: includes/class-updater.php:90
+msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
+msgstr "به‌روزرسانی از گیت‌هاب دانلود نشد: اتصال سرور شما به گیت‌هاب کند یا مسدود است. چند دقیقه‌ی دیگر دوباره امتحان کنید."
+
+#: includes/class-updater.php:233
+msgid "Could not rename the update folder."
+msgstr "تغییر نام پوشه‌ی به‌روزرسانی انجام نشد."
+
+#: includes/class-writing.php:74 assets/js/seofa-writing-panel.js:214
+msgid "Persian writing (SEOfa)"
+msgstr "نگارش فارسی (سئوفا)"
+
+#: includes/class-writing.php:86
+msgid "Checking…"
+msgstr "در حال بررسی…"
+
+#: assets/js/seofa-writing-classic.js:23 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:32
+msgid "Zero-width non-joiner after «می»"
+msgstr "نیم‌فاصله بعد از «می»"
+
+#: assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:33
+msgid "Zero-width non-joiner before «ها» or «ترین»"
+msgstr "نیم‌فاصله قبل از «ها» یا «ترین»"
+
+#: assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:34
+msgid "Arabic letters «ي» or «ك»"
+msgstr "حرف عربی «ي» یا «ك»"
+
+#: assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:35
+msgid "Spacing around punctuation"
+msgstr "فاصله کنار نشانه‌های نگارشی"
+
+#: assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:36
+msgid "Persian quotation marks «»"
+msgstr "گیومه‌ی فارسی «»"
+
+#: assets/js/seofa-writing-classic.js:133 assets/js/seofa-writing-elementor.js:168 assets/js/seofa-writing-panel.js:167
+msgid "No suggestions. The Persian text looks fine."
+msgstr "پیشنهادی نیست؛ متن فارسی درست به نظر می‌رسد."
+
+#: assets/js/seofa-writing-classic.js:138 assets/js/seofa-writing-panel.js:174
+#, php-format
+msgid "Suggestions: %d"
+msgstr "پیشنهادها: %d"
+
+#: assets/js/seofa-writing-classic.js:140 assets/js/seofa-writing-elementor.js:172 assets/js/seofa-writing-panel.js:189
+msgid "Fix all"
+msgstr "اصلاح همه"
+
+#: assets/js/seofa-writing-classic.js:158 assets/js/seofa-writing-elementor.js:188 assets/js/seofa-writing-panel.js:137
+msgid "Fix"
+msgstr "اصلاح"
+
+#: assets/js/seofa-writing-classic.js:163 assets/js/seofa-writing-elementor.js:193 assets/js/seofa-writing-panel.js:138
+msgid "Ignore"
+msgstr "نادیده بگیر"
+
+#: assets/js/seofa-writing-elementor.js:64
+msgid "Title"
+msgstr "عنوان"
+
+#: assets/js/seofa-writing-elementor.js:160
+#, php-format
+msgid "Persian writing (SEOfa): %d"
+msgstr "نگارش فارسی (سئوفا): %d"

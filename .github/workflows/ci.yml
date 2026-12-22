@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 22
       - run: node tests/js/run.js
+      - name: Translation files are complete and up to date
+        run: python3 bin/i18n.py --check
 
   php-tests:
     name: PHP ${{ matrix.php }} lint + unit tests
@@ -32,7 +34,9 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
       - name: Lint
-        run: find seofa tests -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: |
+          set -o pipefail
+          find SEOFa tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php tests/php/run.php
 
   phpcs:
@@ -53,10 +57,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build the release zip
+      - name: Build the WordPress.org edition
         run: |
           bash bin/build.sh
-          mkdir -p build && unzip -q seofa.zip -d build
+          mkdir -p build && unzip -q seofa-wordpress-org.zip -d build
+          test ! -e build/seofa/includes/class-updater.php
       - uses: wordpress/plugin-check-action@v1
         with:
           build-dir: build/seofa

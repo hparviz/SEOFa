@@ -52,7 +52,9 @@
 3. فایل را انتخاب کنید و «هم‌اکنون نصب کن» را بزنید.
 4. «فعال‌سازی افزونه» را بزنید.
 
-سئوفا صفحه تنظیمات ندارد و بلافاصله بعد از فعال‌سازی کار می‌کند. هر بخش را می‌توانید با یک فیلتر خاموش کنید ([برای توسعه‌دهندگان](#برای-توسعه%E2%80%8Cدهندگان)).
+سئوفا صفحه تنظیمات ندارد و بلافاصله بعد از فعال‌سازی کار می‌کند. اگر وردپرس فارسی باشد، متن‌های افزونه هم فارسی است.
+
+**به‌روزرسانی خودکار:** نسخه‌ی گیت‌هاب (`seofa.zip`، از `0.5.0` به بعد) هر نسخه‌ی تازه را مثل بقیه‌ی افزونه‌ها در **پیشخوان ← به‌روزرسانی‌ها** نشان می‌دهد و با یک کلیک یا خودکار نصب می‌کند. نسخه‌های `0.4.1` و قبل‌تر این قابلیت را ندارند، پس یک بار `0.5.0` را دستی نصب کنید. نسخه‌ی وردپرس‌دات‌اورگ از خود وردپرس‌دات‌اورگ به‌روز می‌شود. هر بخش را می‌توانید با یک فیلتر خاموش کنید ([برای توسعه‌دهندگان](#برای-توسعه%E2%80%8Cدهندگان)).
 
 > 💡 **پیشنهاد:** اول روی نسخه آزمایشی (Staging) سایت نصب و تست کنید، بعد روی سایت اصلی.
 
@@ -202,15 +204,17 @@ add_filter( 'seofa_search_query', function ( $rewrite, $query ) { return $rewrit
 <div dir="ltr">
 
 ```text
-SEOFa/                 the plugin (what seofa.zip contains, as the folder seofa/)
+SEOFa/                 the plugin (what the zips contain, as the folder seofa/)
   seofa.php
   readme.txt           WordPress.org readme
-  includes/            Normalizer, Slugs, Editor_Analysis, Search, Writing
+  includes/            Normalizer, Slugs, Editor_Analysis, Search, Writing, Admin, Updater (GitHub edition only)
+  languages/           seofa.pot, Persian .po (edited by hand) and the built .mo / .json
   assets/js/           matcher + Rank Math / Yoast integration, writing checker + block / classic / Elementor UI
 tests/                 JS and PHP unit tests, shared fixtures, end-to-end tests
 spike/                 feasibility spike and its report
 docs/PRD.md            product document (Persian)
-bin/build.sh           builds seofa.zip in the root (not in git; also on Releases)
+bin/build.sh           builds seofa.zip (GitHub edition) and seofa-wordpress-org.zip (no updater) in the root
+bin/i18n.py            updates the .pot/.po and builds .mo and script .json files
 .github/workflows/     CI and release
 ```
 
@@ -230,7 +234,8 @@ composer install && vendor/bin/phpcs
 
 - با هر push و PR، GitHub Actions بررسی سینتکس PHP (۷.۴ تا ۸.۴)، تست‌های واحد، استاندارد کدنویسی وردپرس، Plugin Check وردپرس‌دات‌اورگ و تست‌های سرتاسری جستجو و نامک روی وردپرس واقعی با MySQL را اجرا می‌کند.
 - همین تست‌های سرتاسری با `tests/e2e/blueprint.json` روی WordPress Playground (SQLite) هم اجرا می‌شوند.
-- انتشار: با push یک تگ مثل `v0.4.0`، نسخه افزونه با تگ چک می‌شود و `seofa.zip` در Release همان تگ منتشر می‌شود. ساخت محلی: `bash bin/build.sh`
+- انتشار: با push یک تگ مثل `v0.5.0`، نسخه افزونه با تگ چک می‌شود و دو فایل در Release همان تگ منتشر می‌شود: `seofa.zip` (نسخه‌ی گیت‌هاب که خودش را از Releaseها به‌روز می‌کند) و `seofa-wordpress-org.zip` (بدون به‌روزرسان، برای وردپرس‌دات‌اورگ). ساخت محلی: `bash bin/build.sh`
+- ترجمه: بعد از تغییر هر متن، `python3 bin/i18n.py` را اجرا کنید و ترجمه‌ی تازه را در `SEOFa/languages/seofa-fa_IR.po` بنویسید. CI بررسی می‌کند که ترجمه‌ای جا نیفتاده باشد.
 - سند محصول (PRD): [docs/PRD.md](docs/PRD.md)
 
 ---
