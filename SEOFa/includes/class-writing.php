@@ -46,7 +46,7 @@ final class Writing {
 			Editor_Analysis::asset_version( 'assets/js/seofa-writing-elementor.js' ),
 			true
 		);
-		wp_set_script_translations( 'seofa-writing-elementor', 'seofa' );
+		wp_set_script_translations( 'seofa-writing-elementor', 'seofa', SEOFA_DIR . 'languages' );
 	}
 
 	/**
@@ -83,7 +83,7 @@ final class Writing {
 	 * Box markup: an empty container that the script fills.
 	 */
 	public function render_classic_box() {
-		echo '<div id="seofa-writing-box" dir="ltr"><p>' . esc_html__( 'Checking…', 'seofa' ) . '</p></div>';
+		echo '<div id="seofa-writing-box"><p>' . esc_html__( 'Checking…', 'seofa' ) . '</p></div>';
 	}
 
 	/**
@@ -102,7 +102,7 @@ final class Writing {
 			Editor_Analysis::asset_version( 'assets/js/seofa-writing-classic.js' ),
 			true
 		);
-		wp_set_script_translations( 'seofa-writing-classic', 'seofa' );
+		wp_set_script_translations( 'seofa-writing-classic', 'seofa', SEOFA_DIR . 'languages' );
 	}
 
 	/**
@@ -135,6 +135,6 @@ final class Writing {
 			Editor_Analysis::asset_version( 'assets/js/seofa-writing-panel.js' ),
 			true
 		);
-		wp_set_script_translations( 'seofa-writing-panel', 'seofa' );
+		wp_set_script_translations( 'seofa-writing-panel', 'seofa', SEOFA_DIR . 'languages' );
 	}
 }
