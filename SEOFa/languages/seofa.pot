@@ -6,11 +6,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: seofa\n"
 
-#: seofa.php includes/class-updater.php:206
+#: seofa.php includes/class-updater.php:210
 msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker."
 msgstr ""
 
-#: seofa.php includes/class-updater.php:199
+#: seofa.php includes/class-updater.php:203
 msgid "Hamid Parviz"
 msgstr ""
 
@@ -26,7 +26,7 @@ msgstr ""
 msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
 msgstr ""
 
-#: includes/class-updater.php:233
+#: includes/class-updater.php:237
 msgid "Could not rename the update folder."
 msgstr ""
 
