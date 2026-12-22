@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ SEOfa runs next to Rank Math or Yoast SEO (it does not replace them) and fixes t
 
 = Persian keyphrase matching =
 
-In the block editor, SEOfa teaches the content analysis of Rank Math and Yoast SEO that all the variants above are the same keyphrase: in the content, the introduction, subheadings, the SEO title, the meta description and (Rank Math) the URL.
+In the block editor, the classic editor and Elementor, SEOfa teaches the content analysis of Rank Math and Yoast SEO that all the variants above are the same keyphrase: in the content, the introduction, subheadings, the SEO title, the meta description and (Rank Math) the URL.
 
 Only the copy of the text that those plugins analyse is changed. **Your post content is never modified.**
 
@@ -50,7 +50,7 @@ Searches in English or other languages are not touched. No index table is create
 
 = Persian writing checker =
 
-A "Persian writing (SEOfa)" panel in the block editor sidebar lists common writing mistakes in the title and the text, each with the text before and after the fix:
+A "Persian writing (SEOfa)" panel lists common writing mistakes in the title and the text, each with the text before and after the fix:
 
 * a space instead of a zero-width non-joiner after «می» and «نمی»: «می شود» → «می‌شود»,
 * a space instead of a zero-width non-joiner before «ها» and «ترین»: «کتاب ها» → «کتاب‌ها», «بزرگ ترین» → «بزرگ‌ترین»,
@@ -58,7 +58,9 @@ A "Persian writing (SEOfa)" panel in the block editor sidebar lists common writi
 * a space before «،», «؛», «؟», «.» or a missing space after them,
 * straight quotes around Persian text: "سلام" → «سلام».
 
-Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, links and HTML are never touched, and every fix can be undone with the editor's Undo.
+It is in the Post sidebar of the block editor, in a box in the sidebar of the classic editor, and behind a "Persian writing (SEOfa)" button in the corner of the Elementor editor (it checks the page title and the text of every widget).
+
+Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, shortcodes, links and HTML are never touched, and every fix can be undone with the editor's Undo.
 
 = Privacy =
 
@@ -66,12 +68,12 @@ SEOfa makes no external requests, stores no data and adds no database tables.
 
 = Supported =
 
-* Block editor (Gutenberg).
+* Block editor (Gutenberg), classic editor and Elementor.
 * Rank Math SEO (free) and Yoast SEO (free). Either one, or both.
 * Site search: WordPress search and WooCommerce product search (any theme that uses the standard search).
 * MySQL, MariaDB and SQLite.
 
-Classic editor, Elementor and category pages are planned.
+Category pages are planned.
 
 Development happens on [GitHub](https://github.com/hparviz/SEOFa).
 
@@ -95,7 +97,7 @@ Publish a new post with a Persian title such as «لپ‌تاپ استوک». Th
 
 = Writing checker =
 
-1. Open a post in the block editor and open the "Persian writing (SEOfa)" panel in the Post sidebar.
+1. Open a post. In the block editor, open the "Persian writing (SEOfa)" panel in the Post sidebar; in the classic editor, find the box with that name in the sidebar; in Elementor, click the "Persian writing (SEOfa)" button in the bottom-right corner.
 2. Read each suggestion and click "Fix", "Ignore", or "Fix all".
 3. Save the post as usual.
 
@@ -126,6 +128,10 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.4.0 =
+* New: keyphrase matching and the writing checker now also work in the classic editor and in Elementor.
+* The writing checker never touches shortcodes.
 
 = 0.3.0 =
 * New: Persian writing checker in the block editor: zero-width non-joiner after «می» and before «ها», Arabic letters, punctuation spacing and Persian quotation marks. Suggestions only; nothing changes until you click Fix.

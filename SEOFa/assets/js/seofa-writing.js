@@ -2,8 +2,8 @@
  * SEOfa — Persian writing checker (F4).
  *
  * suggest( html ): finds common Persian writing mistakes in the text of an HTML fragment (the
- * content of one block) and returns suggestions. Tags, attributes and <code>/<pre>/<kbd>/<samp>
- * are never touched. Nothing is changed until the user applies a suggestion.
+ * content of one block) and returns suggestions. Tags, attributes, shortcodes and
+ * <code>/<pre>/<kbd>/<samp> are never touched. Nothing is changed until the user applies a suggestion.
  *
  * Rules:
  *   mi       «می شود» → «می‌شود»          ZWNJ after the verb prefix می/نمی
@@ -77,11 +77,14 @@
 	 */
 	function textRuns( html ) {
 		var runs = [];
-		var parts = String( html ).split( /(<[^>]*>)/ );
+		// Tags and shortcodes ([gallery ids="1"], [/button]) are not text.
+		var parts = String( html ).split( /(<[^>]*>|\[\/?[A-Za-z_][\w-]*(?:\s[^\]]*)?\])/ );
 		var at = 0;
 		var skip = 0;
 		parts.forEach( function ( part ) {
-			if ( part.charAt( 0 ) === '<' && part.charAt( part.length - 1 ) === '>' ) {
+			if ( /^\[\/?[A-Za-z_]/.test( part ) && part.charAt( part.length - 1 ) === ']' ) {
+				// A shortcode: leave it alone.
+			} else if ( part.charAt( 0 ) === '<' && part.charAt( part.length - 1 ) === '>' ) {
 				var tag = SKIP_TAGS.exec( part );
 				if ( tag && ! /\/>$/.test( part ) ) {
 					skip = Math.max( 0, skip + ( tag[ 1 ] ? -1 : 1 ) );

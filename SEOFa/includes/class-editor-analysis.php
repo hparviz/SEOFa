@@ -25,6 +25,7 @@ final class Editor_Analysis {
 		}
 		add_filter( 'rank_math/metabox/diacritics', array( $this, 'rank_math_map' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ), 99 );
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_scripts' ), 99 );
 	}
 
 	/**
@@ -60,13 +61,21 @@ final class Editor_Analysis {
 	}
 
 	/**
-	 * Enqueue the matcher and the integrations in the block editor, when a supported plugin is active.
+	 * Enqueue the matcher and the integrations on the post edit screen (block or classic editor).
 	 */
 	public function enqueue() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || ! method_exists( $screen, 'is_block_editor' ) || ! $screen->is_block_editor() ) {
+		if ( ! $screen || 'post' !== $screen->base ) {
 			return;
 		}
+		$this->enqueue_scripts();
+	}
+
+	/**
+	 * Enqueue the matcher and the integrations, when a supported plugin is active. Also runs in the
+	 * Elementor editor, where Rank Math and Yoast SEO show their analysis in the Elementor panel.
+	 */
+	public function enqueue_scripts() {
 		if ( ! defined( 'RANK_MATH_VERSION' ) && ! defined( 'WPSEO_VERSION' ) ) {
 			return;
 		}

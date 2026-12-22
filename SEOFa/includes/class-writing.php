@@ -29,17 +29,86 @@ final class Writing {
 			return;
 		}
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue' ) );
+		add_action( 'add_meta_boxes', array( $this, 'add_classic_box' ), 10, 2 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_classic' ) );
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_elementor' ) );
 	}
 
 	/**
-	 * Enqueue the checker and its panel in the post editor.
+	 * Enqueue the checker in the Elementor editor.
 	 */
-	public function enqueue() {
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || 'post' !== $screen->base ) {
+	public function enqueue_elementor() {
+		$this->enqueue_engine();
+		wp_enqueue_script(
+			'seofa-writing-elementor',
+			SEOFA_URL . 'assets/js/seofa-writing-elementor.js',
+			array( 'seofa-writing', 'wp-i18n' ),
+			Editor_Analysis::asset_version( 'assets/js/seofa-writing-elementor.js' ),
+			true
+		);
+		wp_set_script_translations( 'seofa-writing-elementor', 'seofa' );
+	}
+
+	/**
+	 * Whether this post is edited in the classic editor.
+	 *
+	 * @param \WP_Post|null $post Post.
+	 * @return bool
+	 */
+	private function is_classic( $post ) {
+		return $post instanceof \WP_Post && post_type_supports( $post->post_type, 'editor' ) && ! use_block_editor_for_post( $post );
+	}
+
+	/**
+	 * The «Persian writing (SEOfa)» box in the classic editor sidebar. The script fills it.
+	 *
+	 * @param string   $post_type Post type.
+	 * @param \WP_Post $post      Post.
+	 */
+	public function add_classic_box( $post_type, $post = null ) {
+		if ( ! $this->is_classic( $post ) ) {
 			return;
 		}
+		add_meta_box(
+			'seofa-writing',
+			__( 'Persian writing (SEOfa)', 'seofa' ),
+			array( $this, 'render_classic_box' ),
+			null,
+			'side',
+			'low'
+		);
+	}
 
+	/**
+	 * Box markup: an empty container that the script fills.
+	 */
+	public function render_classic_box() {
+		echo '<div id="seofa-writing-box" dir="ltr"><p>' . esc_html__( 'Checking…', 'seofa' ) . '</p></div>';
+	}
+
+	/**
+	 * Enqueue the checker on the classic editor screen.
+	 */
+	public function enqueue_classic() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'post' !== $screen->base || ! $this->is_classic( get_post() ) ) {
+			return;
+		}
+		$this->enqueue_engine();
+		wp_enqueue_script(
+			'seofa-writing-classic',
+			SEOFA_URL . 'assets/js/seofa-writing-classic.js',
+			array( 'seofa-writing', 'wp-i18n', 'jquery' ),
+			Editor_Analysis::asset_version( 'assets/js/seofa-writing-classic.js' ),
+			true
+		);
+		wp_set_script_translations( 'seofa-writing-classic', 'seofa' );
+	}
+
+	/**
+	 * The rules engine, shared by the block editor, classic editor and Elementor scripts.
+	 */
+	private function enqueue_engine() {
 		wp_enqueue_script(
 			'seofa-writing',
 			SEOFA_URL . 'assets/js/seofa-writing.js',
@@ -47,6 +116,18 @@ final class Writing {
 			Editor_Analysis::asset_version( 'assets/js/seofa-writing.js' ),
 			true
 		);
+	}
+
+	/**
+	 * Enqueue the checker and its panel in the block editor.
+	 */
+	public function enqueue() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'post' !== $screen->base ) {
+			return;
+		}
+
+		$this->enqueue_engine();
 		wp_enqueue_script(
 			'seofa-writing-panel',
 			SEOFA_URL . 'assets/js/seofa-writing-panel.js',
