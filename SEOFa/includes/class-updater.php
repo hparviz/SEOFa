@@ -93,7 +93,11 @@ class Updater {
 		return $file;
 	}
 
-	/** @return string */
+	/**
+	 * The plugin's basename, e.g. seofa/seofa.php.
+	 *
+	 * @return string
+	 */
 	private static function basename() {
 		return plugin_basename( SEOFA_FILE );
 	}
