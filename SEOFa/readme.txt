@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,9 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.4.1 =
+* Fix: in the classic editor, Undo after a writing fix now takes back only that fix. Before, when the text had been pasted or set by a script, Undo could empty the editor.
 
 = 0.4.0 =
 * New: keyphrase matching and the writing checker now also work in the classic editor and in Elementor.

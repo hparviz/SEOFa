@@ -62,6 +62,9 @@
 				html: content,
 				write: function ( next ) {
 					if ( ed ) {
+						// Save the text as it is now, so one Undo takes back only this
+						// fix (text set by a script or a paste may have no undo level).
+						ed.undoManager.add();
 						ed.undoManager.transact( function () {
 							ed.setContent( next );
 						} );
