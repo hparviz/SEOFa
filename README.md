@@ -239,7 +239,8 @@ SEOFa/                 the plugin (what the zips contain, as the folder seofa/)
   seofa.php
   readme.txt           WordPress.org readme
   includes/            Normalizer, Slugs, Editor_Analysis, Search, Writing, Settings,
-                       Site_Content (bulk corrections), Backups, Admin, Updater (GitHub edition only)
+                       Site_Content (bulk corrections), Backups, Rest, Admin,
+                       Updater and Translation (GitHub edition only)
   languages/           seofa.pot, Persian .po (edited by hand) and the built .mo / .json
   assets/js/           matcher + Rank Math / Yoast integration, writing checker + block / classic / Elementor UI,
                        site check (seofa-bulk.js, seofa-admin.js)

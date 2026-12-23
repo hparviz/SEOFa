@@ -4,11 +4,11 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Makes Rank Math and Yoast SEO understand Persian (Farsi) keyphrases, fixes the site search for Persian, and corrects Persian writing in one post or the whole site.
+Persian (Farsi) for Rank Math and Yoast SEO: keyphrase matching, clean slugs, better site search, and Persian writing fixes for the whole site.
 
 == Description ==
 
@@ -29,7 +29,7 @@ SEOfa runs next to Rank Math or Yoast SEO (it does not replace them) and fixes t
 
 In the block editor, the classic editor and Elementor, SEOfa teaches the content analysis of Rank Math and Yoast SEO that all the variants above are the same keyphrase: in the content, the introduction, subheadings, the SEO title, the meta description and (Rank Math) the URL.
 
-Only the copy of the text that those plugins analyse is changed. **Your post content is never modified.**
+Only the copy of the text that those plugins analyse is changed. This part never modifies your posts.
 
 = Persian-friendly slugs =
 
@@ -148,6 +148,10 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.6.1 =
+* The site check and the backups use the WordPress REST API, which checks every value before it is used.
+* The WordPress.org edition gets its updates and translations from WordPress.org only.
 
 = 0.6.0 =
 * New: a SEOfa page in the dashboard. It checks the writing of all posts, pages and products, shows every correction first, and fixes one post or the whole site.

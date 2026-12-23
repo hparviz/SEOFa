@@ -1,0 +1,289 @@
+<?php
+/**
+ * Requests of the site check and the backups: POST /wp-json/seofa/v1/….
+ *
+ * WordPress checks the nonce, the permission and every value against the schema below before a method runs.
+ *
+ * @package SEOfa
+ */
+
+namespace SEOfa;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * REST routes for administrators.
+ */
+class Rest {
+
+	const SPACE = 'seofa/v1';
+
+	/** Most posts in one request. */
+	const BATCH = 10;
+
+	/** Seconds after which a request leaves the rest of its posts for the next one. */
+	const TIME = 12;
+
+	/** Hooks. */
+	public function register() {
+		add_action( 'rest_api_init', array( $this, 'routes' ) );
+	}
+
+	/** The routes and the values they accept. */
+	public function routes() {
+		$ids    = array(
+			'type'     => 'array',
+			'required' => true,
+			'maxItems' => self::BATCH,
+			'items'    => array(
+				'type'    => 'integer',
+				'minimum' => 1,
+			),
+		);
+		$run    = array(
+			'type'    => 'string',
+			'pattern' => '^(\d{14}[a-z0-9]{5})?$',
+			'default' => '',
+		);
+		$flag   = array(
+			'type'    => 'boolean',
+			'default' => false,
+		);
+		$field  = array(
+			'type'                 => 'object',
+			'additionalProperties' => false,
+			'properties'           => array(
+				'key'   => array(
+					'type'     => 'string',
+					'pattern'  => '^[A-Za-z0-9_:.-]+$',
+					'required' => true,
+				),
+				'md5'   => array(
+					'type'     => 'string',
+					'pattern'  => '^[a-f0-9]{32}$',
+					'required' => true,
+				),
+				// [ start byte, end byte, text ]; Site_Content::is_safe() decides which texts are allowed.
+				'edits' => array(
+					'type'     => 'array',
+					'required' => true,
+					'items'    => array(
+						'type'     => 'array',
+						'minItems' => 3,
+						'maxItems' => 3,
+						'items'    => array( 'type' => array( 'integer', 'string' ) ),
+					),
+				),
+			),
+		);
+		$posts  = array(
+			'type'     => 'array',
+			'required' => true,
+			'maxItems' => self::BATCH,
+			'items'    => array(
+				'type'                 => 'object',
+				'additionalProperties' => false,
+				'properties'           => array(
+					'id'     => array(
+						'type'     => 'integer',
+						'required' => true,
+					),
+					'count'  => array(
+						'type'     => 'integer',
+						'minimum'  => 0,
+						'required' => true,
+					),
+					'fields' => array(
+						'type'     => 'array',
+						'required' => true,
+						'items'    => $field,
+					),
+				),
+			),
+		);
+		$phrase = array(
+			'type'      => 'string',
+			'required'  => true,
+			'maxLength' => Settings::MAX_LENGTH,
+		);
+		$routes = array(
+			'ids'        => array(),
+			'items'      => array( 'ids' => $ids ),
+			'fix'        => array(
+				'run'   => $run,
+				'posts' => $posts,
+			),
+			'ignore'     => array(
+				'phrase' => $phrase,
+				'add'    => $flag,
+			),
+			'runs'       => array(),
+			'rows'       => array( 'run' => $run ),
+			'restore'    => array(
+				'ids'   => $ids,
+				'force' => $flag,
+			),
+			'delete_run' => array( 'run' => $run ),
+		);
+		foreach ( $routes as $name => $args ) {
+			register_rest_route(
+				self::SPACE,
+				'/' . $name,
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( $this, $name ),
+					'permission_callback' => array( $this, 'allowed' ),
+					'args'                => $args,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Only administrators.
+	 *
+	 * @return bool
+	 */
+	public function allowed() {
+		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * IDs of the posts to check.
+	 *
+	 * @return int[]
+	 */
+	public function ids() {
+		return Site_Content::ids();
+	}
+
+	/**
+	 * Texts of some posts.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function items( $request ) {
+		return array_values( array_filter( array_map( array( Site_Content::class, 'item' ), $request['ids'] ) ) );
+	}
+
+	/**
+	 * Correct some posts.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function fix( $request ) {
+		self::load_post_lock();
+		$run     = '' !== $request['run'] ? $request['run'] : Backups::new_run();
+		$results = array();
+		foreach ( $request['posts'] as $post ) {
+			$results[ $post['id'] ] = $this->is_late() ? 'later' : Site_Content::fix( $post['id'], $post['fields'], $run, $post['count'] );
+		}
+		return array(
+			'run'     => $run,
+			'results' => (object) $results,
+		);
+	}
+
+	/**
+	 * Leave a phrase alone, or stop doing so.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return string[]
+	 */
+	public function ignore( $request ) {
+		return Settings::set_ignored( $request['phrase'], $request['add'] );
+	}
+
+	/**
+	 * List of runs.
+	 *
+	 * @return array
+	 */
+	public function runs() {
+		$runs = array();
+		foreach ( Backups::runs() as $run ) {
+			$user   = get_userdata( (int) $run['user_id'] );
+			$runs[] = array(
+				'run'      => $run['run'],
+				'date'     => get_date_from_gmt( $run['created'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ),
+				'user'     => $user ? $user->display_name : '',
+				'items'    => (int) $run['items'],
+				'changes'  => (int) $run['changes'],
+				'restored' => (int) $run['restored'],
+				'size'     => size_format( (int) $run['bytes'], 1 ),
+			);
+		}
+		return $runs;
+	}
+
+	/**
+	 * Posts of a run.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function rows( $request ) {
+		$rows = array();
+		foreach ( Backups::rows( $request['run'] ) as $row ) {
+			$post   = get_post( (int) $row['post_id'] );
+			$rows[] = array(
+				'id'       => (int) $row['id'],
+				'title'    => $post && '' !== $post->post_title ? wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES ) : '#' . (int) $row['post_id'],
+				'edit'     => $post ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
+				'changes'  => (int) $row['changes'],
+				'restored' => (bool) $row['restored'],
+			);
+		}
+		return $rows;
+	}
+
+	/**
+	 * Put the texts of some backups back.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return object
+	 */
+	public function restore( $request ) {
+		self::load_post_lock();
+		$results = array();
+		foreach ( $request['ids'] as $id ) {
+			$results[ $id ] = $this->is_late() ? 'later' : Backups::restore( $id, $request['force'] );
+		}
+		return (object) $results;
+	}
+
+	/**
+	 * Delete the backups of a run.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return bool
+	 */
+	public function delete_run( $request ) {
+		if ( '' !== $request['run'] ) {
+			Backups::delete( $request['run'] );
+		}
+		return true;
+	}
+
+	/** WordPress loads wp_check_post_lock() only in the dashboard; it tells whether someone is editing a post. */
+	private static function load_post_lock() {
+		require_once ABSPATH . 'wp-admin/includes/post.php';
+	}
+
+	/**
+	 * Whether this request has run long enough. Slow servers stop a request after 30 seconds, and a
+	 * post must never be cut off in the middle. The first post of a request is always done.
+	 *
+	 * @return bool
+	 */
+	private function is_late() {
+		static $start = 0;
+		if ( ! $start ) {
+			$start = microtime( true );
+			return false;
+		}
+		return microtime( true ) - $start > self::TIME;
+	}
+}

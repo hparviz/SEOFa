@@ -103,6 +103,51 @@ $check( 'site: and comes back from it', 'متن تازه', $raw( 'post_content' 
 Backups::delete( $run2 );
 $check( 'site: a deleted backup is gone', 'gone', Backups::restore( $row2 ) );
 
+// REST requests.
+$call = static function ( $name, $body ) {
+	$request = new WP_REST_Request( 'POST', '/seofa/v1/' . $name );
+	$request->set_header( 'Content-Type', 'application/json' );
+	$request->set_body( wp_json_encode( $body ) );
+	$response = rest_do_request( $request );
+	return array( $response->get_status(), json_decode( wp_json_encode( $response->get_data() ), true ) );
+};
+$now  = 'متن تازه می شود';
+wp_update_post( array( 'ID' => $id, 'post_content' => $now ) );
+$post = array( 'id' => $id, 'count' => 1, 'fields' => array( $field( 'post_content', $now, $edit( $now, ' شود', $z . 'شود' ) ) ) );
+$space = $post;
+$space['fields'][0]['edits'] = array( array( 6, 7, '  ' ) );
+$bad  = $post;
+$bad['fields'][0]['md5'] = 'x';
+$check( 'rest: ids', true, in_array( $id, $call( 'ids', array() )[1], true ) );
+$check( 'rest: items', $now, wp_list_pluck( $call( 'items', array( 'ids' => array( $id ) ) )[1][0]['fields'], 'text', 'key' )['post_content'] );
+$check( 'rest: a bad fingerprint is refused', 400, $call( 'fix', array( 'posts' => array( $bad ) ) )[0] );
+$check( 'rest: a bad run is refused', 400, $call( 'rows', array( 'run' => "1' OR 1" ) )[0] );
+$check( 'rest: too many posts are refused', 400, $call( 'items', array( 'ids' => range( 1, 11 ) ) )[0] );
+$got = $call( 'fix', array( 'posts' => array( $post ) ) );
+$check( 'rest: corrected', array( 200, 'done' ), array( $got[0], $got[1]['results'][ $id ] ?? null ) );
+$check( 'rest: the ZWNJ arrives', "متن تازه می{$z}شود", $raw( 'post_content' ) );
+$run3 = $got[1]['run'];
+$rows = $call( 'rows', array( 'run' => $run3 ) )[1];
+$got  = $call( 'restore', array( 'ids' => array( $rows[0]['id'] ) ) );
+$check( 'rest: restored', 'done', $got[1][ $rows[0]['id'] ] ?? null );
+$check( 'rest: the old text is back', $now, $raw( 'post_content' ) );
+$got = $call( 'fix', array( 'run' => $run3, 'posts' => array( $space ) ) );
+$check( 'rest: spaces are kept as they are', array( 'done', 'متن  تازه می شود' ), array( $got[1]['results'][ $id ] ?? null, $raw( 'post_content' ) ) );
+$check( 'rest: ignore keeps the ZWNJ', array( "کتاب{$z}ها ها" ), $call( 'ignore', array( 'phrase' => "کتاب{$z}ها ها", 'add' => true ) )[1] );
+$call( 'ignore', array( 'phrase' => "کتاب{$z}ها ها", 'add' => false ) );
+$other = wp_insert_user( array( 'user_login' => 'seofa_lock', 'user_pass' => wp_generate_password(), 'role' => 'editor' ) );
+update_post_meta( $id, '_edit_lock', time() . ':' . $other );
+$check( 'rest: a post that someone edits is left alone', 'locked', $call( 'fix', array( 'posts' => array( $post ) ) )[1]['results'][ $id ] ?? null );
+delete_post_meta( $id, '_edit_lock' );
+wp_set_current_user( $other );
+$check( 'rest: editors are refused', 403, $call( 'ids', array() )[0] );
+wp_set_current_user( 0 );
+$check( 'rest: visitors are refused', 401, $call( 'ids', array() )[0] );
+wp_set_current_user( 1 );
+require_once ABSPATH . 'wp-admin/includes/user.php';
+wp_delete_user( $other );
+$check( 'rest: delete a run', array(), $call( 'delete_run', array( 'run' => $run3 ) )[1] ? $call( 'rows', array( 'run' => $run3 ) )[1] : null );
+
 // Permissions.
 wp_set_current_user( 0 );
 $check( 'site: visitors cannot correct', 'denied', Site_Content::fix( $id, array(), $run, 0 ) );
