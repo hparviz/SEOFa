@@ -1,7 +1,7 @@
 <?php
 /**
  * The SEOfa page in the dashboard: site check, backups, settings and guide. Also the links on the
- * Plugins screen and the bundled translations.
+ * Plugins screen.
  *
  * @package SEOfa
  */
@@ -11,46 +11,19 @@ namespace SEOfa;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The admin page and its requests.
+ * The admin page.
  */
 class Admin {
 
-	const PAGE  = 'seofa';
-	const NONCE = 'seofa_tools';
-
-	/** Most posts in one request. */
-	const BATCH = 10;
-
-	/** Seconds after which a request leaves the rest of its posts for the next one. */
-	const TIME = 12;
+	const PAGE = 'seofa';
 
 	/** Hooks. */
 	public function register() {
-		add_action( 'init', array( $this, 'load_translation' ), 1 );
 		add_filter( 'plugin_row_meta', array( $this, 'row_meta' ), 10, 2 );
 		add_filter( 'plugin_action_links_' . plugin_basename( SEOFA_FILE ), array( $this, 'action_links' ) );
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_init', array( $this, 'register_setting' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
-		add_action( 'admin_post_seofa_check_updates', array( $this, 'check_updates' ) );
-		foreach ( array( 'ids', 'items', 'fix', 'ignore', 'runs', 'rows', 'restore', 'delete_run' ) as $name ) {
-			add_action( 'wp_ajax_seofa_' . $name, array( $this, 'ajax_' . $name ) );
-		}
-	}
-
-	/**
-	 * Load the translation shipped with the plugin (languages/seofa-{locale}.mo) when there is
-	 * no language pack from translate.wordpress.org for the user's language.
-	 */
-	public function load_translation() {
-		$locale = determine_locale();
-		if ( is_readable( WP_LANG_DIR . '/plugins/seofa-' . $locale . '.mo' ) ) {
-			return;
-		}
-		$mo = SEOFA_DIR . 'languages/seofa-' . $locale . '.mo';
-		if ( is_readable( $mo ) ) {
-			load_textdomain( 'seofa', $mo );
-		}
 	}
 
 	/**
@@ -91,7 +64,7 @@ class Admin {
 	 * @param string $tab Tab.
 	 * @return string
 	 */
-	private static function url( $tab = 'check' ) {
+	public static function url( $tab = 'check' ) {
 		return add_query_arg(
 			array(
 				'page' => self::PAGE,
@@ -139,9 +112,9 @@ class Admin {
 			'seofa-admin',
 			'window.seofaAdmin = ' . wp_json_encode(
 				array(
-					'ajax'    => admin_url( 'admin-ajax.php' ),
-					'nonce'   => wp_create_nonce( self::NONCE ),
-					'batch'   => self::BATCH,
+					'rest'    => rest_url( Rest::SPACE . '/' ),
+					'nonce'   => wp_create_nonce( 'wp_rest' ),
+					'batch'   => Rest::BATCH,
 					'locale'  => str_replace( '_', '-', determine_locale() ),
 					'backups' => self::url( 'backups' ),
 				),
@@ -149,161 +122,6 @@ class Admin {
 			) . ';',
 			'before'
 		);
-	}
-
-	/* ------------------------------------------------------------------ Requests */
-
-	/**
-	 * Allow only administrators with a valid nonce, and read the JSON of the request.
-	 *
-	 * @return array
-	 */
-	private function request() {
-		check_ajax_referer( self::NONCE, 'nonce' );
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( null, 403 );
-		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON; every value is checked where it is used.
-		$data = isset( $_POST['payload'] ) ? json_decode( wp_unslash( $_POST['payload'] ), true ) : null;
-		return is_array( $data ) ? $data : array();
-	}
-
-	/**
-	 * Name of a run from a request, or empty.
-	 *
-	 * @param array $data Request.
-	 * @return string
-	 */
-	private static function run( $data ) {
-		$run = $data['run'] ?? '';
-		return is_string( $run ) && preg_match( '/^\d{14}[a-z0-9]{5}$/', $run ) ? $run : '';
-	}
-
-	/** IDs of the posts to check. */
-	public function ajax_ids() {
-		$this->request();
-		wp_send_json_success( Site_Content::ids() );
-	}
-
-	/** Texts of some posts. */
-	public function ajax_items() {
-		$data  = $this->request();
-		$items = array();
-		foreach ( array_slice( (array) ( $data['ids'] ?? array() ), 0, self::BATCH ) as $id ) {
-			$item = Site_Content::item( absint( $id ) );
-			if ( $item ) {
-				$items[] = $item;
-			}
-		}
-		wp_send_json_success( $items );
-	}
-
-	/** Correct some posts. */
-	public function ajax_fix() {
-		$data    = $this->request();
-		$run     = self::run( $data );
-		$run     = '' !== $run ? $run : Backups::new_run();
-		$results = array();
-		foreach ( array_slice( (array) ( $data['posts'] ?? array() ), 0, self::BATCH ) as $post ) {
-			if ( ! is_array( $post ) || ! isset( $post['id'], $post['fields'] ) || ! is_array( $post['fields'] ) ) {
-				continue;
-			}
-			$id             = absint( $post['id'] );
-			$results[ $id ] = $this->is_late() ? 'later' : Site_Content::fix( $id, $post['fields'], $run, absint( $post['count'] ?? 0 ) );
-		}
-		wp_send_json_success(
-			array(
-				'run'     => $run,
-				'results' => (object) $results,
-			)
-		);
-	}
-
-	/** Leave a phrase alone, or stop doing so. */
-	public function ajax_ignore() {
-		$data = $this->request();
-		wp_send_json_success( Settings::set_ignored( is_string( $data['phrase'] ?? null ) ? $data['phrase'] : '', ! empty( $data['add'] ) ) );
-	}
-
-	/** List of runs. */
-	public function ajax_runs() {
-		$this->request();
-		$runs = array();
-		foreach ( Backups::runs() as $run ) {
-			$user   = get_userdata( (int) $run['user_id'] );
-			$runs[] = array(
-				'run'      => $run['run'],
-				'date'     => get_date_from_gmt( $run['created'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ),
-				'user'     => $user ? $user->display_name : '',
-				'items'    => (int) $run['items'],
-				'changes'  => (int) $run['changes'],
-				'restored' => (int) $run['restored'],
-				'size'     => size_format( (int) $run['bytes'], 1 ),
-			);
-		}
-		wp_send_json_success( $runs );
-	}
-
-	/** Posts of a run. */
-	public function ajax_rows() {
-		$rows = array();
-		foreach ( Backups::rows( self::run( $this->request() ) ) as $row ) {
-			$post   = get_post( (int) $row['post_id'] );
-			$rows[] = array(
-				'id'       => (int) $row['id'],
-				'title'    => $post && '' !== $post->post_title ? wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES ) : '#' . (int) $row['post_id'],
-				'edit'     => $post ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
-				'changes'  => (int) $row['changes'],
-				'restored' => (bool) $row['restored'],
-			);
-		}
-		wp_send_json_success( $rows );
-	}
-
-	/** Put the texts of some backups back. */
-	public function ajax_restore() {
-		$data    = $this->request();
-		$results = array();
-		foreach ( array_slice( (array) ( $data['ids'] ?? array() ), 0, self::BATCH ) as $id ) {
-			$id             = absint( $id );
-			$results[ $id ] = $this->is_late() ? 'later' : Backups::restore( $id, ! empty( $data['force'] ) );
-		}
-		wp_send_json_success( (object) $results );
-	}
-
-	/**
-	 * Whether this request has run long enough. Slow servers stop a request after 30 seconds, and a
-	 * post must never be cut off in the middle. The first post of a request is always done.
-	 *
-	 * @return bool
-	 */
-	private function is_late() {
-		static $start = 0;
-		if ( ! $start ) {
-			$start = microtime( true );
-			return false;
-		}
-		return microtime( true ) - $start > self::TIME;
-	}
-
-	/** Delete the backups of a run. */
-	public function ajax_delete_run() {
-		$run = self::run( $this->request() );
-		if ( '' !== $run ) {
-			Backups::delete( $run );
-		}
-		wp_send_json_success();
-	}
-
-	/** Ask GitHub for a new version now (GitHub edition). */
-	public function check_updates() {
-		check_admin_referer( 'seofa_check_updates' );
-		if ( ! current_user_can( 'update_plugins' ) ) {
-			wp_die( esc_html__( 'You are not allowed to update plugins.', 'seofa' ), 403 );
-		}
-		$rel = class_exists( __NAMESPACE__ . '\Updater' ) ? Updater::refresh() : array();
-		wp_safe_redirect( add_query_arg( 'seofa_update', $rel ? 'ok' : 'failed', self::url( 'settings' ) ) );
-		exit;
 	}
 
 	/* ------------------------------------------------------------------ Page */
@@ -525,7 +343,7 @@ class Admin {
 		echo '<p><a href="https://github.com/hparviz/SEOFa#readme" target="_blank" rel="noopener">' . esc_html__( 'Full guide on GitHub', 'seofa' ) . '</a></p>';
 	}
 
-	/** Author and updates. */
+	/** Side column: the author, and cards that are added with the seofa_sidebar action. */
 	private function render_sidebar() {
 		$links = array(
 			array( 'https://hparviz.ir', 'dashicons-admin-site-alt3', 'hparviz.ir', 'site' ),
@@ -535,9 +353,10 @@ class Admin {
 		);
 		?>
 		<aside class="seofa-side">
-			<div class="seofa-card">
-				<?php $this->render_updates(); ?>
-			</div>
+			<?php
+			/** Cards above the author's card. */
+			do_action( 'seofa_sidebar' );
+			?>
 			<div class="seofa-card seofa-author">
 				<div class="seofa-avatar" aria-hidden="true">HP</div>
 				<h3><?php esc_html_e( 'Hamid Parviz', 'seofa' ); ?></h3>
@@ -549,55 +368,6 @@ class Admin {
 				</ul>
 			</div>
 		</aside>
-		<?php
-	}
-
-	/** Installed version, latest version, and a button to look for a new one. */
-	private function render_updates() {
-		$github = class_exists( __NAMESPACE__ . '\Updater' );
-		$rel    = $github ? Updater::known() : array();
-		$latest = $rel['version'] ?? '';
-		$newer  = $latest && version_compare( $latest, SEOFA_VERSION, '>' );
-		$asked  = isset( $_GET['seofa_update'] ) ? sanitize_key( wp_unslash( $_GET['seofa_update'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message.
-		?>
-		<h3><span class="dashicons dashicons-update" aria-hidden="true"></span> <?php esc_html_e( 'Updates', 'seofa' ); ?></h3>
-		<p><?php esc_html_e( 'Installed version:', 'seofa' ); ?> <code dir="ltr"><?php echo esc_html( SEOFA_VERSION ); ?></code></p>
-		<?php if ( ! $github ) : ?>
-			<p class="seofa-muted"><?php esc_html_e( 'Updates come from WordPress.org and appear on the Plugins page.', 'seofa' ); ?></p>
-			<?php
-			return;
-		endif;
-		if ( 'failed' === $asked ) :
-			?>
-			<p class="seofa-bad"><?php esc_html_e( 'GitHub did not answer. The connection from your server may be slow or blocked; try again in a few minutes.', 'seofa' ); ?></p>
-		<?php endif; ?>
-		<?php if ( $latest ) : ?>
-			<p><?php esc_html_e( 'Latest version:', 'seofa' ); ?> <code dir="ltr"><?php echo esc_html( $latest ); ?></code>
-				<?php if ( ! $newer ) : ?>
-					<span class="seofa-pill"><?php esc_html_e( 'You are up to date', 'seofa' ); ?></span>
-				<?php endif; ?>
-			</p>
-			<?php if ( ! empty( $rel['checked'] ) ) : ?>
-				<p class="seofa-muted">
-					<?php
-					/* translators: %s: time since the last check, e.g. "5 mins". */
-					printf( esc_html__( 'Last checked %s ago.', 'seofa' ), esc_html( human_time_diff( (int) $rel['checked'] ) ) );
-					?>
-				</p>
-			<?php endif; ?>
-		<?php endif; ?>
-		<?php
-		if ( $newer && current_user_can( 'update_plugins' ) ) :
-			$file = plugin_basename( SEOFA_FILE );
-			?>
-			<p><a class="button button-primary" href="<?php echo esc_url( wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . rawurlencode( $file ) ), 'upgrade-plugin_' . $file ) ); ?>"><?php esc_html_e( 'Update now', 'seofa' ); ?></a></p>
-		<?php endif; ?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="seofa_check_updates">
-			<?php wp_nonce_field( 'seofa_check_updates' ); ?>
-			<button type="submit" class="button"><?php esc_html_e( 'Check for a new version', 'seofa' ); ?></button>
-			<a class="button button-link" href="https://github.com/hparviz/SEOFa/releases" target="_blank" rel="noopener"><?php esc_html_e( 'Changes', 'seofa' ); ?></a>
-		</form>
 		<?php
 	}
 }

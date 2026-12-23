@@ -113,20 +113,20 @@
 	}
 
 	function request( action, payload, again ) {
-		var body = new FormData();
-		body.append( 'action', 'seofa_' + action );
-		body.append( 'nonce', config.nonce );
-		body.append( 'payload', JSON.stringify( payload || {} ) );
-		return fetch( config.ajax, { method: 'POST', credentials: 'same-origin', body: body } ).then( function ( res ) {
-			if ( res.status === 403 ) {
+		var url = config.rest + action; // Without pretty permalinks the address already has a «?».
+		return fetch( url + ( url.indexOf( '?' ) < 0 ? '?' : '&' ) + '_locale=user', {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': config.nonce },
+			body: JSON.stringify( payload || {} ),
+		} ).then( function ( res ) {
+			if ( res.status === 401 || res.status === 403 ) {
 				throw new Error( 'session' );
 			}
-			return res.json();
-		} ).then( function ( json ) {
-			if ( ! json || ! json.success ) {
+			if ( ! res.ok ) {
 				throw new Error( 'server' );
 			}
-			return json.data;
+			return res.json();
 		} ).catch( function ( e ) {
 			// A slow server drops a request now and then: try once more.
 			if ( again || e.message === 'session' ) {

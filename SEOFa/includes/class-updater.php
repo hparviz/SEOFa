@@ -37,6 +37,8 @@ class Updater {
 		add_filter( 'plugins_api', array( __CLASS__, 'info' ), 10, 3 );
 		add_filter( 'upgrader_source_selection', array( __CLASS__, 'fix_folder' ), 10, 4 );
 		add_filter( 'upgrader_pre_download', array( __CLASS__, 'download' ), 10, 2 );
+		add_action( 'admin_post_seofa_check_updates', array( __CLASS__, 'check_updates' ) );
+		add_action( 'seofa_sidebar', array( __CLASS__, 'render' ) );
 		add_action( 'http_api_curl', array( __CLASS__, 'curl_options' ), 10, 3 );
 	}
 
@@ -261,5 +263,62 @@ class Updater {
 			return $target;
 		}
 		return new \WP_Error( 'seofa_rename', __( 'Could not rename the update folder.', 'seofa' ) );
+	}
+
+	/** Ask GitHub for a new version now. */
+	public static function check_updates() {
+		check_admin_referer( 'seofa_check_updates' );
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die( esc_html__( 'You are not allowed to update plugins.', 'seofa' ), 403 );
+		}
+		$rel = self::refresh();
+		wp_safe_redirect( add_query_arg( 'seofa_update', $rel ? 'ok' : 'failed', Admin::url( 'settings' ) ) );
+		exit;
+	}
+
+	/** Installed version, latest version, and a button to look for a new one. */
+	public static function render() {
+		$rel    = self::known();
+		$latest = $rel['version'] ?? '';
+		$newer  = $latest && version_compare( $latest, SEOFA_VERSION, '>' );
+		$asked  = isset( $_GET['seofa_update'] ) ? sanitize_key( wp_unslash( $_GET['seofa_update'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message.
+		?>
+		<div class="seofa-card">
+		<h3><span class="dashicons dashicons-update" aria-hidden="true"></span> <?php esc_html_e( 'Updates', 'seofa' ); ?></h3>
+		<p><?php esc_html_e( 'Installed version:', 'seofa' ); ?> <code dir="ltr"><?php echo esc_html( SEOFA_VERSION ); ?></code></p>
+		<?php
+		if ( 'failed' === $asked ) :
+			?>
+			<p class="seofa-bad"><?php esc_html_e( 'GitHub did not answer. The connection from your server may be slow or blocked; try again in a few minutes.', 'seofa' ); ?></p>
+		<?php endif; ?>
+		<?php if ( $latest ) : ?>
+			<p><?php esc_html_e( 'Latest version:', 'seofa' ); ?> <code dir="ltr"><?php echo esc_html( $latest ); ?></code>
+				<?php if ( ! $newer ) : ?>
+					<span class="seofa-pill"><?php esc_html_e( 'You are up to date', 'seofa' ); ?></span>
+				<?php endif; ?>
+			</p>
+			<?php if ( ! empty( $rel['checked'] ) ) : ?>
+				<p class="seofa-muted">
+					<?php
+					/* translators: %s: time since the last check, e.g. "5 mins". */
+					printf( esc_html__( 'Last checked %s ago.', 'seofa' ), esc_html( human_time_diff( (int) $rel['checked'] ) ) );
+					?>
+				</p>
+			<?php endif; ?>
+		<?php endif; ?>
+		<?php
+		if ( $newer && current_user_can( 'update_plugins' ) ) :
+			$file = plugin_basename( SEOFA_FILE );
+			?>
+			<p><a class="button button-primary" href="<?php echo esc_url( wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . rawurlencode( $file ) ), 'upgrade-plugin_' . $file ) ); ?>"><?php esc_html_e( 'Update now', 'seofa' ); ?></a></p>
+		<?php endif; ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="seofa_check_updates">
+			<?php wp_nonce_field( 'seofa_check_updates' ); ?>
+			<button type="submit" class="button"><?php esc_html_e( 'Check for a new version', 'seofa' ); ?></button>
+			<a class="button button-link" href="https://github.com/hparviz/SEOFa/releases" target="_blank" rel="noopener"><?php esc_html_e( 'Changes', 'seofa' ); ?></a>
+		</form>
+		</div>
+		<?php
 	}
 }

@@ -10,281 +10,277 @@ msgstr ""
 msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker for one post or the whole site, with backups."
 msgstr ""
 
-#: seofa.php includes/class-admin.php:543 includes/class-updater.php:229
+#: seofa.php includes/class-admin.php:362 includes/class-updater.php:231
 msgid "Hamid Parviz"
 msgstr ""
 
-#: includes/class-admin.php:66 includes/class-admin.php:532
+#: includes/class-admin.php:39 includes/class-admin.php:350
 msgid "Telegram channel"
 msgstr ""
 
-#: includes/class-admin.php:67 includes/class-admin.php:321 includes/class-admin.php:350
+#: includes/class-admin.php:40 includes/class-admin.php:139 includes/class-admin.php:168
 msgid "Guide"
 msgstr ""
 
-#: includes/class-admin.php:81
+#: includes/class-admin.php:54
 msgid "Check the site"
 msgstr ""
 
-#: includes/class-admin.php:82 includes/class-admin.php:320
+#: includes/class-admin.php:55 includes/class-admin.php:138
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin.php:106 includes/class-admin.php:106 includes/class-admin.php:340 includes/class-admin.php:346
+#: includes/class-admin.php:79 includes/class-admin.php:79 includes/class-admin.php:158 includes/class-admin.php:164
 msgid "SEOfa"
 msgstr ""
 
-#: includes/class-admin.php:302
-msgid "You are not allowed to update plugins."
-msgstr ""
-
-#: includes/class-admin.php:318
+#: includes/class-admin.php:136
 msgid "Check and fix the site"
 msgstr ""
 
-#: includes/class-admin.php:319 assets/js/seofa-admin.js:362 assets/js/seofa-admin.js:569
+#: includes/class-admin.php:137 assets/js/seofa-admin.js:362 assets/js/seofa-admin.js:569
 msgid "Backups and restore"
 msgstr ""
 
-#: includes/class-admin.php:347
+#: includes/class-admin.php:165
 msgid "Persian for Rank Math and Yoast SEO, clean Persian slugs, a site search that finds every spelling, and correct Persian writing."
 msgstr ""
 
-#: includes/class-admin.php:368
+#: includes/class-admin.php:186
 msgid "Loading…"
 msgstr ""
 
-#: includes/class-admin.php:369
+#: includes/class-admin.php:187
 msgid "This page needs JavaScript."
 msgstr ""
 
-#: includes/class-admin.php:420
+#: includes/class-admin.php:238
 msgid "Persian keyphrases in Rank Math and Yoast SEO"
 msgstr ""
 
-#: includes/class-admin.php:420
+#: includes/class-admin.php:238
 msgid "The score counts «ي/ی», ZWNJ, plurals and ezafe as the same keyphrase."
 msgstr ""
 
-#: includes/class-admin.php:421
+#: includes/class-admin.php:239
 msgid "Persian writing checker in the editors"
 msgstr ""
 
-#: includes/class-admin.php:421
+#: includes/class-admin.php:239
 msgid "Shows suggestions next to the post in the block editor, the classic editor and Elementor."
 msgstr ""
 
-#: includes/class-admin.php:422
+#: includes/class-admin.php:240
 msgid "Clean Persian slugs for new posts"
 msgstr ""
 
-#: includes/class-admin.php:422
+#: includes/class-admin.php:240
 msgid "Addresses that are already saved never change."
 msgstr ""
 
-#: includes/class-admin.php:423
+#: includes/class-admin.php:241
 msgid "Persian site search"
 msgstr ""
 
-#: includes/class-admin.php:423
+#: includes/class-admin.php:241
 msgid "Finds words in every spelling, also WooCommerce products."
 msgstr ""
 
-#: includes/class-admin.php:426 assets/js/seofa-admin.js:21 assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
+#: includes/class-admin.php:244 assets/js/seofa-admin.js:21 assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
 msgid "Zero-width non-joiner after «می»"
 msgstr ""
 
-#: includes/class-admin.php:427 assets/js/seofa-admin.js:22 assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
+#: includes/class-admin.php:245 assets/js/seofa-admin.js:22 assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
 msgid "Zero-width non-joiner before «ها» or «ترین»"
 msgstr ""
 
-#: includes/class-admin.php:428 assets/js/seofa-admin.js:23 assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
+#: includes/class-admin.php:246 assets/js/seofa-admin.js:23 assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
 msgid "Zero-width non-joiner before «ای», «اند» or «تر»"
 msgstr ""
 
-#: includes/class-admin.php:429 assets/js/seofa-admin.js:24 assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
+#: includes/class-admin.php:247 assets/js/seofa-admin.js:24 assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
 msgid "Arabic letters «ي» or «ك»"
 msgstr ""
 
-#: includes/class-admin.php:430 assets/js/seofa-admin.js:25 assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
+#: includes/class-admin.php:248 assets/js/seofa-admin.js:25 assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
 msgid "Spacing around punctuation"
 msgstr ""
 
-#: includes/class-admin.php:431 assets/js/seofa-admin.js:26 assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
+#: includes/class-admin.php:249 assets/js/seofa-admin.js:26 assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
 msgid "Persian quotation marks «»"
 msgstr ""
 
-#: includes/class-admin.php:437
+#: includes/class-admin.php:255
 msgid "Parts of SEOfa"
 msgstr ""
 
-#: includes/class-admin.php:437
+#: includes/class-admin.php:255
 msgid "Turn off what you do not need."
 msgstr ""
 
-#: includes/class-admin.php:445
+#: includes/class-admin.php:263
 msgid "Writing rules"
 msgstr ""
 
-#: includes/class-admin.php:445
+#: includes/class-admin.php:263
 msgid "For the editors and the site check."
 msgstr ""
 
-#: includes/class-admin.php:453 includes/class-admin.php:454
+#: includes/class-admin.php:271 includes/class-admin.php:272
 msgid "Phrases to leave alone"
 msgstr ""
 
-#: includes/class-admin.php:453
+#: includes/class-admin.php:271
 msgid "One phrase on each line, as it is written on your site. The «Ignore» button of the site check adds to this list."
 msgstr ""
 
-#: includes/class-admin.php:458
+#: includes/class-admin.php:276
 msgid "What the site check covers"
 msgstr ""
 
-#: includes/class-admin.php:466
+#: includes/class-admin.php:284
 msgid "When the plugin is deleted"
 msgstr ""
 
-#: includes/class-admin.php:467
+#: includes/class-admin.php:285
 msgid "Also delete the settings and all backups"
 msgstr ""
 
-#: includes/class-admin.php:467
+#: includes/class-admin.php:285
 msgid "Leave this off if you may install SEOfa again: without the backups a correction can no longer be undone."
 msgstr ""
 
-#: includes/class-admin.php:479
+#: includes/class-admin.php:297
 msgid "Fix the writing of the whole site"
 msgstr ""
 
-#: includes/class-admin.php:481
+#: includes/class-admin.php:299
 msgid "Open «Check and fix the site» and click «Check the whole site». Nothing changes in this step."
 msgstr ""
 
-#: includes/class-admin.php:482
+#: includes/class-admin.php:300
 msgid "Look through the list of corrections. If one is wrong for your site, click «Ignore»; it is left alone from then on, everywhere."
 msgstr ""
 
-#: includes/class-admin.php:483
+#: includes/class-admin.php:301
 msgid "Try one post first with its own «Fix» button and look at it on the site. Then click «Fix all»."
 msgstr ""
 
-#: includes/class-admin.php:484
+#: includes/class-admin.php:302
 msgid "Keep the page open until it is done. If you use a cache plugin, clear the cache at the end."
 msgstr ""
 
-#: includes/class-admin.php:489
+#: includes/class-admin.php:307
 msgid "Undo a correction"
 msgstr ""
 
-#: includes/class-admin.php:491
+#: includes/class-admin.php:309
 msgid "Before each correction the old text is stored. Open «Backups and restore» and click «Restore» for a whole run, or for one post."
 msgstr ""
 
-#: includes/class-admin.php:492
+#: includes/class-admin.php:310
 msgid "A post that you edited after the correction is not overwritten; you can restore it on its own if you want the old text back."
 msgstr ""
 
-#: includes/class-admin.php:493
+#: includes/class-admin.php:311
 msgid "After several runs, restore the newest one first."
 msgstr ""
 
-#: includes/class-admin.php:494
+#: includes/class-admin.php:312
 msgid "Backups are kept until you delete them. They hold only the title, text, short description, SEO title and meta description, so keep the normal backup of your site too."
 msgstr ""
 
-#: includes/class-admin.php:499
+#: includes/class-admin.php:317
 msgid "Fix one post while you write"
 msgstr ""
 
-#: includes/class-admin.php:501
+#: includes/class-admin.php:319
 msgid "Block editor: the «Persian writing (SEOfa)» section in the sidebar of the post."
 msgstr ""
 
-#: includes/class-admin.php:502
+#: includes/class-admin.php:320
 msgid "Classic editor and WooCommerce products: the «Persian writing (SEOfa)» box in the side column."
 msgstr ""
 
-#: includes/class-admin.php:503
+#: includes/class-admin.php:321
 msgid "Elementor: the button in the bottom corner of the editor."
 msgstr ""
 
-#: includes/class-admin.php:504
+#: includes/class-admin.php:322
 msgid "Save the post afterwards. These corrections are undone with the editor's own Undo or the post's revisions, not from «Backups and restore»."
 msgstr ""
 
-#: includes/class-admin.php:509
+#: includes/class-admin.php:327
 msgid "Rank Math and Yoast SEO"
 msgstr ""
 
-#: includes/class-admin.php:511
+#: includes/class-admin.php:329
 msgid "There is nothing to click: the score understands Persian spellings as soon as SEOfa is active. The score changes only where the keyphrase was written in another form."
 msgstr ""
 
-#: includes/class-admin.php:512
+#: includes/class-admin.php:330
 msgid "The site check also lists posts without a focus keyphrase, without a meta description, or with the keyphrase of another post. SEOfa does not fill these in; that choice is yours."
 msgstr ""
 
-#: includes/class-admin.php:525
+#: includes/class-admin.php:343
 msgid "Full guide on GitHub"
 msgstr ""
 
-#: includes/class-admin.php:544
+#: includes/class-admin.php:363
 msgid "Creator of SEOfa. Follow the channel for tutorials, release news and support."
 msgstr ""
 
-#: includes/class-admin.php:563
+#: includes/class-updater.php:92
+msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
+msgstr ""
+
+#: includes/class-updater.php:238
+msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker."
+msgstr ""
+
+#: includes/class-updater.php:265
+msgid "Could not rename the update folder."
+msgstr ""
+
+#: includes/class-updater.php:272
+msgid "You are not allowed to update plugins."
+msgstr ""
+
+#: includes/class-updater.php:287
 msgid "Updates"
 msgstr ""
 
-#: includes/class-admin.php:564
+#: includes/class-updater.php:288
 msgid "Installed version:"
 msgstr ""
 
-#: includes/class-admin.php:566
-msgid "Updates come from WordPress.org and appear on the Plugins page."
-msgstr ""
-
-#: includes/class-admin.php:572
+#: includes/class-updater.php:292
 msgid "GitHub did not answer. The connection from your server may be slow or blocked; try again in a few minutes."
 msgstr ""
 
-#: includes/class-admin.php:575
+#: includes/class-updater.php:295
 msgid "Latest version:"
 msgstr ""
 
-#: includes/class-admin.php:577
+#: includes/class-updater.php:297
 msgid "You are up to date"
 msgstr ""
 
-#: includes/class-admin.php:584
+#: includes/class-updater.php:304
 #, php-format
 msgid "Last checked %s ago."
 msgstr ""
 
-#: includes/class-admin.php:593
+#: includes/class-updater.php:313
 msgid "Update now"
 msgstr ""
 
-#: includes/class-admin.php:598
+#: includes/class-updater.php:318
 msgid "Check for a new version"
 msgstr ""
 
-#: includes/class-admin.php:599
+#: includes/class-updater.php:319
 msgid "Changes"
-msgstr ""
-
-#: includes/class-updater.php:90
-msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
-msgstr ""
-
-#: includes/class-updater.php:236
-msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker."
-msgstr ""
-
-#: includes/class-updater.php:263
-msgid "Could not rename the update folder."
 msgstr ""
 
 #: includes/class-writing.php:74 assets/js/seofa-writing-panel.js:294
