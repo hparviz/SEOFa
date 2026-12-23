@@ -39,6 +39,14 @@
 		return M.canonicalizeAll( text, rankMathKeywords() );
 	} );
 
+	function applyRankMathMap( text ) {
+		var map = ( window.rankMath && window.rankMath.assessor && window.rankMath.assessor.diacritics ) || {};
+		Object.keys( map ).forEach( function ( to ) {
+			text = text.replace( new RegExp( map[ to ], 'g' ), to );
+		} );
+		return text;
+	}
+
 	/*
 	 * URL: the slug's words are separated by hyphens. Match the keyphrase on the slug with hyphens
 	 * read as spaces, so «لپ-تاپ-استوک» (SEOfa slugs), «لپتاپ-استوک» (WordPress default) and
@@ -55,8 +63,9 @@
 			return url;
 		}
 		var spaced = decoded.replace( /-/g, ' ' );
-		// Rank Math turns Arabic letters in the keyword into Persian (our letter map), so the URL must match that.
-		var out = M.normalize( rankMathCanonicalize( spaced ) ).replace( / /g, '-' );
+		// Rank Math applies the letter map (Editor_Analysis::rank_math_map) to the keyword but not to the
+		// URL, so «برای» in the slug would not match its shortened form in the keyword. Apply it here too.
+		var out = applyRankMathMap( M.normalize( rankMathCanonicalize( spaced ) ) ).replace( / /g, '-' );
 		return out === decoded ? url : out;
 	} );
 

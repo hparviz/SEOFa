@@ -49,7 +49,13 @@
 		'شفاف|ارزان|گران|نزدیک|دور|طولانی|کوتاه|پیچیده|تخصصی|مطمئن|مناسب|زیبا|جدید|قدیمی|کهن|عمیق|' +
 		'گسترده|وسیع|لوکس|روان|اقتصادی|سالم|تازه|شیک|محبوب|معتبر|مدرن|پیشرفته|متنوع|خلوت|شلوغ|خوشمزه|شیرین|' +
 		'بلند|گرم|سرد|نرم|محکم|نازک|ضخیم|باریک|پهن|تیره|طبیعی|خاص|آرام|قدرتمند|مؤثر|موثر|مفید|هوشمند|ارزشمند|رسمی|' +
-		'روشن|منظم|پایین|بالا|موفق|امن|ایمن|خوب|جذاب|حرفه‌ای|کاربردی|واضح';
+		'روشن|منظم|پایین|بالا|موفق|امن|ایمن|خوب|جذاب|حرفه‌ای|کاربردی|واضح|مقاوم|بادوام|پرکاربرد|مطلوب|متفاوت|' +
+		'مرغوب|دلنشین|آگاهانه|صرفه|کیفیت';
+
+	// Names of Latin letters. Two of them after «ای» spell an abbreviation: «ویژه ای سی یو» is «ویژه ICU».
+	// One is not enough: «وسیله ای بی نظیر», «دوره ای سی روزه».
+	var LETTER_NAME = '(?:ای|بی|سی|دی|اف|جی|اچ|آی|کی|کیو|ال|ام|ان|او|پی|آر|اس|تی|یو|وی|ایکس|وای)';
+	var ABBREVIATION = '(?:[ \\u00a0' + ZWNJ + ']+' + LETTER_NAME + '){2}' + WORD_END;
 
 	var RULES = [
 		{
@@ -80,7 +86,8 @@
 		{
 			rule: 'suffix',
 			// «حرفه ای», «خانه ی»: a word of three letters or more that ends in ه («که ای» is left alone).
-			re: new RegExp( '(?<=[' + W + ']{2}ه)(?<!(?<![' + W + '])همه)' + GAP + '(?=ای' + WORD_END + ')|(?<=[' + W + ']{2}ه)' + GAP + '(?=ی' + WORD_END + ')', 'g' ),
+			// Not «ویژه ای سی یو», where «ای» is the letter I.
+			re: new RegExp( '(?<=[' + W + ']{2}ه)(?<!(?<![' + W + '])همه)' + GAP + '(?=ای' + WORD_END + ')(?!ای' + ABBREVIATION + ')|(?<=[' + W + ']{2}ه)' + GAP + '(?=ی' + WORD_END + ')', 'g' ),
 			edit: function ( m, at ) {
 				return [ { start: at, end: at + m[ 0 ].length, text: ZWNJ } ];
 			},
@@ -284,8 +291,24 @@
 		} );
 	}
 
+	/**
+	 * Settings that a page builder keeps as JSON in a text field (WPForms style settings in Elementor):
+	 * changing a quotation mark would break them.
+	 */
+	function isJson( text ) {
+		if ( ! /^\s*[{[]/.test( text ) ) {
+			return false;
+		}
+		try {
+			JSON.parse( text );
+			return true;
+		} catch ( e ) {
+			return false;
+		}
+	}
+
 	function suggest( html ) {
-		if ( html == null || html === '' ) {
+		if ( html == null || html === '' || isJson( html ) ) {
 			return [];
 		}
 		var all = [];

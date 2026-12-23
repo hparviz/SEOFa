@@ -68,6 +68,48 @@ for ( const [ text, key, want ] of [
 }
 check( M.unifyDigits( null, 'عرض 1' ) === null, 'unifyDigits passes null through' );
 
+// Rank Math's URL gets the same letter map as its keyword. The map is read from the PHP that sends it.
+{
+	const vm = require( 'vm' );
+	const fs = require( 'fs' );
+	const read = ( f ) => fs.readFileSync( path.join( __dirname, '../../SEOFa', f ), 'utf8' );
+	const letter = '[\\u0600-\\u06FF]';
+	const php = read( 'includes/class-editor-analysis.php' );
+	const parts = php.match( /implode\([\s\S]*?array\(([\s\S]*?)\n\t\t\t\)/ )[ 1 ]
+		.split( '\n' ).map( ( l ) => l.trim().replace( /,$/, '' ) ).filter( Boolean )
+		.map( ( l ) => l.replace( /' \. \$letter \. '/g, letter ).replace( /^'|'$/g, '' ) );
+	check( parts.length === 4, 'the letter map has 4 parts' );
+	const map = { 'ی': '[\\u064A\\u0649]', 'ک': '[\\u0643]', '': parts.join( '|' ) };
+	const mapped = ( s ) => Object.keys( map ).reduce( ( t, to ) => t.replace( new RegExp( map[ to ], 'g' ), to ), s );
+	const urlFor = ( keyword, url ) => {
+		const Paper = function () {};
+		Paper.prototype.setUrl = function ( u ) {
+			this.url = u;
+		};
+		const window = {
+			SEOfaMatcher: M,
+			rankMath: { assessor: { diacritics: map } },
+			rankMathAnalyzer: { Paper },
+			wp: { data: { select: () => ( { getKeywords: () => keyword } ), dispatch: () => null } },
+		};
+		vm.runInNewContext( read( 'assets/js/seofa-editor-analysis.js' ), { window, wp: window.wp, setInterval: () => 0, clearInterval: () => 0 } );
+		const paper = new Paper();
+		paper.setUrl( url );
+		return paper.url;
+	};
+	for ( const [ keyword, slug, found ] of [
+		[ 'بهترین میوه برای آلودگی هوا', 'انتخاب-بهترین-میوه-برای-آلودگی-هوا', true ],
+		[ 'مراقبتهای ویژه ای سی یو', 'مراقبتهای-ویژه-ای-سی-یو', true ],
+		[ 'مراقبت\u200cهای بعد از عمل', 'مراقبتهای-بعد-از-عمل', true ],
+		[ 'ترازو دیجیتال', 'ترازوهای-دیجیتال', true ],
+		[ 'ترازو دیجیتال', 'وزنه-دیجیتال', false ],
+	] ) {
+		const url = urlFor( keyword, 'https://x.test/' + slug + '/' );
+		check( url.includes( mapped( keyword ).replace( / /g, '-' ) ) === found, `URL ${ url } has «${ keyword }»: want ${ found }` );
+	}
+	check( urlFor( 'آجر', 'https://x.test/red-brick/' ) === 'https://x.test/red-brick/', 'a Latin URL is unchanged' );
+}
+
 // F4 writing checker.
 const Wr = require( path.join( __dirname, '../../SEOFa/assets/js/seofa-writing.js' ) );
 for ( const [ input, expected ] of require( '../fixtures/writing.json' ).cases ) {

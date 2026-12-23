@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.3
+Stable tag: 0.5.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,12 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.5.4 =
+* Fix: with a Persian URL, Rank Math could say that the focus keyphrase is not in the URL when it was there, for keyphrases with «برای» or «ها».
+* Fix: in Elementor, the writing checker no longer offers to change the quotation marks in form style settings (WPForms), which would have broken them.
+* Fix: «ویژه ای سی یو» (ICU) and similar abbreviations no longer get a wrong suggestion.
+* The writing checker knows more adjectives before «تر», such as «مقاوم تر» and «بادوام تر».
 
 = 0.5.3 =
 * New: Persian, Arabic and Latin digits count as the same number in the focus keyphrase («عرض 143» and «عرض ۱۴۳»).
