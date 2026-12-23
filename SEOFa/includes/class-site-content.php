@@ -289,7 +289,7 @@ final class Site_Content {
 			return 'locked';
 		}
 		$texts = self::texts( $post );
-		$new   = array();
+		$now   = array();
 		foreach ( $fields as $field ) {
 			$key = is_array( $field ) && isset( $field['key'] ) && is_string( $field['key'] ) ? $field['key'] : '';
 			if ( ! isset( $texts[ $key ], $field['md5'], $field['edits'] ) || md5( $texts[ $key ] ) !== $field['md5'] ) {
@@ -299,13 +299,13 @@ final class Site_Content {
 			if ( null === $text || ! self::is_safe( $texts[ $key ], $text ) ) {
 				return 'unsafe';
 			}
-			$new[ $key ] = $text;
+			$now[ $key ] = $text;
 		}
 
 		$stores = self::stores( $post );
 		$data   = null;
 		$write  = array();
-		foreach ( $new as $key => $text ) {
+		foreach ( $now as $key => $text ) {
 			if ( 0 !== strpos( $key, 'el:' ) ) {
 				$write[ $key ] = $text;
 				continue;
@@ -440,15 +440,15 @@ final class Site_Content {
 	 * its text there too.
 	 *
 	 * @param string $old Before.
-	 * @param string $new After.
+	 * @param string $now After.
 	 * @return bool
 	 */
-	public static function is_safe( $old, $new ) {
-		if ( ! preg_match( '//u', $new ) || self::skeleton( $old ) !== self::skeleton( $new ) ) {
+	public static function is_safe( $old, $now ) {
+		if ( ! preg_match( '//u', $now ) || self::skeleton( $old ) !== self::skeleton( $now ) ) {
 			return false;
 		}
 		preg_match_all( '/<(?!!--)[^>]*>/', $old, $a );
-		preg_match_all( '/<(?!!--)[^>]*>/', $new, $b );
+		preg_match_all( '/<(?!!--)[^>]*>/', $now, $b );
 		return $a[0] === $b[0];
 	}
 

@@ -78,14 +78,14 @@ final class Backups {
 	 * @param string $run     Run.
 	 * @param int    $post_id Post ID.
 	 * @param array  $old     Store key => old text.
-	 * @param array  $new     Store key => new text.
+	 * @param array  $now     Store key => new text.
 	 * @param int    $changes Number of corrections.
 	 * @return int Row ID, 0 on failure.
 	 */
-	public static function add( $run, $post_id, $old, $new, $changes ) {
+	public static function add( $run, $post_id, $old, $now, $changes ) {
 		global $wpdb;
 		self::install();
-		$data = self::encode( $old, $new );
+		$data = self::encode( $old, $now );
 		if ( ! $data ) {
 			return 0;
 		}
@@ -123,14 +123,14 @@ final class Backups {
 	 * JSON of a backup.
 	 *
 	 * @param array $old Old texts.
-	 * @param array $new New texts.
+	 * @param array $now New texts.
 	 * @return string|false
 	 */
-	private static function encode( $old, $new ) {
+	private static function encode( $old, $now ) {
 		return wp_json_encode(
 			array(
 				'old' => $old,
-				'new' => array_map( 'md5', $new ),
+				'new' => array_map( 'md5', $now ),
 			),
 			JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
 		);
