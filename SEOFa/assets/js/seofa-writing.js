@@ -3,11 +3,13 @@
  *
  * suggest( html ): finds common Persian writing mistakes in the text of an HTML fragment (the
  * content of one block) and returns suggestions. Tags, attributes, shortcodes and
- * <code>/<pre>/<kbd>/<samp> are never touched. Nothing is changed until the user applies a suggestion.
+ * <code>/<pre>/<kbd>/<samp> are never touched, nor are spreadsheet formulas. Nothing is changed until the user applies a suggestion.
  *
  * Rules:
  *   mi       «می شود» → «می‌شود»          ZWNJ after the verb prefix می/نمی
+ *            «می‌ شود», «میشود» → «می‌شود»
  *   plural   «کتاب ها» → «کتاب‌ها»        ZWNJ before ها/های/… and ترین
+ *   suffix   «حرفه ای» → «حرفه‌ای»        ZWNJ before ای/ی after ه, and before تر
  *   letters  «كتاب» → «کتاب»               Arabic ي/ى/ك → Persian ی/ک
  *   punct    «سلام ،» → «سلام،»            no space before Persian punctuation; a space after it
  *   quotes   "سلام" → «سلام»               Persian quotation marks
@@ -26,21 +28,60 @@
 	var W = L + '\\u064B-\\u0652\\u0670\\u0640';
 	var PLURAL = 'ها(?:یی|ی|یم|یت|یش|یمان|یتان|یشان|م|ت|ش|مان|تان|شان)?|ترین(?:ها|ی)?';
 
+	// A space where a ZWNJ belongs, also when there is a ZWNJ next to the space («هزینه‌ ها»).
+	var GAP = ZWNJ + '* ' + ZWNJ + '*';
+	var WORD_END = '(?![' + W + ZWNJ + '])';
+
+	// Verbs that are often written joined to «می». A list, because «میدان» and «میوه» are words too.
+	var MI_VERBS = 'باشد|باشند|باشیم|باشید|شود|شوند|شویم|شوید|کند|کنند|کنیم|کنید|کنم|کرد|کردند|' +
+		'توان|تواند|توانند|توانیم|توانید|توانم|گردد|گردند|گیرد|گیرند|دهد|دهند|دهیم|دهید|گوید|گویند|' +
+		'آید|آیند|خواهد|خواهند|خواهید|بایست';
+
+	// Adjectives before «تر». A list, because «تر» alone also means wet.
+	var ADJECTIVES = 'کم|بیش|مهم|بزرگ|کوچک|دقیق|سریع|آسان|ساده|راحت|سخت|سنگین|سبک|قوی|ضعیف|کامل|جامع|' +
+		'شفاف|ارزان|گران|نزدیک|دور|طولانی|کوتاه|پیچیده|تخصصی|مطمئن|مناسب|زیبا|جدید|قدیمی|کهن|عمیق|' +
+		'گسترده|وسیع|روشن|منظم|پایین|بالا|موفق|امن|ایمن|خوب|جذاب|حرفه‌ای|کاربردی|واضح';
+
 	var RULES = [
 		{
 			rule: 'mi',
 			// The space after a standalone «می»/«نمی» that is followed by a word.
-			re: new RegExp( '(?<![' + W + ZWNJ + '])ن?می( )(?=[' + L + ']{2})', 'g' ),
+			re: new RegExp( '(?<![' + W + ZWNJ + '])ن?می(' + GAP + ')(?=[' + L + ']{2})', 'g' ),
 			edit: function ( m, at ) {
-				return [ { start: at + m[ 0 ].length - 1, end: at + m[ 0 ].length, text: ZWNJ } ];
+				var end = at + m[ 0 ].length;
+				return [ { start: end - m[ 1 ].length, end: end, text: ZWNJ } ];
+			},
+		},
+		{
+			rule: 'mi',
+			// «میشود», «نمیکند».
+			re: new RegExp( '(?<=(?<![' + W + ZWNJ + '])ن?می)(?=(?:' + MI_VERBS + ')' + WORD_END + ')', 'g' ),
+			edit: function ( m, at ) {
+				return [ { start: at, end: at, text: ZWNJ } ];
 			},
 		},
 		{
 			rule: 'plural',
 			// The word before is not itself «ها» (the interjection «ها ها»).
-			re: new RegExp( '(?<=[' + W + ']{2})(?<![^' + W + ']ها|^ها) (?=(?:' + PLURAL + ')(?![' + W + ZWNJ + ']))', 'g' ),
+			re: new RegExp( '(?<=[' + W + ']{2})(?<![^' + W + ']ها|^ها)' + GAP + '(?=(?:' + PLURAL + ')(?![' + W + ZWNJ + ']))', 'g' ),
 			edit: function ( m, at ) {
-				return [ { start: at, end: at + 1, text: ZWNJ } ];
+				return [ { start: at, end: at + m[ 0 ].length, text: ZWNJ } ];
+			},
+		},
+		{
+			rule: 'suffix',
+			// «حرفه ای», «خانه ی»: a word of three letters or more that ends in ه («که ای» is left alone).
+			re: new RegExp( '(?<=[' + W + ']{2}ه)(?<!(?<![' + W + '])همه)' + GAP + '(?=ای' + WORD_END + ')|(?<=[' + W + ']{2}ه)' + GAP + '(?=ی' + WORD_END + ')', 'g' ),
+			edit: function ( m, at ) {
+				return [ { start: at, end: at + m[ 0 ].length, text: ZWNJ } ];
+			},
+		},
+		{
+			rule: 'suffix',
+			// «دقیق تر», «کم تری».
+			re: new RegExp( '(?<=(?<![' + W + ZWNJ + '])(?:' + ADJECTIVES + '))' + GAP + '(?=تری?' + WORD_END + ')', 'g' ),
+			edit: function ( m, at ) {
+				return [ { start: at, end: at + m[ 0 ].length, text: ZWNJ } ];
 			},
 		},
 		{
@@ -52,16 +93,25 @@
 		},
 		{
 			rule: 'punct',
+			// «شرح :متن»: the space is on the wrong side of the colon.
+			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+:(?=[' + L + '])', 'g' ),
+			edit: function ( m, at ) {
+				return [ { start: at, end: at + m[ 0 ].length, text: ': ' } ];
+			},
+		},
+		{
+			rule: 'punct',
 			// Spaces between a word and the punctuation mark that follows it.
-			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+(?=[،؛؟!.:](?![.\\d]))', 'g' ),
+			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+(?=(?:[،؛؟!.]|:(?![' + L + ']))(?![.\\d]))', 'g' ),
 			edit: function ( m, at ) {
 				return [ { start: at, end: at + m[ 0 ].length, text: '' } ];
 			},
 		},
 		{
 			rule: 'punct',
-			// A missing space after «،», «؛», «؟», «!» or «.» between two Persian words.
-			re: new RegExp( '(?<=[' + W + '][،؛؟!.])(?=[' + L + '])', 'g' ),
+			// A missing space after «،», «؛», «؟», «!» or «.» between two Persian words. A dot after a
+			// single letter is an abbreviation («ق.م.م»).
+			re: new RegExp( '(?<=[' + W + '] *[،؛؟!]|[' + W + ZWNJ + '][' + W + ']\\.)(?=[' + L + '])', 'g' ),
 			edit: function ( m, at ) {
 				return [ { start: at, end: at, text: ' ' } ];
 			},
@@ -69,6 +119,8 @@
 	];
 
 	var QUOTES = new RegExp( '"([^"]*)"|“([^“”]*)”', 'g' );
+	// A quote right after one of these is a string in a formula: =IF(A1&gt;0,"بدهکار","بستانکار").
+	var IN_FORMULA = /(?:[,=<>&]|&[lg]t;|&amp;|[A-Z]\()(?:\s|&nbsp;)*$/;
 	var HAS_LETTER = new RegExp( '[' + L + ']' );
 	var SKIP_TAGS = /^<(\/?)(code|pre|kbd|samp|script|style)\b/i;
 
@@ -95,6 +147,30 @@
 			at += part.length;
 		} );
 		return runs;
+	}
+
+	/**
+	 * Spreadsheet formulas in a text: [ [ start, end ], … ], from «=NAME(» to its closing parenthesis.
+	 */
+	function formulas( text ) {
+		var spans = [];
+		var re = /=\s*\(*[A-Z][A-Z0-9.]+\(/g;
+		var m;
+		while ( ( m = re.exec( text ) ) ) {
+			var depth = 0;
+			var i = m.index;
+			for ( ; i < text.length && text.charAt( i ) !== '\n'; i++ ) {
+				if ( text.charAt( i ) === '(' ) {
+					depth++;
+				} else if ( text.charAt( i ) === ')' && --depth === 0 ) {
+					i++;
+					break;
+				}
+			}
+			spans.push( [ m.index, i ] );
+			re.lastIndex = Math.max( i, m.index + 1 );
+		}
+		return spans;
 	}
 
 	function apply( text, edits ) {
@@ -130,7 +206,7 @@
 		var q;
 		while ( ( q = QUOTES.exec( text ) ) ) {
 			var inner = q[ 1 ] !== undefined ? q[ 1 ] : q[ 2 ];
-			if ( HAS_LETTER.test( inner ) && inner.indexOf( '\n' ) === -1 ) {
+			if ( HAS_LETTER.test( inner ) && inner.indexOf( '\n' ) === -1 && ! IN_FORMULA.test( text.slice( Math.max( 0, q.index - 20 ), q.index ) ) ) {
 				var close = q.index + q[ 0 ].length - 1;
 				found.push( {
 					rule: 'quotes',
@@ -140,6 +216,15 @@
 					],
 				} );
 			}
+		}
+
+		var skip = formulas( text );
+		if ( skip.length ) {
+			found = found.filter( function ( s ) {
+				return ! skip.some( function ( span ) {
+					return s.edits[ 0 ].start < span[ 1 ] && s.edits[ s.edits.length - 1 ].end > span[ 0 ];
+				} );
+			} );
 		}
 
 		// Two rules can want the same space («می ها»): keep the first.

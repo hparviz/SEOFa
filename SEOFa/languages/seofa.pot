@@ -30,7 +30,7 @@ msgstr ""
 msgid "Could not rename the update folder."
 msgstr ""
 
-#: includes/class-writing.php:74 assets/js/seofa-writing-panel.js:214
+#: includes/class-writing.php:74 assets/js/seofa-writing-panel.js:219
 msgid "Persian writing (SEOfa)"
 msgstr ""
 
@@ -47,43 +47,47 @@ msgid "Zero-width non-joiner before «ها» or «ترین»"
 msgstr ""
 
 #: assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:34
-msgid "Arabic letters «ي» or «ك»"
+msgid "Zero-width non-joiner before «ای», «ی» or «تر»"
 msgstr ""
 
 #: assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:35
-msgid "Spacing around punctuation"
+msgid "Arabic letters «ي» or «ك»"
 msgstr ""
 
 #: assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:36
+msgid "Spacing around punctuation"
+msgstr ""
+
+#: assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:37
 msgid "Persian quotation marks «»"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:133 assets/js/seofa-writing-elementor.js:168 assets/js/seofa-writing-panel.js:167
+#: assets/js/seofa-writing-classic.js:134 assets/js/seofa-writing-elementor.js:169 assets/js/seofa-writing-panel.js:172
 msgid "No suggestions. The Persian text looks fine."
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:138 assets/js/seofa-writing-panel.js:174
+#: assets/js/seofa-writing-classic.js:139 assets/js/seofa-writing-panel.js:179
 #, php-format
 msgid "Suggestions: %d"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:140 assets/js/seofa-writing-elementor.js:172 assets/js/seofa-writing-panel.js:189
+#: assets/js/seofa-writing-classic.js:141 assets/js/seofa-writing-elementor.js:173 assets/js/seofa-writing-panel.js:194
 msgid "Fix all"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:158 assets/js/seofa-writing-elementor.js:188 assets/js/seofa-writing-panel.js:137
+#: assets/js/seofa-writing-classic.js:159 assets/js/seofa-writing-elementor.js:189 assets/js/seofa-writing-panel.js:142
 msgid "Fix"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:163 assets/js/seofa-writing-elementor.js:193 assets/js/seofa-writing-panel.js:138
+#: assets/js/seofa-writing-classic.js:164 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:143
 msgid "Ignore"
 msgstr ""
 
-#: assets/js/seofa-writing-elementor.js:64
+#: assets/js/seofa-writing-elementor.js:65
 msgid "Title"
 msgstr ""
 
-#: assets/js/seofa-writing-elementor.js:160
+#: assets/js/seofa-writing-elementor.js:161
 #, php-format
 msgid "Persian writing (SEOfa): %d"
 msgstr ""

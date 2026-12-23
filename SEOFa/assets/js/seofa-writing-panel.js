@@ -26,11 +26,12 @@
 	var MAX_SHOWN = 30;
 
 	// Blocks whose text is code or raw markup, not prose.
-	var SKIP_BLOCKS = [ 'core/code', 'core/html', 'core/shortcode', 'core/freeform', 'core/preformatted' ];
+	var SKIP_BLOCKS = [ 'core/code', 'core/html', 'core/shortcode', 'core/preformatted' ];
 
 	var LABELS = {
 		mi: __( 'Zero-width non-joiner after «می»', 'seofa' ),
 		plural: __( 'Zero-width non-joiner before «ها» or «ترین»', 'seofa' ),
+		suffix: __( 'Zero-width non-joiner before «ای», «ی» or «تر»', 'seofa' ),
 		letters: __( 'Arabic letters «ي» or «ك»', 'seofa' ),
 		punct: __( 'Spacing around punctuation', 'seofa' ),
 		quotes: __( 'Persian quotation marks «»', 'seofa' ),
@@ -47,6 +48,10 @@
 		var type = wp.blocks.getBlockType( name );
 		if ( ! type || SKIP_BLOCKS.indexOf( name ) !== -1 ) {
 			return [];
+		}
+		// The Classic block: posts written before the block editor are one block of plain HTML.
+		if ( name === 'core/freeform' ) {
+			return [ 'content' ];
 		}
 		return Object.keys( type.attributes || {} ).filter( function ( key ) {
 			var a = type.attributes[ key ];
