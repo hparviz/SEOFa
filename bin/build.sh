@@ -20,10 +20,10 @@ rm -f seofa.zip seofa-wordpress-org.zip
 (cd "$WORK" && zip -qr seofa.zip seofa)
 
 # WordPress.org edition: without the updater and the bundled translations (WordPress.org delivers both),
-# the lines marked «// github-edition» and the headers that belong to them.
+# the lines marked «// github-edition.» and the headers that belong to them.
 rm -r "$WORK/seofa/includes/class-updater.php" "$WORK/seofa/includes/class-translation.php" "$WORK/seofa/languages"
 sed -i.bak -E '/^ \* (Update URI|Domain Path):/d' "$WORK/seofa/seofa.php" && rm "$WORK/seofa/seofa.php.bak"
-sed -i.bak '/\/\/ github-edition$/d' "$WORK/seofa/seofa.php" "$WORK/seofa/uninstall.php" && rm "$WORK"/seofa/*.bak
+sed -i.bak '/\/\/ github-edition\.$/d' "$WORK/seofa/seofa.php" "$WORK/seofa/uninstall.php" && rm "$WORK"/seofa/*.bak
 sed -i.bak '/^\* New (GitHub download only)/d' "$WORK/seofa/readme.txt" && rm "$WORK/seofa/readme.txt.bak"
 if grep -rqE 'Update URI|github-edition|Updater|gh_release|check_updates|Translation|load_textdomain' "$WORK/seofa" --include='*.php'; then
 	echo 'Updater code still in the WordPress.org edition' >&2

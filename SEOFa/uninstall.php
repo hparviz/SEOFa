@@ -12,7 +12,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 $seofa_uninstall_site = static function () {
 	global $wpdb;
-	delete_transient( 'seofa_gh_release' ); // github-edition
+	delete_transient( 'seofa_gh_release' ); // github-edition.
 	$settings = get_option( 'seofa_settings' );
 	if ( ! is_array( $settings ) || empty( $settings['uninstall'] ) ) {
 		return;

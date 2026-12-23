@@ -33,8 +33,8 @@ require_once SEOFA_DIR . 'includes/class-backups.php';
 require_once SEOFA_DIR . 'includes/class-site-content.php';
 require_once SEOFA_DIR . 'includes/class-rest.php';
 require_once SEOFA_DIR . 'includes/class-admin.php';
-require_once SEOFA_DIR . 'includes/class-translation.php'; // github-edition
-require_once SEOFA_DIR . 'includes/class-updater.php'; // github-edition
+require_once SEOFA_DIR . 'includes/class-translation.php'; // github-edition.
+require_once SEOFA_DIR . 'includes/class-updater.php'; // github-edition.
 
 add_action(
 	'plugins_loaded',
@@ -45,7 +45,7 @@ add_action(
 		( new SEOfa\Writing() )->register();
 		( new SEOfa\Rest() )->register();
 		( new SEOfa\Admin() )->register();
-		SEOfa\Translation::init(); // github-edition
-		SEOfa\Updater::init(); // github-edition
+		SEOfa\Translation::init(); // github-edition.
+		SEOfa\Updater::init(); // github-edition.
 	}
 );

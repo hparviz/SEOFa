@@ -31,7 +31,7 @@ class Rest {
 
 	/** The routes and the values they accept. */
 	public function routes() {
-		$ids    = array(
+		$ids   = array(
 			'type'     => 'array',
 			'required' => true,
 			'maxItems' => self::BATCH,
@@ -40,16 +40,16 @@ class Rest {
 				'minimum' => 1,
 			),
 		);
-		$run    = array(
+		$run   = array(
 			'type'    => 'string',
 			'pattern' => '^(\d{14}[a-z0-9]{5})?$',
 			'default' => '',
 		);
-		$flag   = array(
+		$flag  = array(
 			'type'    => 'boolean',
 			'default' => false,
 		);
-		$field  = array(
+		$field = array(
 			'type'                 => 'object',
 			'additionalProperties' => false,
 			'properties'           => array(
