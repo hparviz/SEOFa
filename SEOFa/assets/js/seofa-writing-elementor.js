@@ -26,6 +26,7 @@
 	var LABELS = {
 		mi: __( 'Zero-width non-joiner after «می»', 'seofa' ),
 		plural: __( 'Zero-width non-joiner before «ها» or «ترین»', 'seofa' ),
+		suffix: __( 'Zero-width non-joiner before «ای», «ی» or «تر»', 'seofa' ),
 		letters: __( 'Arabic letters «ي» or «ك»', 'seofa' ),
 		punct: __( 'Spacing around punctuation', 'seofa' ),
 		quotes: __( 'Persian quotation marks «»', 'seofa' ),

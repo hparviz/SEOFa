@@ -82,9 +82,33 @@
 		} );
 	}
 
+	function hasWhole( text, keyphrase ) {
+		return new RegExp( LETTER_BOUNDARY_BEFORE + escapeRegExp( keyphrase ) + LETTER_BOUNDARY_AFTER, 'u' ).test( text );
+	}
+
+	/**
+	 * Several keyphrases at once. They are often variants of each other («حسابداری شرکتی» and
+	 * «حسابداری شرکت»), so a match is left alone when rewriting it to one keyphrase would
+	 * remove another keyphrase that is already there exactly.
+	 */
 	function canonicalizeAll( text, keyphrases ) {
-		( keyphrases || [] ).forEach( function ( k ) {
-			text = canonicalize( text, k );
+		if ( ! text || typeof text !== 'string' ) {
+			return text;
+		}
+		var keys = ( keyphrases || [] ).map( function ( k ) {
+			return String( k || '' ).trim();
+		} ).filter( Boolean );
+		keys.forEach( function ( target ) {
+			var re = buildRegex( target );
+			if ( ! re ) {
+				return;
+			}
+			text = text.replace( re, function ( match ) {
+				var breaksAnother = keys.some( function ( k ) {
+					return k !== target && hasWhole( match, k ) && ! hasWhole( target, k );
+				} );
+				return breaksAnother ? match : target;
+			} );
 		} );
 		return text;
 	}

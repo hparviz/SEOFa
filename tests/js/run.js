@@ -36,6 +36,19 @@ check( M.canonicalize( 'متن بی‌ربط', 'ترازو' ) === 'متن بی�
 check( M.canonicalize( null, 'ترازو' ) === null, 'null text passes through' );
 check( M.canonicalize( 'ترازو', '' ) === 'ترازو', 'empty keyphrase passes through' );
 
+// Several keyphrases that are variants of each other must not overwrite one another.
+const keys = [ 'مهارت های حسابداری', 'مهارت های حسابدار', 'حسابداری شرکتی', 'نرم افزار حسابداری شرکت' ];
+for ( const [ text, want ] of [
+	[ 'مهارت های حسابداری', 'مهارت های حسابداری' ],
+	[ 'مهارت\u200cهای حسابداری و مهارت\u200cهای حسابدار', 'مهارت های حسابداری و مهارت های حسابدار' ],
+	[ 'نرم افزار حسابداری شرکتی', 'نرم افزار حسابداری شرکتی' ],
+	[ 'نرم افزار حسابداری شرکت\u200cها', 'نرم افزار حسابداری شرکت' ],
+] ) {
+	const got = M.canonicalizeAll( text, keys );
+	check( got === want, `canonicalizeAll(${ JSON.stringify( text ) }) = ${ JSON.stringify( got ) }, want ${ JSON.stringify( want ) }` );
+}
+check( M.canonicalizeAll( null, keys ) === null, 'canonicalizeAll passes null through' );
+
 // F4 writing checker.
 const Wr = require( path.join( __dirname, '../../SEOFa/assets/js/seofa-writing.js' ) );
 for ( const [ input, expected ] of require( '../fixtures/writing.json' ).cases ) {

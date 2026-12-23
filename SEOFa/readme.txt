@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,15 +52,16 @@ Searches in English or other languages are not touched. No index table is create
 
 A "Persian writing (SEOfa)" panel lists common writing mistakes in the title and the text, each with the text before and after the fix:
 
-* a space instead of a zero-width non-joiner after «می» and «نمی»: «می شود» → «می‌شود»,
+* a space instead of a zero-width non-joiner after «می» and «نمی»: «می شود» → «می‌شود», also «میشود» → «می‌شود»,
 * a space instead of a zero-width non-joiner before «ها» and «ترین»: «کتاب ها» → «کتاب‌ها», «بزرگ ترین» → «بزرگ‌ترین»,
+* the same before «ای», «ی» and «تر»: «حرفه ای» → «حرفه‌ای», «دقیق تر» → «دقیق‌تر»,
 * Arabic «ي» and «ك»: «كتاب» → «کتاب»,
 * a space before «،», «؛», «؟», «.» or a missing space after them,
 * straight quotes around Persian text: "سلام" → «سلام».
 
 It is in the Post sidebar of the block editor, in a box in the sidebar of the classic editor, and behind a "Persian writing (SEOfa)" button in the corner of the Elementor editor (it checks the page title and the text of every widget).
 
-Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, shortcodes, links and HTML are never touched, and every fix can be undone with the editor's Undo.
+Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, spreadsheet formulas, shortcodes, links and HTML are never touched, and every fix can be undone with the editor's Undo.
 
 = Privacy =
 
@@ -128,6 +129,12 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.5.1 =
+* Fix: when a post has several focus keyphrases that are variants of each other (such as «حسابداری شرکتی» and «حسابداری شرکت»), the Rank Math score of the first one no longer drops.
+* Fix: the writing checker in the block editor now also reads the Classic block, so posts written before the block editor are checked in full.
+* Fix: spreadsheet formulas and abbreviations such as «ق.م.م» are left alone.
+* New: the writing checker finds «میشود», «می‌ شود», «هزینه‌ ها», «حرفه ای» and «دقیق تر».
 
 = 0.5.0 =
 * New: Persian translation of the whole interface (writing checker in the block editor, classic editor and Elementor, and the Plugins screen).

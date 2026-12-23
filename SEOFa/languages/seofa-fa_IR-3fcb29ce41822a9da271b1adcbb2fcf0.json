@@ -34,6 +34,9 @@
 			"Zero-width non-joiner after «می»": [
 				"نیم‌فاصله بعد از «می»"
 			],
+			"Zero-width non-joiner before «ای», «ی» or «تر»": [
+				"نیم‌فاصله قبل از «ای»، «ی» یا «تر»"
+			],
 			"Zero-width non-joiner before «ها» or «ترین»": [
 				"نیم‌فاصله قبل از «ها» یا «ترین»"
 			]
