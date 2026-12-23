@@ -28,10 +28,17 @@
 	// Blocks whose text is code or raw markup, not prose.
 	var SKIP_BLOCKS = [ 'core/code', 'core/html', 'core/shortcode', 'core/preformatted' ];
 
+	// Blocks that keep their texts in lists: attribute → the texts of one entry.
+	var LIST_BLOCKS = {
+		'rank-math/faq-block': { questions: [ 'title', 'content' ] },
+		'rank-math/howto-block': { steps: [ 'title', 'content' ] },
+		'core/table': { head: 'cells', body: 'cells', foot: 'cells' },
+	};
+
 	var LABELS = {
 		mi: __( 'Zero-width non-joiner after «می»', 'seofa' ),
 		plural: __( 'Zero-width non-joiner before «ها» or «ترین»', 'seofa' ),
-		suffix: __( 'Zero-width non-joiner before «ای», «ی» or «تر»', 'seofa' ),
+		suffix: __( 'Zero-width non-joiner before «ای», «اند» or «تر»', 'seofa' ),
 		letters: __( 'Arabic letters «ي» or «ك»', 'seofa' ),
 		punct: __( 'Spacing around punctuation', 'seofa' ),
 		quotes: __( 'Persian quotation marks «»', 'seofa' ),
@@ -60,6 +67,48 @@
 	}
 
 	/**
+	 * Where the texts of a block are: [ [ 'content' ], [ 'questions', 0, 'title' ], … ].
+	 */
+	function textPaths( block ) {
+		var paths = richTextAttributes( block.name ).map( function ( attr ) {
+			return [ attr ];
+		} );
+		var lists = LIST_BLOCKS[ block.name ] || {};
+		Object.keys( lists ).forEach( function ( attr ) {
+			( block.attributes[ attr ] || [] ).forEach( function ( entry, i ) {
+				if ( lists[ attr ] === 'cells' ) {
+					( entry.cells || [] ).forEach( function ( cell, j ) {
+						paths.push( [ attr, i, 'cells', j, 'content' ] );
+					} );
+					return;
+				}
+				lists[ attr ].forEach( function ( key ) {
+					paths.push( [ attr, i, key ] );
+				} );
+			} );
+		} );
+		return paths;
+	}
+
+	function getIn( value, path ) {
+		return path.reduce( function ( v, key ) {
+			return v === undefined || v === null ? v : v[ key ];
+		}, value );
+	}
+
+	/**
+	 * A copy of value with the item at path replaced; value itself is not changed.
+	 */
+	function setIn( value, path, next ) {
+		if ( ! path.length ) {
+			return next;
+		}
+		var copy = Array.isArray( value ) ? value.slice() : Object.assign( {}, value );
+		copy[ path[ 0 ] ] = setIn( value[ path[ 0 ] ], path.slice( 1 ), next );
+		return copy;
+	}
+
+	/**
 	 * Every piece of text the checker looks at, read from the current editor state.
 	 */
 	function sources( select ) {
@@ -77,19 +126,22 @@
 
 		( function walk( blocks ) {
 			blocks.forEach( function ( block ) {
-				richTextAttributes( block.name ).forEach( function ( attr ) {
-					var value = block.attributes[ attr ];
+				textPaths( block ).forEach( function ( path ) {
+					var value = getIn( block.attributes, path );
 					var html = toHtml( value );
 					if ( ! html ) {
 						return;
 					}
 					list.push( {
-						key: block.clientId + '/' + attr,
+						key: block.clientId + '/' + path.join( '.' ),
 						html: html,
 						write: function ( next ) {
 							var RTD = wp.richText && wp.richText.RichTextData;
+							var text = value && typeof value === 'object' && RTD ? RTD.fromHTMLString( next ) : next;
+							// Read again: another text of the same list may have just been changed.
+							var now = wp.data.select( 'core/block-editor' ).getBlockAttributes( block.clientId );
 							var update = {};
-							update[ attr ] = value && typeof value === 'object' && RTD ? RTD.fromHTMLString( next ) : next;
+							update[ path[ 0 ] ] = setIn( now[ path[ 0 ] ], path.slice( 1 ), text );
 							wp.data.dispatch( 'core/block-editor' ).updateBlockAttributes( block.clientId, update );
 						},
 					} );

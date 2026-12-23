@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,7 +54,7 @@ A "Persian writing (SEOfa)" panel lists common writing mistakes in the title and
 
 * a space instead of a zero-width non-joiner after «می» and «نمی»: «می شود» → «می‌شود», also «میشود» → «می‌شود»,
 * a space instead of a zero-width non-joiner before «ها» and «ترین»: «کتاب ها» → «کتاب‌ها», «بزرگ ترین» → «بزرگ‌ترین»,
-* the same before «ای», «ی» and «تر»: «حرفه ای» → «حرفه‌ای», «دقیق تر» → «دقیق‌تر»,
+* the same before «ای», «ی» and «تر»: «حرفه ای» → «حرفه‌ای», «کرده اند» → «کرده‌اند», «دقیق تر» → «دقیق‌تر»,
 * Arabic «ي» and «ك»: «كتاب» → «کتاب»,
 * a space before «،», «؛», «؟», «.» or a missing space after them,
 * straight quotes around Persian text: "سلام" → «سلام».
@@ -129,6 +129,12 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.5.2 =
+* New: the writing checker finds «کرده ایم», «شده اند», «گفته ام», and more forms of «میخواهم» and «لوکس تر».
+* New: in the block editor it also reads tables and Rank Math's FAQ and HowTo blocks.
+* Fix: a space on the wrong side of a dot or comma («شهدا .ابتدای») is corrected in one step.
+* Fix: fewer wrong suggestions: the month «می», «هات ۱۰۰», abbreviations such as «ای.وی.», addresses such as «دیجی‌کالا.کام», Arabic names and quotes inside «…».
 
 = 0.5.1 =
 * Fix: when a post has several focus keyphrases that are variants of each other (such as «حسابداری شرکتی» and «حسابداری شرکت»), the Rank Math score of the first one no longer drops.

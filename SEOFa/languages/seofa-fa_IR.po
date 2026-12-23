@@ -32,7 +32,7 @@ msgstr "به‌روزرسانی از گیت‌هاب دانلود نشد: اتص
 msgid "Could not rename the update folder."
 msgstr "تغییر نام پوشه‌ی به‌روزرسانی انجام نشد."
 
-#: includes/class-writing.php:74 assets/js/seofa-writing-panel.js:219
+#: includes/class-writing.php:74 assets/js/seofa-writing-panel.js:271
 msgid "Persian writing (SEOfa)"
 msgstr "نگارش فارسی (سئوفا)"
 
@@ -40,48 +40,48 @@ msgstr "نگارش فارسی (سئوفا)"
 msgid "Checking…"
 msgstr "در حال بررسی…"
 
-#: assets/js/seofa-writing-classic.js:23 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:32
+#: assets/js/seofa-writing-classic.js:23 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
 msgid "Zero-width non-joiner after «می»"
 msgstr "نیم‌فاصله بعد از «می»"
 
-#: assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:33
+#: assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
 msgid "Zero-width non-joiner before «ها» or «ترین»"
 msgstr "نیم‌فاصله قبل از «ها» یا «ترین»"
 
-#: assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:34
-msgid "Zero-width non-joiner before «ای», «ی» or «تر»"
-msgstr "نیم‌فاصله قبل از «ای»، «ی» یا «تر»"
+#: assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
+msgid "Zero-width non-joiner before «ای», «اند» or «تر»"
+msgstr "نیم‌فاصله قبل از «ای»، «اند» یا «تر»"
 
-#: assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:35
+#: assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
 msgid "Arabic letters «ي» or «ك»"
 msgstr "حرف عربی «ي» یا «ك»"
 
-#: assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:36
+#: assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
 msgid "Spacing around punctuation"
 msgstr "فاصله کنار نشانه‌های نگارشی"
 
-#: assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:37
+#: assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
 msgid "Persian quotation marks «»"
 msgstr "گیومه‌ی فارسی «»"
 
-#: assets/js/seofa-writing-classic.js:134 assets/js/seofa-writing-elementor.js:169 assets/js/seofa-writing-panel.js:172
+#: assets/js/seofa-writing-classic.js:134 assets/js/seofa-writing-elementor.js:169 assets/js/seofa-writing-panel.js:224
 msgid "No suggestions. The Persian text looks fine."
 msgstr "پیشنهادی نیست؛ متن فارسی درست به نظر می‌رسد."
 
-#: assets/js/seofa-writing-classic.js:139 assets/js/seofa-writing-panel.js:179
+#: assets/js/seofa-writing-classic.js:139 assets/js/seofa-writing-panel.js:231
 #, php-format
 msgid "Suggestions: %d"
 msgstr "پیشنهادها: %d"
 
-#: assets/js/seofa-writing-classic.js:141 assets/js/seofa-writing-elementor.js:173 assets/js/seofa-writing-panel.js:194
+#: assets/js/seofa-writing-classic.js:141 assets/js/seofa-writing-elementor.js:173 assets/js/seofa-writing-panel.js:246
 msgid "Fix all"
 msgstr "اصلاح همه"
 
-#: assets/js/seofa-writing-classic.js:159 assets/js/seofa-writing-elementor.js:189 assets/js/seofa-writing-panel.js:142
+#: assets/js/seofa-writing-classic.js:159 assets/js/seofa-writing-elementor.js:189 assets/js/seofa-writing-panel.js:194
 msgid "Fix"
 msgstr "اصلاح"
 
-#: assets/js/seofa-writing-classic.js:164 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:143
+#: assets/js/seofa-writing-classic.js:164 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:195
 msgid "Ignore"
 msgstr "نادیده بگیر"
 

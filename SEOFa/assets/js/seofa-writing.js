@@ -10,6 +10,7 @@
  *            «می‌ شود», «میشود» → «می‌شود»
  *   plural   «کتاب ها» → «کتاب‌ها»        ZWNJ before ها/های/… and ترین
  *   suffix   «حرفه ای» → «حرفه‌ای»        ZWNJ before ای/ی after ه, and before تر
+ *            «کرده اند» → «کرده‌اند»      and before ام/ایم/اید/اند after ه
  *   letters  «كتاب» → «کتاب»               Arabic ي/ى/ك → Persian ی/ک
  *   punct    «سلام ،» → «سلام،»            no space before Persian punctuation; a space after it
  *   quotes   "سلام" → «سلام»               Persian quotation marks
@@ -26,7 +27,8 @@
 	// Letters of a Persian/Arabic word, and the marks that may sit on them.
 	var L = '\\u0621-\\u063A\\u0641-\\u064A\\u066E-\\u06D3\\u06D5\\u06FA-\\u06FC\\u06FF';
 	var W = L + '\\u064B-\\u0652\\u0670\\u0640';
-	var PLURAL = 'ها(?:یی|ی|یم|یت|یش|یمان|یتان|یشان|م|ت|ش|مان|تان|شان)?|ترین(?:ها|ی)?';
+	// Not «هات», which is usually «hot» («هات داگ», «هات ۱۰۰»).
+	var PLURAL = 'ها(?:یی|ی|یم|یت|یش|یمان|یتان|یشان|م|ش|مان|تان|شان)?|ترین(?:ها|ی)?';
 
 	// A space where a ZWNJ belongs, also when there is a ZWNJ next to the space («هزینه‌ ها»).
 	var GAP = ZWNJ + '* ' + ZWNJ + '*';
@@ -35,18 +37,25 @@
 	// Verbs that are often written joined to «می». A list, because «میدان» and «میوه» are words too.
 	var MI_VERBS = 'باشد|باشند|باشیم|باشید|شود|شوند|شویم|شوید|کند|کنند|کنیم|کنید|کنم|کرد|کردند|' +
 		'توان|تواند|توانند|توانیم|توانید|توانم|گردد|گردند|گیرد|گیرند|دهد|دهند|دهیم|دهید|گوید|گویند|' +
-		'آید|آیند|خواهد|خواهند|خواهید|بایست';
+		'آید|آیند|خواهد|خواهند|خواهید|خواهم|خواهیم|بایست|شوم|شد|شدند|دهم|گویم|گوییم|روم|رود|روند|رویم|روید|' +
+		'رسد|رسند|زند|زنند|زنید|زنیم|ماند|مانند|سازد|سازند|سازیم|دانم|دانیم|دانید|دانند|داند|بینید|بینیم|بینند|' +
+		'توانست|توانستند|خواست|خواستند|گردید|نماید|نمایند|نماییم|نمایید|یابد|یابند|پردازیم|پردازد';
+
+	// «19 می» and «ماه می» are the month of May, unless a verb follows («ماه می شود»).
+	var MAY = '(?<![0-9\u06F0-\u06F9\u0660-\u0669][ \\u00a0]می' + GAP + '|(?<![' + W + '])ماه[ \\u00a0]می' + GAP + ')';
 
 	// Adjectives before «تر». A list, because «تر» alone also means wet.
 	var ADJECTIVES = 'کم|بیش|مهم|بزرگ|کوچک|دقیق|سریع|آسان|ساده|راحت|سخت|سنگین|سبک|قوی|ضعیف|کامل|جامع|' +
 		'شفاف|ارزان|گران|نزدیک|دور|طولانی|کوتاه|پیچیده|تخصصی|مطمئن|مناسب|زیبا|جدید|قدیمی|کهن|عمیق|' +
-		'گسترده|وسیع|روشن|منظم|پایین|بالا|موفق|امن|ایمن|خوب|جذاب|حرفه‌ای|کاربردی|واضح';
+		'گسترده|وسیع|لوکس|روان|اقتصادی|سالم|تازه|شیک|محبوب|معتبر|مدرن|پیشرفته|متنوع|خلوت|شلوغ|خوشمزه|شیرین|' +
+		'بلند|گرم|سرد|نرم|محکم|نازک|ضخیم|باریک|پهن|تیره|طبیعی|خاص|آرام|قدرتمند|مؤثر|موثر|مفید|هوشمند|ارزشمند|رسمی|' +
+		'روشن|منظم|پایین|بالا|موفق|امن|ایمن|خوب|جذاب|حرفه‌ای|کاربردی|واضح';
 
 	var RULES = [
 		{
 			rule: 'mi',
 			// The space after a standalone «می»/«نمی» that is followed by a word.
-			re: new RegExp( '(?<![' + W + ZWNJ + '])ن?می(' + GAP + ')(?=[' + L + ']{2})', 'g' ),
+			re: new RegExp( '(?<![' + W + ZWNJ + '])ن?می(' + GAP + ')(?=[' + L + ']{2})(?:' + MAY + '|(?=(?:' + MI_VERBS + ')' + WORD_END + '))', 'g' ),
 			edit: function ( m, at ) {
 				var end = at + m[ 0 ].length;
 				return [ { start: end - m[ 1 ].length, end: end, text: ZWNJ } ];
@@ -78,6 +87,14 @@
 		},
 		{
 			rule: 'suffix',
+			// «کرده ایم», «شده اند», «گفته ام». Not «شبکه ام بی سی», where «ام» is the letter M.
+			re: new RegExp( '(?<=[' + W + ']{2}ه)' + GAP + '(?=(?:ایم|اید|اند|ام(?! (?:بی|آر|تی|پی|اس|کی|جی|دی|وی|ال|اف|ان)' + WORD_END + '))' + WORD_END + ')', 'g' ),
+			edit: function ( m, at ) {
+				return [ { start: at, end: at + m[ 0 ].length, text: ZWNJ } ];
+			},
+		},
+		{
+			rule: 'suffix',
 			// «دقیق تر», «کم تری».
 			re: new RegExp( '(?<=(?<![' + W + ZWNJ + '])(?:' + ADJECTIVES + '))' + GAP + '(?=تری?' + WORD_END + ')', 'g' ),
 			edit: function ( m, at ) {
@@ -93,16 +110,16 @@
 		},
 		{
 			rule: 'punct',
-			// «شرح :متن»: the space is on the wrong side of the colon.
-			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+:(?=[' + L + '])', 'g' ),
+			// «شرح :متن», «تمام شد .بعد»: the space is on the wrong side of the mark. Not «دات .نت».
+			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+([:.،؛؟!])(?=[' + L + '])(?!نت' + WORD_END + ')', 'g' ),
 			edit: function ( m, at ) {
-				return [ { start: at, end: at + m[ 0 ].length, text: ': ' } ];
+				return [ { start: at, end: at + m[ 0 ].length, text: m[ 1 ] + ' ' } ];
 			},
 		},
 		{
 			rule: 'punct',
 			// Spaces between a word and the punctuation mark that follows it.
-			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+(?=(?:[،؛؟!.]|:(?![' + L + ']))(?![.\\d]))', 'g' ),
+			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+(?=[:.،؛؟!](?![' + L + '.\\d]))', 'g' ),
 			edit: function ( m, at ) {
 				return [ { start: at, end: at + m[ 0 ].length, text: '' } ];
 			},
@@ -110,8 +127,9 @@
 		{
 			rule: 'punct',
 			// A missing space after «،», «؛», «؟», «!» or «.» between two Persian words. A dot after a
-			// single letter is an abbreviation («ق.م.م»).
-			re: new RegExp( '(?<=[' + W + '] *[،؛؟!]|[' + W + ZWNJ + '][' + W + ']\\.)(?=[' + L + '])', 'g' ),
+			// single letter is an abbreviation («ق.م.م»), and so is one before a short word with its own dot
+			// («ای.وی.»). «دیجی‌کالا.کام» is an address.
+			re: new RegExp( '(?<=[' + W + '][،؛؟!]|[' + W + ZWNJ + '][' + W + ']\\.(?![' + L + ']{1,2}\\.|(?:کام|نت|آی‌?آر)' + WORD_END + '))(?=[' + L + '])', 'g' ),
 			edit: function ( m, at ) {
 				return [ { start: at, end: at, text: ' ' } ];
 			},
@@ -121,6 +139,8 @@
 	var QUOTES = new RegExp( '"([^"]*)"|“([^“”]*)”', 'g' );
 	// A quote right after one of these is a string in a formula: =IF(A1&gt;0,"بدهکار","بستانکار").
 	var IN_FORMULA = /(?:[,=<>&]|&[lg]t;|&amp;|[A-Z]\()(?:\s|&nbsp;)*$/;
+	// Arabic text keeps its own letters: «احمد عسیری (عربی: أحمد عسيري؛ زادهٔ …)».
+	var IN_ARABIC = /عربی:[^()؛\n]*$/;
 	var HAS_LETTER = new RegExp( '[' + L + ']' );
 	var SKIP_TAGS = /^<(\/?)(code|pre|kbd|samp|script|style)\b/i;
 
@@ -195,7 +215,9 @@
 			r.re.lastIndex = 0;
 			var m;
 			while ( ( m = r.re.exec( text ) ) ) {
-				found.push( { rule: r.rule, edits: r.edit( m, m.index ) } );
+				if ( r.rule !== 'letters' || ! IN_ARABIC.test( text.slice( Math.max( 0, m.index - 120 ), m.index ) ) ) {
+					found.push( { rule: r.rule, edits: r.edit( m, m.index ) } );
+				}
 				if ( m[ 0 ] === '' ) {
 					r.re.lastIndex++;
 				}
@@ -206,7 +228,9 @@
 		var q;
 		while ( ( q = QUOTES.exec( text ) ) ) {
 			var inner = q[ 1 ] !== undefined ? q[ 1 ] : q[ 2 ];
-			if ( HAS_LETTER.test( inner ) && inner.indexOf( '\n' ) === -1 && ! IN_FORMULA.test( text.slice( Math.max( 0, q.index - 20 ), q.index ) ) ) {
+			// Quotes inside «…» are a second level and stay as they are.
+			var nested = text.lastIndexOf( '«', q.index ) > text.lastIndexOf( '»', q.index );
+			if ( ! nested && HAS_LETTER.test( inner ) && inner.indexOf( '\n' ) === -1 && ! IN_FORMULA.test( text.slice( Math.max( 0, q.index - 20 ), q.index ) ) ) {
 				var close = q.index + q[ 0 ].length - 1;
 				found.push( {
 					rule: 'quotes',
