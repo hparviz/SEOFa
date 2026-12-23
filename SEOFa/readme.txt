@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,7 +61,7 @@ A "Persian writing (SEOfa)" panel lists common writing mistakes in the title and
 
 It is in the Post sidebar of the block editor, in a box in the sidebar of the classic editor, and behind a "Persian writing (SEOfa)" button in the corner of the Elementor editor (it checks the page title and the text of every widget).
 
-Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, spreadsheet formulas, shortcodes, links and HTML are never touched, and every fix can be undone with the editor's Undo.
+Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, spreadsheet formulas, shortcodes, links and HTML are never touched, and fixes in the content can be undone with the editor's Undo. The SEO title and meta description are not part of the editor's Undo history: check them before you save.
 
 = Privacy =
 
@@ -110,7 +110,7 @@ Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ�
 
 = Does SEOfa change my content? =
 
-Not on its own. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all", and you can undo it.
+Not on its own. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all", and nothing is saved until you save the post.
 
 = Will my existing URLs change? =
 
@@ -129,6 +129,11 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.5.3 =
+* New: Persian, Arabic and Latin digits count as the same number in the focus keyphrase («عرض 143» and «عرض ۱۴۳»).
+* New: in the block editor and the classic editor, the writing checker also reads the excerpt or product short description, and the SEO title and meta description of Rank Math and Yoast SEO.
+* Fix: in the classic editor, the checker could say the text looks fine while the visual editor was still loading.
 
 = 0.5.2 =
 * New: the writing checker finds «کرده ایم», «شده اند», «گفته ام», and more forms of «میخواهم» and «لوکس تر».

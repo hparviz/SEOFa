@@ -101,7 +101,7 @@
 	}
 
 	var yoastCanonicalize = safe( function ( text ) {
-		return M.canonicalize( text, yoastKeyphrase() );
+		return M.unifyDigits( M.canonicalize( text, yoastKeyphrase() ), yoastKeyphrase() );
 	} );
 
 	var yoastRegistered = false;

@@ -1,8 +1,9 @@
 /**
  * SEOfa — Persian writing checker in the classic editor (F4).
  *
- * Fills the «Persian writing (SEOfa)» meta box with the suggestions of SEOfaWriting for the title
- * and the content (Visual or Text tab). Nothing changes until the user clicks «Fix» or «Fix all».
+ * Fills the «Persian writing (SEOfa)» meta box with the suggestions of SEOfaWriting for the title,
+ * the content and the excerpt or product short description (Visual or Text tab), and the SEO title and
+ * meta description. Nothing changes until the user clicks «Fix» or «Fix all».
  * The page builds its DOM with textContent only: no HTML from the post is ever inserted as markup.
  */
 ( function ( W ) {
@@ -28,9 +29,17 @@
 		quotes: __( 'Persian quotation marks «»', 'seofa' ),
 	};
 
-	function visualEditor() {
-		var ed = window.tinymce && window.tinymce.get( 'content' );
-		return ed && ! ed.isHidden() ? ed : null;
+	// Where a suggestion is, when it is not in the title or the content.
+	var PLACES = {
+		excerpt: __( 'Short description', 'seofa' ),
+		'seo-title': __( 'SEO title', 'seofa' ),
+		'seo-description': __( 'Meta description', 'seofa' ),
+	};
+
+	function visualEditor( id ) {
+		var ed = window.tinymce && window.tinymce.get( id );
+		// Until it has started, the editor is empty and the text is still in the textarea.
+		return ed && ed.initialized && ! ed.isHidden() ? ed : null;
 	}
 
 	function notify( el ) {
@@ -38,6 +47,34 @@
 			el.dispatchEvent( new Event( 'input', { bubbles: true } ) );
 			el.dispatchEvent( new Event( 'change', { bubbles: true } ) );
 		}
+	}
+
+	/**
+	 * The text of the main editor («content») or of the short description / excerpt («excerpt»).
+	 */
+	function editorSource( id ) {
+		var ed = visualEditor( id );
+		var textarea = document.getElementById( id );
+		var text = ed ? ed.getContent() : textarea ? textarea.value : '';
+		return text && {
+			key: id,
+			html: text,
+			write: function ( next ) {
+				if ( ed ) {
+					// Save the text as it is now, so one Undo takes back only this
+					// fix (text set by a script or a paste may have no undo level).
+					ed.undoManager.add();
+					ed.undoManager.transact( function () {
+						ed.setContent( next );
+					} );
+					ed.save();
+					ed.fire( 'change' );
+				} else {
+					textarea.value = next;
+				}
+				notify( textarea );
+			},
+		};
 	}
 
 	function sources() {
@@ -54,29 +91,14 @@
 			} );
 		}
 
-		var ed = visualEditor();
-		var textarea = document.getElementById( 'content' );
-		var content = ed ? ed.getContent() : textarea ? textarea.value : '';
-		if ( content ) {
-			list.push( {
-				key: 'content',
-				html: content,
-				write: function ( next ) {
-					if ( ed ) {
-						// Save the text as it is now, so one Undo takes back only this
-						// fix (text set by a script or a paste may have no undo level).
-						ed.undoManager.add();
-						ed.undoManager.transact( function () {
-							ed.setContent( next );
-						} );
-						ed.save();
-						ed.fire( 'change' );
-					} else {
-						textarea.value = next;
-					}
-					notify( textarea );
-				},
-			} );
+		[ 'content', 'excerpt' ].forEach( function ( id ) {
+			var src = editorSource( id );
+			if ( src ) {
+				list.push( src );
+			}
+		} );
+		if ( window.SEOfaSeoFields ) {
+			list = list.concat( window.SEOfaSeoFields.sources() );
 		}
 		return list;
 	}
@@ -87,7 +109,7 @@
 			W.suggest( src.html ).forEach( function ( s ) {
 				var key = src.key + '#' + s.id;
 				if ( ! ignored[ key ] ) {
-					all.push( { key: key, suggestion: s } );
+					all.push( { key: key, source: src.key, suggestion: s } );
 				}
 			} );
 		} );
@@ -151,7 +173,7 @@
 		items.slice( 0, MAX_SHOWN ).forEach( function ( item ) {
 			var s = item.suggestion;
 			var li = node( 'li', '', { style: 'margin:12px 0;' } );
-			li.appendChild( node( 'div', LABELS[ s.rule ] || s.rule, { style: 'font-size:11px;opacity:.75;' } ) );
+			li.appendChild( node( 'div', ( PLACES[ item.source ] ? PLACES[ item.source ] + ' · ' : '' ) + ( LABELS[ s.rule ] || s.rule ), { style: 'font-size:11px;opacity:.75;' } ) );
 			li.appendChild( node( 'div', s.before, { dir: 'rtl', style: 'text-decoration:line-through;opacity:.7;' } ) );
 			li.appendChild( node( 'div', s.after, { dir: 'rtl' } ) );
 			var actions = node( 'div', '', { style: 'margin-top:4px;display:flex;gap:6px;' } );
@@ -177,16 +199,34 @@
 		timer = setTimeout( render, 600 );
 	}
 
-	var watched = null;
+	var watched = [];
 	function watchEditor( ed ) {
-		if ( ed && ed.id === 'content' && ed !== watched ) {
-			watched = ed;
+		if ( ed && ( ed.id === 'content' || ed.id === 'excerpt' ) && watched.indexOf( ed ) === -1 ) {
+			watched.push( ed );
 			ed.on( 'keyup change SetContent', later );
 			later();
 		}
 	}
 
-	[ 'title', 'content' ].forEach( function ( id ) {
+	// The SEO plugin's store may be created after this script.
+	var seoWatched = false;
+	function watchSeoFields() {
+		if ( seoWatched || ! window.SEOfaSeoFields || ! wp.data || typeof wp.data.subscribe !== 'function' ) {
+			return;
+		}
+		seoWatched = true;
+		var last = '';
+		wp.data.subscribe( function () {
+			var now = window.SEOfaSeoFields.signature();
+			if ( now !== last ) {
+				last = now;
+				later();
+			}
+		} );
+		later();
+	}
+
+	[ 'title', 'content', 'excerpt' ].forEach( function ( id ) {
 		var el = document.getElementById( id );
 		if ( el ) {
 			el.addEventListener( 'input', later );
@@ -195,19 +235,23 @@
 	if ( window.jQuery ) {
 		window.jQuery( document ).on( 'tinymce-editor-init', function ( event, ed ) {
 			watchEditor( ed );
+			later();
 		} );
 	}
 	// TinyMCE may start before or after this script: look for it for a while.
 	var tries = 0;
 	var finder = setInterval( function () {
-		watchEditor( window.tinymce && window.tinymce.get( 'content' ) );
-		if ( watched || ++tries > 30 ) {
+		[ 'content', 'excerpt' ].forEach( function ( id ) {
+			watchEditor( window.tinymce && window.tinymce.get( id ) );
+		} );
+		watchSeoFields();
+		if ( ++tries > 30 ) {
 			clearInterval( finder );
 		}
 	}, 500 );
 	// Switching between the Visual and Text tabs changes where the content lives.
 	document.addEventListener( 'click', function ( e ) {
-		if ( e.target && /^content-(html|tmce)$/.test( e.target.id || '' ) ) {
+		if ( e.target && /^(content|excerpt)-(html|tmce)$/.test( e.target.id || '' ) ) {
 			later();
 		}
 	} );

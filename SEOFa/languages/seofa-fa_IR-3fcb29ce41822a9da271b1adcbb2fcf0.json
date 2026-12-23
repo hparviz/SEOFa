@@ -19,11 +19,20 @@
 			"Ignore": [
 				"نادیده بگیر"
 			],
+			"Meta description": [
+				"توضیحات متا"
+			],
 			"No suggestions. The Persian text looks fine.": [
 				"پیشنهادی نیست؛ متن فارسی درست به نظر می‌رسد."
 			],
 			"Persian quotation marks «»": [
 				"گیومه‌ی فارسی «»"
+			],
+			"SEO title": [
+				"عنوان سئو"
+			],
+			"Short description": [
+				"توضیح کوتاه"
 			],
 			"Spacing around punctuation": [
 				"فاصله کنار نشانه‌های نگارشی"
