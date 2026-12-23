@@ -4,11 +4,11 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.4
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Makes Rank Math and Yoast SEO understand Persian (Farsi) keyphrases, fixes the site search for Persian, and checks Persian writing in the editor.
+Makes Rank Math and Yoast SEO understand Persian (Farsi) keyphrases, fixes the site search for Persian, and corrects Persian writing in one post or the whole site.
 
 == Description ==
 
@@ -63,9 +63,17 @@ It is in the Post sidebar of the block editor, in a box in the sidebar of the cl
 
 Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, spreadsheet formulas, shortcodes, links and HTML are never touched, and fixes in the content can be undone with the editor's Undo. The SEO title and meta description are not part of the editor's Undo history: check them before you save.
 
+= Check and fix the whole site =
+
+SEOfa > Check and fix the site looks for these mistakes in all posts, pages and products at once: titles, texts, short descriptions, SEO titles, meta descriptions and Elementor widgets. You see every correction first, can click "Ignore" for a phrase that is right on your site, and then fix one post or all of them.
+
+Before a post is corrected its old text is stored. Under "Backups and restore" you can put back a whole run or one post; a post that was edited after the correction is not overwritten unless you ask for it.
+
+The check also lists published pages without a focus keyphrase, without a meta description, or with the same keyphrase as another page.
+
 = Privacy =
 
-SEOfa makes no external requests, stores no data and adds no database tables.
+SEOfa sends nothing about your site or its visitors anywhere. The settings are one option, and the backups of corrected texts are in one table of your own database (`seofa_backups`) until you delete them.
 
 = Supported =
 
@@ -82,7 +90,7 @@ Development happens on [GitHub](https://github.com/hparviz/SEOFa).
 
 1. In your WordPress admin, go to Plugins > Add New Plugin, search for "SEOfa" and click Install Now. Or upload the `seofa.zip` file under Plugins > Add New Plugin > Upload Plugin.
 2. Activate SEOfa.
-3. That is all. SEOfa has no settings page: every feature works as soon as the plugin is active.
+3. That is all: every feature works as soon as the plugin is active. The settings are under SEOfa > Settings.
 
 == How to use ==
 
@@ -102,6 +110,13 @@ Publish a new post with a Persian title such as «لپ‌تاپ استوک». Th
 2. Read each suggestion and click "Fix", "Ignore", or "Fix all".
 3. Save the post as usual.
 
+= The whole site =
+
+1. Open SEOfa in the dashboard menu and click "Check the whole site". This changes nothing.
+2. Look through the corrections, and click "Ignore" for the ones that are wrong for your site.
+3. Fix one post first and look at it. Then click "Fix all", and clear the cache if you use a cache plugin.
+4. To undo, open "Backups and restore" and click "Restore".
+
 = Site search =
 
 Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ» or «كتاب»: posts and products written «لپ‌تاپ» or «کتاب» are found.
@@ -110,7 +125,11 @@ Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ�
 
 = Does SEOfa change my content? =
 
-Not on its own. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all", and nothing is saved until you save the post.
+Not on its own. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all". In an editor nothing is saved until you save the post. On the "Check and fix the site" page the corrections are saved at once, after the old text is stored as a backup.
+
+= Can I undo a correction? =
+
+Yes. Corrections made on the "Check and fix the site" page are undone under "Backups and restore". Corrections made in an editor are undone with the editor's Undo or the post's revisions. The backups hold only the texts that SEOfa changes, so keep a normal backup of your site too.
 
 = Will my existing URLs change? =
 
@@ -118,7 +137,7 @@ No. SEOfa never touches a slug that is already saved.
 
 = Can I turn the features off? =
 
-Yes, with filters: `add_filter( 'seofa_slugs_enabled', '__return_false' );`, `add_filter( 'seofa_analysis_enabled', '__return_false' );`, `add_filter( 'seofa_search_enabled', '__return_false' );` and `add_filter( 'seofa_writing_enabled', '__return_false' );`. The filter `seofa_search_query` ( $rewrite, $query ) turns the search off for a single query.
+Yes, under SEOfa > Settings, where you can also turn off single writing rules. Or with filters: `add_filter( 'seofa_slugs_enabled', '__return_false' );`, `add_filter( 'seofa_analysis_enabled', '__return_false' );`, `add_filter( 'seofa_search_enabled', '__return_false' );` and `add_filter( 'seofa_writing_enabled', '__return_false' );`. The filter `seofa_search_query` ( $rewrite, $query ) turns the search off for a single query.
 
 = Does the search slow down my site? =
 
@@ -129,6 +148,15 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.6.0 =
+* New: a SEOfa page in the dashboard. It checks the writing of all posts, pages and products, shows every correction first, and fixes one post or the whole site.
+* New: backups and restore. The old text is stored before each correction from this page, and you can put back a whole run or one post.
+* New: phrases to leave alone. Click «Ignore» once and SEOfa does not suggest that correction again, in the editors either.
+* New: settings for the parts of the plugin, the writing rules and the post types, plus a guide and a list of pages without a keyphrase or meta description, or with a duplicate keyphrase.
+* New: a button that looks for a new version.
+* Fix: «تیرآهن هاش» (H beam) is no longer changed to «تیرآهن‌هاش».
+* Arabic letters and missing zero-width non-joiners in the same word are now corrected in one go.
 
 = 0.5.4 =
 * Fix: with a Persian URL, Rank Math could say that the focus keyphrase is not in the URL when it was there, for keyphrases with «برای» or «ها».

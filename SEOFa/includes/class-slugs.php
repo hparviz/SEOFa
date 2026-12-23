@@ -24,7 +24,7 @@ final class Slugs {
 	 * Register hooks.
 	 */
 	public function register() {
-		if ( ! apply_filters( 'seofa_slugs_enabled', true ) ) {
+		if ( ! apply_filters( 'seofa_slugs_enabled', Settings::is_on( 'slugs' ) ) ) {
 			return;
 		}
 		add_filter( 'wp_insert_post_data', array( $this, 'filter_post_data' ), 20, 4 );

@@ -103,6 +103,8 @@ check( M.unifyDigits( null, 'عرض 1' ) === null, 'unifyDigits passes null thro
 		[ 'مراقبت\u200cهای بعد از عمل', 'مراقبتهای-بعد-از-عمل', true ],
 		[ 'ترازو دیجیتال', 'ترازوهای-دیجیتال', true ],
 		[ 'ترازو دیجیتال', 'وزنه-دیجیتال', false ],
+		[ 'حرکت توسعه\u200cای گل\u200cگهر', 'حرکت-توسعهای-گلگهر', true ],
+		[ 'توسعه\u200cای', 'توسعهای', true ],
 	] ) {
 		const url = urlFor( keyword, 'https://x.test/' + slug + '/' );
 		check( url.includes( mapped( keyword ).replace( / /g, '-' ) ) === found, `URL ${ url } has «${ keyword }»: want ${ found }` );
@@ -128,6 +130,46 @@ for ( const [ input, expected ] of require( '../fixtures/writing.json' ).cases )
 }
 const sug = Wr.suggest( 'این کار انجام می شود و تمام' );
 check( sug.length === 1 && sug[ 0 ].rule === 'mi' && sug[ 0 ].before.includes( 'می شود' ) && sug[ 0 ].after.includes( 'می\u200cشود' ), 'suggestion has rule, before and after' );
+check( sug[ 0 ].phrase === 'می شود' && sug[ 0 ].fixed === 'می\u200cشود', 'suggestion has the words it touches' );
+Wr.configure( { rules: { plural: false }, ignore: [ 'مي شود' ] } );
+check( Wr.fixAll( 'کتاب ها می شود و می رود' ) === 'کتاب ها می شود و می\u200cرود', 'configure: a rule turned off and an ignored phrase' );
+Wr.configure( { ignore: [ 'تیم ها' ] } );
+check( Wr.fixAll( 'تیم ها، تیم های خوب و کتاب ها' ) === 'تیم ها، تیم\u200cهای خوب و کتاب\u200cها', 'an ignored phrase is matched as whole words' );
+check( Wr.fixAll( 'تيم ها' ) === 'تیم ها', 'Arabic letters are corrected inside an ignored phrase' );
+Wr.configure( { ignore: [ 'علي' ] } );
+check( Wr.fixAll( 'علي و كتاب' ) === 'علي و کتاب', 'an ignored Arabic spelling stays' );
+Wr.configure( {} );
+
+// Site check: the same corrections on a stored post, with the block comments.
+const Bulk = require( path.join( __dirname, '../../SEOFa/assets/js/seofa-bulk.js' ) );
+const bulkFix = ( t ) => Wr.apply( t, Bulk.check( t ).edits );
+{
+	const faq = ( t, c, ct = c ) => `<!-- wp:rank-math/faq-block {"questions":[{"id":"q1","title":"${ t }","content":"${ c }","visible":true}]} -->\n<div class="x"><h3>${ t }</h3><div>${ ct }</div></div>\n<!-- /wp:rank-math/faq-block -->`;
+	const z = '\u200c';
+	for ( const [ name, input, want ] of [
+		[ 'plain blocks', '<!-- wp:heading {"level":3} -->\n<h3>کتاب ها</h3>\n<!-- /wp:heading -->', `<!-- wp:heading {"level":3} -->\n<h3>کتاب${ z }ها</h3>\n<!-- /wp:heading -->` ],
+		[ 'FAQ in both places', faq( 'چرا می شود؟', 'كتاب ها\\u003cbr\\u003eخوب', 'كتاب ها<br>خوب' ), faq( `چرا می${ z }شود؟`, `کتاب${ z }ها\\u003cbr\\u003eخوب`, `کتاب${ z }ها<br>خوب` ) ],
+		[ 'FAQ with a quotation', faq( 'چیست', 'یک \\u0022کتاب\\u0022 خوب', 'یک "کتاب" خوب' ), faq( 'چیست', 'یک «کتاب» خوب' ) ],
+		[ 'FAQ whose HTML differs is left alone', faq( 'چیست', 'کتاب ها', 'دفتر ها' ), faq( 'چیست', 'کتاب ها', 'دفتر ها' ) ],
+		[ 'unknown block with its text in the comment is left alone', '<!-- wp:x/card {"text":"کتاب ها"} -->\n<p>کتاب ها</p>\n<!-- /wp:x/card -->', '<!-- wp:x/card {"text":"کتاب ها"} -->\n<p>کتاب ها</p>\n<!-- /wp:x/card -->' ],
+		[ 'the name of a group does not matter', '<!-- wp:group {"metadata":{"name":"بخش ها"}} -->\n<div><p>کتاب ها</p></div>\n<!-- /wp:group -->', `<!-- wp:group {"metadata":{"name":"بخش ها"}} -->\n<div><p>کتاب${ z }ها</p></div>\n<!-- /wp:group -->` ],
+		[ 'a dynamic block without HTML is left alone', '<!-- wp:x/latest {"heading":"تازه ها"} /-->\n<!-- wp:paragraph -->\n<p>می شود</p>\n<!-- /wp:paragraph -->', `<!-- wp:x/latest {"heading":"تازه ها"} /-->\n<!-- wp:paragraph -->\n<p>می${ z }شود</p>\n<!-- /wp:paragraph -->` ],
+	] ) {
+		const got = bulkFix( input );
+		check( got === want, `bulk, ${ name }: ${ got }` );
+	}
+	check( Bulk.check( faq( 'چیست', 'کتاب ها', 'دفتر ها' ) ).skipped === 1, 'bulk counts what is left for the editor' );
+	const text = '😀 كتاب ها "خوب" مي شود';
+	const bytes = Bulk.toBytes( text, Bulk.check( text ).edits );
+	const raw = Buffer.from( text );
+	let out = Buffer.alloc( 0 );
+	let at = 0;
+	for ( const [ from, to, t ] of bytes ) {
+		out = Buffer.concat( [ out, raw.subarray( at, from ), Buffer.from( t ) ] );
+		at = to;
+	}
+	check( Buffer.concat( [ out, raw.subarray( at ) ] ).toString() === Wr.fixAll( text ), 'edits in bytes give the same text' );
+}
 
 console.log( `${ total - failed }/${ total } passed` );
 process.exit( failed ? 1 : 0 );

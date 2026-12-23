@@ -1,0 +1,249 @@
+{
+	"domain": "messages",
+	"locale_data": {
+		"messages": {
+			"": {
+				"domain": "messages",
+				"lang": "fa_IR",
+				"plural-forms": "nplurals=1; plural=0;"
+			},
+			"%1$s corrections in %2$s posts were saved": [
+				"%1$s اصلاح در %2$s نوشته ذخیره شد"
+			],
+			"%1$s in %2$s posts": [
+				"%1$s بار در %2$s نوشته"
+			],
+			"%1$s of %2$s": [
+				"%1$s از %2$s"
+			],
+			"%1$s of %2$s posts were restored.": [
+				"%1$s از %2$s نوشته بازگردانی شد."
+			],
+			"%s restored": [
+				"%s مورد بازگردانی شده"
+			],
+			"Already restored": [
+				"قبلاً بازگردانی شده"
+			],
+			"Arabic letters «ي» or «ك»": [
+				"حرف عربی «ي» یا «ك»"
+			],
+			"Back to the list": [
+				"برگشت به فهرست"
+			],
+			"Backups and restore": [
+				"پشتیبان و بازگردانی"
+			],
+			"Check again": [
+				"بررسی دوباره"
+			],
+			"Check the whole site": [
+				"بررسی کل سایت"
+			],
+			"Checking…": [
+				"در حال بررسی…"
+			],
+			"Correct these:": [
+				"این‌ها را اصلاح کن:"
+			],
+			"Corrected": [
+				"بعد از اصلاح"
+			],
+			"Correcting… Keep this page open.": [
+				"در حال اصلاح… این صفحه را باز نگه دارید."
+			],
+			"Corrections": [
+				"اصلاح‌ها"
+			],
+			"Corrections (%s different)": [
+				"اصلاح‌ها (%s مورد متفاوت)"
+			],
+			"Could not be saved": [
+				"ذخیره نشد"
+			],
+			"Date": [
+				"تاریخ"
+			],
+			"Delete": [
+				"حذف"
+			],
+			"Delete this backup for good? The posts stay as they are, but this run can no longer be undone.": [
+				"این نسخه‌ی پشتیبان برای همیشه حذف شود؟ نوشته‌ها همین‌طور می‌مانند، ولی این نوبت دیگر قابل بازگردانی نیست."
+			],
+			"Done": [
+				"انجام شد"
+			],
+			"Draft": [
+				"پیش‌نویس"
+			],
+			"Each time you correct posts from the site check, their old texts are stored here.": [
+				"هر بار که از «بررسی سایت» نوشته‌ها را اصلاح می‌کنید، متن قبلی آن‌ها اینجا ذخیره می‌شود."
+			],
+			"Edited after the correction": [
+				"بعد از اصلاح ویرایش شده است"
+			],
+			"Finds Persian writing mistakes and missing SEO fields in all posts, pages and products. The check changes nothing.": [
+				"اشتباه‌های نگارش فارسی و جای خالی فیلدهای سئو را در همه‌ی نوشته‌ها، برگه‌ها و محصولات پیدا می‌کند. بررسی چیزی را تغییر نمی‌دهد."
+			],
+			"Fix": [
+				"اصلاح"
+			],
+			"Fix all": [
+				"اصلاح همه"
+			],
+			"Fix these in the editor (%s)": [
+				"این‌ها را در ویرایشگر اصلاح کنید (%s)"
+			],
+			"Focus keyphrase": [
+				"عبارت کلیدی"
+			],
+			"Ignore": [
+				"نادیده بگیر"
+			],
+			"Look through the list first. Click «Ignore» for a correction that is wrong on your site.": [
+				"اول فهرست را نگاه کنید. اگر اصلاحی برای سایت شما اشتباه است، «نادیده بگیر» را بزنید."
+			],
+			"No corrections: the Persian text looks right.": [
+				"اصلاحی لازم نیست؛ متن فارسی درست به نظر می‌رسد."
+			],
+			"No focus keyphrase (%s)": [
+				"بدون عبارت کلیدی (%s)"
+			],
+			"No main text (%s)": [
+				"بدون متن اصلی (%s)"
+			],
+			"No meta description of its own (%s)": [
+				"بدون توضیحات متای اختصاصی (%s)"
+			],
+			"Not corrected": [
+				"اصلاح نشد"
+			],
+			"Nothing to change": [
+				"چیزی برای تغییر نبود"
+			],
+			"Now": [
+				"الان"
+			],
+			"Pending": [
+				"در انتظار بازبینی"
+			],
+			"Persian quotation marks «»": [
+				"گیومه‌ی فارسی «»"
+			],
+			"Persian writing": [
+				"نگارش فارسی"
+			],
+			"Posts": [
+				"نوشته‌ها"
+			],
+			"Posts with corrections (%s)": [
+				"نوشته‌های دارای اصلاح (%s)"
+			],
+			"Private": [
+				"خصوصی"
+			],
+			"Published pages that need your decision. SEOfa does not fill these in.": [
+				"صفحه‌های منتشرشده‌ای که تصمیمش با شماست. سئوفا این‌ها را پر نمی‌کند."
+			],
+			"Put the old texts of this run back? Posts that were edited after the correction are left as they are.": [
+				"متن‌های قبلی این نوبت برگردند؟ نوشته‌هایی که بعد از اصلاح ویرایش شده‌اند دست نمی‌خورند."
+			],
+			"Reason": [
+				"دلیل"
+			],
+			"Restore": [
+				"بازگردانی"
+			],
+			"Restored": [
+				"بازگردانی شد"
+			],
+			"Restoring… Keep this page open.": [
+				"در حال بازگردانی… این صفحه را باز نگه دارید."
+			],
+			"SEO list": [
+				"فهرست سئو"
+			],
+			"Save %1$s corrections in %2$s posts? The old texts are stored first, and you can restore them.": [
+				"%1$s اصلاح در %2$s نوشته ذخیره شود؟ متن‌های قبلی اول ذخیره می‌شوند و می‌توانید برشان گردانید."
+			],
+			"Scheduled": [
+				"زمان‌بندی‌شده"
+			],
+			"Show more": [
+				"نمایش بیشتر"
+			],
+			"Size": [
+				"حجم"
+			],
+			"Skipped for safety: open it in the editor": [
+				"برای اطمینان رد شد: در ویرایشگر بازش کنید"
+			],
+			"Someone is editing this post now": [
+				"کسی همین حالا در حال ویرایش این نوشته است"
+			],
+			"Spacing around punctuation": [
+				"فاصله کنار نشانه‌های نگارشی"
+			],
+			"Stop": [
+				"توقف"
+			],
+			"The backup was deleted.": [
+				"نسخه‌ی پشتیبان حذف شد."
+			],
+			"The old texts are in the backups. If you use a cache plugin, clear the cache now.": [
+				"متن‌های قبلی در بخش پشتیبان هستند. اگر افزونه‌ی کش دارید، حالا کش را پاک کنید."
+			],
+			"The post no longer exists": [
+				"این نوشته دیگر وجود ندارد"
+			],
+			"The same keyphrase on several pages (%s)": [
+				"یک عبارت کلیدی برای چند صفحه (%s)"
+			],
+			"The server did not answer. Reload the page and try again.": [
+				"سرور پاسخ نداد. صفحه را دوباره باز کنید و باز امتحان کنید."
+			],
+			"There are no backups yet.": [
+				"هنوز نسخه‌ی پشتیبانی نیست."
+			],
+			"These pages compete with each other in Google. Give each one its own keyphrase.": [
+				"این صفحه‌ها در گوگل با هم رقابت می‌کنند. برای هر کدام عبارت کلیدی جدا بگذارید."
+			],
+			"These posts have a block that keeps its text in a special way. Open the post and use «Fix all» in the SEOfa section there.": [
+				"این نوشته‌ها بلوکی دارند که متنش را به شکل خاصی نگه می‌دارد. نوشته را باز کنید و همان‌جا در بخش سئوفا «اصلاح همه» را بزنید."
+			],
+			"This post was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first.": [
+				"این نوشته بعد از اصلاح ویرایش شده است. با این حال متن قدیمی برگردد؟ متن فعلی اول به‌عنوان نسخه‌ی پشتیبان تازه ذخیره می‌شود."
+			],
+			"Times": [
+				"تعداد"
+			],
+			"Title": [
+				"عنوان"
+			],
+			"You may not edit this post": [
+				"اجازه‌ی ویرایش این نوشته را ندارید"
+			],
+			"You were logged out. Reload the page and log in again.": [
+				"از سایت خارج شده‌اید. صفحه را دوباره باز کنید و وارد شوید."
+			],
+			"Zero-width non-joiner after «می»": [
+				"نیم‌فاصله بعد از «می»"
+			],
+			"Zero-width non-joiner before «ای», «اند» or «تر»": [
+				"نیم‌فاصله قبل از «ای»، «اند» یا «تر»"
+			],
+			"Zero-width non-joiner before «ها» or «ترین»": [
+				"نیم‌فاصله قبل از «ها» یا «ترین»"
+			],
+			"checked": [
+				"بررسی‌شده"
+			],
+			"corrections": [
+				"اصلاح"
+			],
+			"with corrections": [
+				"دارای اصلاح"
+			]
+		}
+	}
+}

@@ -142,12 +142,38 @@ class Updater {
 					'url'     => (string) ( $json['html_url'] ?? '' ),
 					'body'    => (string) ( $json['body'] ?? '' ),
 					'date'    => (string) ( $json['published_at'] ?? '' ),
+					'checked' => time(),
 				);
 			}
 		}
 		set_transient( self::TRANSIENT, $data, $data ? 6 * HOUR_IN_SECONDS : HOUR_IN_SECONDS );
 		do_action( 'seofa_release_fetched', $data );
 		return $data;
+	}
+
+	/**
+	 * Ask GitHub now, and let WordPress offer the update at once.
+	 *
+	 * @return array Release, empty on failure.
+	 */
+	public static function refresh() {
+		delete_transient( self::TRANSIENT );
+		$rel = self::release();
+		if ( $rel ) {
+			wp_clean_plugins_cache( true );
+			wp_update_plugins();
+		}
+		return $rel;
+	}
+
+	/**
+	 * The last known release, without asking GitHub.
+	 *
+	 * @return array Empty when unknown.
+	 */
+	public static function known() {
+		$rel = get_transient( self::TRANSIENT );
+		return is_array( $rel ) ? $rel : array();
 	}
 
 	/**

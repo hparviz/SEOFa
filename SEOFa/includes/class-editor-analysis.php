@@ -20,7 +20,7 @@ final class Editor_Analysis {
 	 * Register hooks.
 	 */
 	public function register() {
-		if ( ! apply_filters( 'seofa_analysis_enabled', true ) ) {
+		if ( ! apply_filters( 'seofa_analysis_enabled', Settings::is_on( 'analysis' ) ) ) {
 			return;
 		}
 		add_filter( 'rank_math/metabox/diacritics', array( $this, 'rank_math_map' ) );
