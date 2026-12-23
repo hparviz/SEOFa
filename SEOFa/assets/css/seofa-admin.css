@@ -1,0 +1,72 @@
+/* SEOfa admin page */
+.seofa-wrap{--a:#4f46e5;--b:#7c3aed;--line:#e5e7eb;--muted:#5b6370;max-width:1320px}
+.seofa-wrap *{box-sizing:border-box}
+.seofa-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 14px;padding:22px 24px;border-radius:18px;color:#fff;background:linear-gradient(120deg,var(--a),var(--b) 60%,#db2777)}
+.seofa-hero-logo{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.seofa-hero-logo .dashicons{font-size:32px;width:32px;height:32px}
+.seofa-hero-text{flex:1;min-width:240px}
+.seofa-hero h2{color:#fff;margin:0 0 6px;font-size:22px;display:flex;align-items:center;gap:8px}
+.seofa-hero p{margin:0;font-size:13.5px}
+.seofa-ver{font-size:12px;font-weight:600;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:20px}
+.seofa-hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.seofa-hero-actions .button{display:inline-flex;align-items:center;gap:5px;border-radius:10px;padding:4px 14px;min-height:36px}
+.seofa-hero-actions .dashicons{color:inherit;font-size:16px;width:16px;height:16px}
+.seofa-wrap .seofa-light{background:#fff;color:var(--a);border-color:#fff}
+.seofa-wrap .seofa-ghost,.seofa-wrap .seofa-ghost:hover{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.seofa-wrap .seofa-hero-actions .button.seofa-ghost .dashicons,.seofa-wrap .seofa-hero-actions .button.seofa-ghost .dashicons::before{color:#fff}
+.seofa-wrap .seofa-tabs{border-bottom:0;margin-bottom:14px;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.seofa-tabs .nav-tab{margin:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:#374151;padding:7px 14px;font-weight:500}
+.seofa-tabs .nav-tab:hover{border-color:var(--a);color:var(--a)}
+.seofa-tabs .nav-tab-active,.seofa-tabs .nav-tab-active:hover{background:var(--a);border-color:var(--a);color:#fff}
+.seofa-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+@media (max-width:1100px){.seofa-layout{grid-template-columns:minmax(0,1fr)}}
+.seofa-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+.seofa-card h3{margin:0 0 10px;font-size:14px}
+.seofa-card li{line-height:1.8}
+.seofa-card-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.seofa-card-head>.dashicons{flex:none;width:36px;height:36px;font-size:20px;line-height:36px;text-align:center;border-radius:10px;background:#eef2ff;color:var(--a)}
+.seofa-card-head h2{margin:0;font-size:15px}
+.seofa-card-head p{margin:3px 0 0;color:var(--muted)}
+.seofa-muted{color:var(--muted)}
+.seofa-bad{color:#b32d2e}
+.seofa-pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;background:#dcfce7;color:#166534}
+.seofa-pill.is-draft{background:#f3f4f6;color:#4b5563}
+.seofa-switch{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.seofa-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.seofa-slider{flex:none;position:relative;width:36px;height:20px;border-radius:20px;background:#9ca3af;transition:background .2s}
+.seofa-slider::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.seofa-switch input:checked+.seofa-slider{background:var(--a)}
+.seofa-switch input:checked+.seofa-slider::after{inset-inline-start:18px}
+.seofa-switch input:focus-visible+.seofa-slider{outline:2px solid var(--a);outline-offset:2px}
+.seofa-switch small{display:block;color:var(--muted);margin-top:2px}
+.seofa-actions{position:sticky;bottom:0;z-index:5;padding:14px 18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.seofa-wrap .button-primary{background:var(--a);border-color:var(--a)}
+.seofa-wrap .button-primary:hover,.seofa-wrap .button-primary:focus{background:#4338ca;border-color:#4338ca}
+.seofa-author{text-align:center}
+.seofa-avatar{width:64px;height:64px;margin:2px auto 10px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--a),#db2777)}
+.seofa-social{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.seofa-social li{margin:0}
+.seofa-social a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;text-decoration:none;font-weight:600;color:#fff}
+.seofa-social a:hover{filter:brightness(1.1);color:#fff}
+.seofa-s-site{background:var(--b)}
+.seofa-s-telegram{background:#1a7fb0}
+.seofa-s-linkedin{background:#0a66c2}
+.seofa-s-github{background:#24292f}
+.seofa-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.seofa-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.seofa-stats div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.seofa-stats strong{display:block;font-size:22px;line-height:1.4}
+.seofa-wrap progress{width:100%;height:12px;accent-color:var(--a)}
+.seofa-rules{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;border:0;padding:0}
+.seofa-rules label{border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+.seofa-table{width:100%;border-collapse:collapse}
+.seofa-table th,.seofa-table td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:start;vertical-align:top}
+.seofa-table th{background:#f9fafb;font-weight:600}
+.seofa-table .seofa-end{text-align:end;white-space:nowrap}
+.seofa-table del{color:#b32d2e;text-decoration:none;background:#fdf0f0;padding:0 4px;border-radius:4px}
+.seofa-table ins{color:#0a6b2d;text-decoration:none;background:#ebf8ef;padding:0 4px;border-radius:4px}
+.seofa-table small{display:block;color:var(--muted);margin-top:3px}
+.seofa-card details>summary{cursor:pointer;font-weight:600;font-size:14px}
+.seofa-card details+details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:600px){.seofa-table,.seofa-table tbody,.seofa-table tr,.seofa-table td{display:block}.seofa-table thead{display:none}.seofa-table td{border:0;padding:4px 0}.seofa-table tr{border-bottom:1px solid var(--line);padding:8px 0;display:block}.seofa-table .seofa-end{text-align:start}}
+.seofa-wrap [hidden]{display:none!important}

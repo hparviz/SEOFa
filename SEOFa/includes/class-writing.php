@@ -21,11 +21,11 @@ final class Writing {
 	 */
 	public function register() {
 		/**
-		 * Whether SEOfa shows the Persian writing checker in the block editor. Default true.
+		 * Whether SEOfa shows the Persian writing checker in the editors. Default: the setting.
 		 *
 		 * @param bool $enabled Enabled.
 		 */
-		if ( ! apply_filters( 'seofa_writing_enabled', true ) ) {
+		if ( ! apply_filters( 'seofa_writing_enabled', Settings::is_on( 'writing' ) ) ) {
 			return;
 		}
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue' ) );
@@ -38,7 +38,7 @@ final class Writing {
 	 * Enqueue the checker in the Elementor editor.
 	 */
 	public function enqueue_elementor() {
-		$this->enqueue_engine();
+		self::enqueue_engine();
 		wp_enqueue_script(
 			'seofa-writing-elementor',
 			SEOFA_URL . 'assets/js/seofa-writing-elementor.js',
@@ -94,7 +94,7 @@ final class Writing {
 		if ( ! $screen || 'post' !== $screen->base || ! $this->is_classic( get_post() ) ) {
 			return;
 		}
-		$this->enqueue_engine();
+		self::enqueue_engine();
 		$this->enqueue_fields();
 		wp_enqueue_script(
 			'seofa-writing-classic',
@@ -120,9 +120,9 @@ final class Writing {
 	}
 
 	/**
-	 * The rules engine, shared by the block editor, classic editor and Elementor scripts.
+	 * The rules engine, shared by the three editors and the site check, with the user's settings.
 	 */
-	private function enqueue_engine() {
+	public static function enqueue_engine() {
 		wp_enqueue_script(
 			'seofa-writing',
 			SEOFA_URL . 'assets/js/seofa-writing.js',
@@ -130,6 +130,7 @@ final class Writing {
 			Editor_Analysis::asset_version( 'assets/js/seofa-writing.js' ),
 			true
 		);
+		wp_add_inline_script( 'seofa-writing', 'window.seofaWritingConfig = ' . wp_json_encode( Settings::writing_config(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 
 	/**
@@ -141,7 +142,7 @@ final class Writing {
 			return;
 		}
 
-		$this->enqueue_engine();
+		self::enqueue_engine();
 		$this->enqueue_fields();
 		wp_enqueue_script(
 			'seofa-writing-panel',

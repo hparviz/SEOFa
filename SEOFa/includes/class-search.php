@@ -33,7 +33,7 @@ final class Search {
 		 *
 		 * @param bool $enabled Enabled.
 		 */
-		if ( ! apply_filters( 'seofa_search_enabled', true ) ) {
+		if ( ! apply_filters( 'seofa_search_enabled', Settings::is_on( 'search' ) ) ) {
 			return;
 		}
 		add_filter( 'posts_search', array( $this, 'filter_search' ), 10, 2 );

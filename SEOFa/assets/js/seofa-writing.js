@@ -15,8 +15,12 @@
  *   punct    «سلام ،» → «سلام،»            no space before Persian punctuation; a space after it
  *   quotes   "سلام" → «سلام»               Persian quotation marks
  *
- * Each suggestion: { id, rule, edits: [ { start, end, text } ], before, after }. Offsets are
- * positions in the html string given to suggest(). apply( html, edits ) applies edits.
+ * Each suggestion: { id, rule, edits: [ { start, end, text } ], before, after, phrase, fixed }. Offsets
+ * are positions in the html string given to suggest(). apply( html, edits ) applies edits. phrase is
+ * the words the edit touches («تیرآهن ها») and fixed is the same words after the edit.
+ *
+ * configure( { rules: { mi: false }, ignore: [ 'بلوتوث ها' ] } ) turns rules off and leaves phrases
+ * alone. In the browser it is read from window.seofaWritingConfig (SEOfa → Settings).
  *
  * Works in browsers and in Node (tests).
  */
@@ -27,8 +31,8 @@
 	// Letters of a Persian/Arabic word, and the marks that may sit on them.
 	var L = '\\u0621-\\u063A\\u0641-\\u064A\\u066E-\\u06D3\\u06D5\\u06FA-\\u06FC\\u06FF';
 	var W = L + '\\u064B-\\u0652\\u0670\\u0640';
-	// Not «هات», which is usually «hot» («هات داگ», «هات ۱۰۰»).
-	var PLURAL = 'ها(?:یی|ی|یم|یت|یش|یمان|یتان|یشان|م|ش|مان|تان|شان)?|ترین(?:ها|ی)?';
+	// Not «هات», which is usually «hot» («هات داگ», «هات ۱۰۰»), nor «هاش», which is the letter H («تیرآهن هاش»).
+	var PLURAL = 'ها(?:یی|ی|یم|یت|یش|یمان|یتان|یشان|م|مان|تان|شان)?|ترین(?:ها|ی)?';
 
 	// A space where a ZWNJ belongs, also when there is a ZWNJ next to the space («هزینه‌ ها»).
 	var GAP = ZWNJ + '* ' + ZWNJ + '*';
@@ -56,6 +60,11 @@
 	// One is not enough: «وسیله ای بی نظیر», «دوره ای سی روزه».
 	var LETTER_NAME = '(?:ای|بی|سی|دی|اف|جی|اچ|آی|کی|کیو|ال|ام|ان|او|پی|آر|اس|تی|یو|وی|ایکس|وای)';
 	var ABBREVIATION = '(?:[ \\u00a0' + ZWNJ + ']+' + LETTER_NAME + '){2}' + WORD_END;
+
+	// Same length as the text, so positions stay the same.
+	function persianLetters( text ) {
+		return text.replace( /[يى]/g, 'ی' ).replace( /ك/g, 'ک' );
+	}
 
 	var RULES = [
 		{
@@ -111,8 +120,17 @@
 		{
 			rule: 'letters',
 			re: new RegExp( '[' + W + ZWNJ + ']*[يىك][' + W + ZWNJ + ']*', 'g' ),
+			raw: true,
+			// One edit per letter, so another rule can work inside the same word («مي شود»).
 			edit: function ( m, at ) {
-				return [ { start: at, end: at + m[ 0 ].length, text: m[ 0 ].replace( /[يى]/g, 'ی' ).replace( /ك/g, 'ک' ) } ];
+				var edits = [];
+				for ( var i = 0; i < m[ 0 ].length; i++ ) {
+					var letter = persianLetters( m[ 0 ].charAt( i ) );
+					if ( letter !== m[ 0 ].charAt( i ) ) {
+						edits.push( { start: at + i, end: at + i + 1, text: letter } );
+					}
+				}
+				return edits;
 			},
 		},
 		{
@@ -148,6 +166,8 @@
 	var IN_FORMULA = /(?:[,=<>&]|&[lg]t;|&amp;|[A-Z]\()(?:\s|&nbsp;)*$/;
 	// Arabic text keeps its own letters: «احمد عسیری (عربی: أحمد عسيري؛ زادهٔ …)».
 	var IN_ARABIC = /عربی:[^()؛\n]*$/;
+	var IN_WORD = new RegExp( '[' + W + ZWNJ + ']' );
+	var IN_PHRASE = new RegExp( '[' + W + ZWNJ + ':.،؛؟!]' );
 	var HAS_LETTER = new RegExp( '[' + L + ']' );
 	var SKIP_TAGS = /^<(\/?)(code|pre|kbd|samp|script|style)\b/i;
 
@@ -214,14 +234,62 @@
 		return out;
 	}
 
+	var off = {};
+	var ignored = null;
+	var ignoredRaw = [];
+
+	function oneSpace( text ) {
+		return text.replace( /[\s\u00a0]+/g, ' ' ).trim();
+	}
+
+	function configure( config ) {
+		config = config || {};
+		off = {};
+		Object.keys( config.rules || {} ).forEach( function ( rule ) {
+			off[ rule ] = ! config.rules[ rule ];
+		} );
+		ignoredRaw = ( config.ignore || [] ).map( function ( phrase ) {
+			return oneSpace( String( phrase ) );
+		} );
+		var phrases = ( config.ignore || [] ).map( function ( phrase ) {
+			return persianLetters( String( phrase ) ).trim();
+		} ).filter( Boolean ).sort( function ( a, b ) {
+			return b.length - a.length;
+		} ).map( function ( phrase ) {
+			return phrase.replace( /[.*+?^${}()|[\]\\\/]/g, '\\$&' ).replace( /[\s\u00a0]+/g, '[\\s\\u00a0]+' );
+		} );
+		ignored = phrases.length ? new RegExp( '(?<![' + W + '])(?:' + phrases.join( '|' ) + ')(?![' + W + '])', 'g' ) : null;
+	}
+
+	/**
+	 * The words that a suggestion touches, before and after it: [ «کتاب ها», «کتاب‌ها» ].
+	 */
+	function around( text, edits, part ) {
+		var from = edits[ 0 ].start;
+		var to = edits[ edits.length - 1 ].end;
+		while ( from > 0 && part.test( text.charAt( from - 1 ) ) ) {
+			from--;
+		}
+		while ( to < text.length && part.test( text.charAt( to ) ) ) {
+			to++;
+		}
+		var phrase = text.slice( from, to );
+		return [ phrase, apply( phrase, edits.map( function ( e ) {
+			return { start: e.start - from, end: e.end - from, text: e.text };
+		} ) ) ];
+	}
+
 	function runSuggestions( run ) {
 		var found = [];
 		var text = run.text;
 
+		// The other rules read «ي» and «ك» as Persian letters, so one pass finds everything.
+		var persian = persianLetters( text );
+
 		RULES.forEach( function ( r ) {
 			r.re.lastIndex = 0;
 			var m;
-			while ( ( m = r.re.exec( text ) ) ) {
+			while ( ( m = r.re.exec( r.raw ? text : persian ) ) ) {
 				if ( r.rule !== 'letters' || ! IN_ARABIC.test( text.slice( Math.max( 0, m.index - 120 ), m.index ) ) ) {
 					found.push( { rule: r.rule, edits: r.edit( m, m.index ) } );
 				}
@@ -269,7 +337,29 @@
 			return true;
 		} );
 
+		if ( ignored ) {
+			var kept = [];
+			var hit;
+			ignored.lastIndex = 0;
+			while ( ( hit = ignored.exec( persian ) ) ) {
+				kept.push( [ hit.index, hit.index + hit[ 0 ].length ] );
+			}
+			found = found.filter( function ( s ) {
+				return ! kept.some( function ( span ) {
+					// «تيرآهن هاي» still gets its Persian letters when «تیرآهن های» is ignored.
+					if ( s.rule === 'letters' && ignoredRaw.indexOf( oneSpace( text.slice( span[ 0 ], span[ 1 ] ) ) ) === -1 ) {
+						return false;
+					}
+					return s.edits[ 0 ].start >= span[ 0 ] && s.edits[ s.edits.length - 1 ].end <= span[ 1 ];
+				} );
+			} );
+		}
+		found = found.filter( function ( s ) {
+			return ! off[ s.rule ];
+		} );
+
 		return found.map( function ( s ) {
+			var words = around( text, s.edits, s.rule === 'punct' || s.rule === 'quotes' ? IN_PHRASE : IN_WORD );
 			var first = s.edits[ 0 ].start;
 			var last = s.edits[ s.edits.length - 1 ].end;
 			var from = Math.max( 0, text.lastIndexOf( ' ', Math.max( 0, first - 12 ) ) + 1 );
@@ -287,6 +377,8 @@
 				} ),
 				before: before,
 				after: apply( before, local ),
+				phrase: words[ 0 ],
+				fixed: words[ 1 ],
 			};
 		} );
 	}
@@ -331,7 +423,11 @@
 		return apply( html, edits );
 	}
 
-	var api = { suggest: suggest, apply: apply, fixAll: fixAll };
+	var api = { suggest: suggest, apply: apply, fixAll: fixAll, configure: configure };
+
+	if ( root && root.seofaWritingConfig ) {
+		configure( root.seofaWritingConfig );
+	}
 
 	if ( typeof module === 'object' && module.exports ) {
 		module.exports = api;

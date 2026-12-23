@@ -1,0 +1,152 @@
+<?php
+/**
+ * Settings (option seofa_settings): which parts are on, the writing rules, the phrases to leave alone.
+ *
+ * @package SEOfa
+ */
+
+namespace SEOfa;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Reads and cleans the settings.
+ */
+final class Settings {
+
+	const OPTION = 'seofa_settings';
+
+	/** Longest list of phrases to leave alone, and the longest phrase. */
+	const MAX_PHRASES = 1000;
+	const MAX_LENGTH  = 200;
+
+	/** Parts of the plugin that can be turned off. */
+	const FEATURES = array( 'analysis', 'writing', 'slugs', 'search' );
+
+	/** Rules of the writing checker (seofa-writing.js). */
+	const RULES = array( 'mi', 'plural', 'suffix', 'letters', 'punct', 'quotes' );
+
+	/**
+	 * Settings of a new installation.
+	 *
+	 * @return array
+	 */
+	public static function defaults() {
+		return array(
+			'analysis'  => 1,
+			'writing'   => 1,
+			'slugs'     => 1,
+			'search'    => 1,
+			'rules'     => array_fill_keys( self::RULES, 1 ),
+			'types'     => array( 'post', 'page', 'product' ),
+			'ignore'    => array(),
+			'uninstall' => 0,
+		);
+	}
+
+	/**
+	 * All settings, with defaults for what is not stored.
+	 *
+	 * @return array
+	 */
+	public static function all() {
+		$stored = get_option( self::OPTION );
+		return array_merge( self::defaults(), is_array( $stored ) ? $stored : array() );
+	}
+
+	/**
+	 * Whether a part of the plugin is on.
+	 *
+	 * @param string $feature One of FEATURES.
+	 * @return bool
+	 */
+	public static function is_on( $feature ) {
+		$all = self::all();
+		return ! empty( $all[ $feature ] );
+	}
+
+	/**
+	 * Post types the site check can cover: public ones with a title or an editor.
+	 *
+	 * @return array Name => label.
+	 */
+	public static function available_types() {
+		$types = array();
+		foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $name => $type ) {
+			if ( 'attachment' !== $name && post_type_supports( $name, 'title' ) ) {
+				$types[ $name ] = $type->labels->name;
+			}
+		}
+		return $types;
+	}
+
+	/**
+	 * Clean the settings before they are saved.
+	 *
+	 * @param mixed $in Submitted settings.
+	 * @return array
+	 */
+	public static function sanitize( $in ) {
+		$in  = is_array( $in ) ? $in : array();
+		$out = array( 'uninstall' => empty( $in['uninstall'] ) ? 0 : 1 );
+		foreach ( self::FEATURES as $feature ) {
+			$out[ $feature ] = empty( $in[ $feature ] ) ? 0 : 1;
+		}
+		foreach ( self::RULES as $rule ) {
+			$out['rules'][ $rule ] = empty( $in['rules'][ $rule ] ) ? 0 : 1;
+		}
+		$out['types']  = array_values( array_filter( array_map( 'sanitize_key', array_filter( (array) ( $in['types'] ?? array() ), 'is_string' ) ) ) );
+		$out['ignore'] = self::phrases( $in['ignore'] ?? array() );
+		return $out;
+	}
+
+	/**
+	 * Clean a list of phrases: an array, or text with one phrase on each line.
+	 *
+	 * @param mixed $in Phrases.
+	 * @return string[]
+	 */
+	public static function phrases( $in ) {
+		$lines = is_array( $in ) ? $in : preg_split( '/\R/u', (string) $in );
+		$out   = array();
+		foreach ( (array) $lines as $line ) {
+			// Not sanitize_text_field(): a phrase may hold a ZWNJ or a quotation mark, and is only used as text.
+			$line = is_string( $line ) ? trim( wp_strip_all_tags( wp_check_invalid_utf8( $line ), true ) ) : '';
+			if ( '' !== $line && strlen( $line ) <= self::MAX_LENGTH ) {
+				$out[] = $line;
+			}
+		}
+		return array_slice( array_values( array_unique( $out ) ), 0, self::MAX_PHRASES );
+	}
+
+	/**
+	 * Add or remove a phrase to leave alone.
+	 *
+	 * @param string $phrase Phrase.
+	 * @param bool   $add    Add, or remove.
+	 * @return string[] The new list.
+	 */
+	public static function set_ignored( $phrase, $add ) {
+		$all  = self::all();
+		$list = array_values( array_diff( $all['ignore'], self::phrases( array( $phrase ) ) ) );
+		if ( $add ) {
+			$list = self::phrases( array_merge( array( $phrase ), $list ) );
+		}
+		$all['ignore'] = $list;
+		update_option( self::OPTION, $all );
+		return $list;
+	}
+
+	/**
+	 * What the writing checker in the browser needs (window.seofaWritingConfig).
+	 *
+	 * @return array
+	 */
+	public static function writing_config() {
+		$all = self::all();
+		return array(
+			'rules'  => array_map( 'boolval', $all['rules'] ),
+			'ignore' => $all['ignore'],
+		);
+	}
+}

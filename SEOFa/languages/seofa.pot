@@ -6,27 +6,284 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: seofa\n"
 
-#: seofa.php includes/class-updater.php:210
-msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker."
+#: seofa.php
+msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker for one post or the whole site, with backups."
 msgstr ""
 
-#: seofa.php includes/class-updater.php:203
+#: seofa.php includes/class-admin.php:543 includes/class-updater.php:229
 msgid "Hamid Parviz"
 msgstr ""
 
-#: includes/class-admin.php:48
+#: includes/class-admin.php:66 includes/class-admin.php:532
 msgid "Telegram channel"
 msgstr ""
 
-#: includes/class-admin.php:49
+#: includes/class-admin.php:67 includes/class-admin.php:321 includes/class-admin.php:350
 msgid "Guide"
+msgstr ""
+
+#: includes/class-admin.php:81
+msgid "Check the site"
+msgstr ""
+
+#: includes/class-admin.php:82 includes/class-admin.php:320
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:106 includes/class-admin.php:106 includes/class-admin.php:340 includes/class-admin.php:346
+msgid "SEOfa"
+msgstr ""
+
+#: includes/class-admin.php:302
+msgid "You are not allowed to update plugins."
+msgstr ""
+
+#: includes/class-admin.php:318
+msgid "Check and fix the site"
+msgstr ""
+
+#: includes/class-admin.php:319 assets/js/seofa-admin.js:362 assets/js/seofa-admin.js:569
+msgid "Backups and restore"
+msgstr ""
+
+#: includes/class-admin.php:347
+msgid "Persian for Rank Math and Yoast SEO, clean Persian slugs, a site search that finds every spelling, and correct Persian writing."
+msgstr ""
+
+#: includes/class-admin.php:368
+msgid "Loading…"
+msgstr ""
+
+#: includes/class-admin.php:369
+msgid "This page needs JavaScript."
+msgstr ""
+
+#: includes/class-admin.php:420
+msgid "Persian keyphrases in Rank Math and Yoast SEO"
+msgstr ""
+
+#: includes/class-admin.php:420
+msgid "The score counts «ي/ی», ZWNJ, plurals and ezafe as the same keyphrase."
+msgstr ""
+
+#: includes/class-admin.php:421
+msgid "Persian writing checker in the editors"
+msgstr ""
+
+#: includes/class-admin.php:421
+msgid "Shows suggestions next to the post in the block editor, the classic editor and Elementor."
+msgstr ""
+
+#: includes/class-admin.php:422
+msgid "Clean Persian slugs for new posts"
+msgstr ""
+
+#: includes/class-admin.php:422
+msgid "Addresses that are already saved never change."
+msgstr ""
+
+#: includes/class-admin.php:423
+msgid "Persian site search"
+msgstr ""
+
+#: includes/class-admin.php:423
+msgid "Finds words in every spelling, also WooCommerce products."
+msgstr ""
+
+#: includes/class-admin.php:426 assets/js/seofa-admin.js:21 assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
+msgid "Zero-width non-joiner after «می»"
+msgstr ""
+
+#: includes/class-admin.php:427 assets/js/seofa-admin.js:22 assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
+msgid "Zero-width non-joiner before «ها» or «ترین»"
+msgstr ""
+
+#: includes/class-admin.php:428 assets/js/seofa-admin.js:23 assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
+msgid "Zero-width non-joiner before «ای», «اند» or «تر»"
+msgstr ""
+
+#: includes/class-admin.php:429 assets/js/seofa-admin.js:24 assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
+msgid "Arabic letters «ي» or «ك»"
+msgstr ""
+
+#: includes/class-admin.php:430 assets/js/seofa-admin.js:25 assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
+msgid "Spacing around punctuation"
+msgstr ""
+
+#: includes/class-admin.php:431 assets/js/seofa-admin.js:26 assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
+msgid "Persian quotation marks «»"
+msgstr ""
+
+#: includes/class-admin.php:437
+msgid "Parts of SEOfa"
+msgstr ""
+
+#: includes/class-admin.php:437
+msgid "Turn off what you do not need."
+msgstr ""
+
+#: includes/class-admin.php:445
+msgid "Writing rules"
+msgstr ""
+
+#: includes/class-admin.php:445
+msgid "For the editors and the site check."
+msgstr ""
+
+#: includes/class-admin.php:453 includes/class-admin.php:454
+msgid "Phrases to leave alone"
+msgstr ""
+
+#: includes/class-admin.php:453
+msgid "One phrase on each line, as it is written on your site. The «Ignore» button of the site check adds to this list."
+msgstr ""
+
+#: includes/class-admin.php:458
+msgid "What the site check covers"
+msgstr ""
+
+#: includes/class-admin.php:466
+msgid "When the plugin is deleted"
+msgstr ""
+
+#: includes/class-admin.php:467
+msgid "Also delete the settings and all backups"
+msgstr ""
+
+#: includes/class-admin.php:467
+msgid "Leave this off if you may install SEOfa again: without the backups a correction can no longer be undone."
+msgstr ""
+
+#: includes/class-admin.php:479
+msgid "Fix the writing of the whole site"
+msgstr ""
+
+#: includes/class-admin.php:481
+msgid "Open «Check and fix the site» and click «Check the whole site». Nothing changes in this step."
+msgstr ""
+
+#: includes/class-admin.php:482
+msgid "Look through the list of corrections. If one is wrong for your site, click «Ignore»; it is left alone from then on, everywhere."
+msgstr ""
+
+#: includes/class-admin.php:483
+msgid "Try one post first with its own «Fix» button and look at it on the site. Then click «Fix all»."
+msgstr ""
+
+#: includes/class-admin.php:484
+msgid "Keep the page open until it is done. If you use a cache plugin, clear the cache at the end."
+msgstr ""
+
+#: includes/class-admin.php:489
+msgid "Undo a correction"
+msgstr ""
+
+#: includes/class-admin.php:491
+msgid "Before each correction the old text is stored. Open «Backups and restore» and click «Restore» for a whole run, or for one post."
+msgstr ""
+
+#: includes/class-admin.php:492
+msgid "A post that you edited after the correction is not overwritten; you can restore it on its own if you want the old text back."
+msgstr ""
+
+#: includes/class-admin.php:493
+msgid "After several runs, restore the newest one first."
+msgstr ""
+
+#: includes/class-admin.php:494
+msgid "Backups are kept until you delete them. They hold only the title, text, short description, SEO title and meta description, so keep the normal backup of your site too."
+msgstr ""
+
+#: includes/class-admin.php:499
+msgid "Fix one post while you write"
+msgstr ""
+
+#: includes/class-admin.php:501
+msgid "Block editor: the «Persian writing (SEOfa)» section in the sidebar of the post."
+msgstr ""
+
+#: includes/class-admin.php:502
+msgid "Classic editor and WooCommerce products: the «Persian writing (SEOfa)» box in the side column."
+msgstr ""
+
+#: includes/class-admin.php:503
+msgid "Elementor: the button in the bottom corner of the editor."
+msgstr ""
+
+#: includes/class-admin.php:504
+msgid "Save the post afterwards. These corrections are undone with the editor's own Undo or the post's revisions, not from «Backups and restore»."
+msgstr ""
+
+#: includes/class-admin.php:509
+msgid "Rank Math and Yoast SEO"
+msgstr ""
+
+#: includes/class-admin.php:511
+msgid "There is nothing to click: the score understands Persian spellings as soon as SEOfa is active. The score changes only where the keyphrase was written in another form."
+msgstr ""
+
+#: includes/class-admin.php:512
+msgid "The site check also lists posts without a focus keyphrase, without a meta description, or with the keyphrase of another post. SEOfa does not fill these in; that choice is yours."
+msgstr ""
+
+#: includes/class-admin.php:525
+msgid "Full guide on GitHub"
+msgstr ""
+
+#: includes/class-admin.php:544
+msgid "Creator of SEOfa. Follow the channel for tutorials, release news and support."
+msgstr ""
+
+#: includes/class-admin.php:563
+msgid "Updates"
+msgstr ""
+
+#: includes/class-admin.php:564
+msgid "Installed version:"
+msgstr ""
+
+#: includes/class-admin.php:566
+msgid "Updates come from WordPress.org and appear on the Plugins page."
+msgstr ""
+
+#: includes/class-admin.php:572
+msgid "GitHub did not answer. The connection from your server may be slow or blocked; try again in a few minutes."
+msgstr ""
+
+#: includes/class-admin.php:575
+msgid "Latest version:"
+msgstr ""
+
+#: includes/class-admin.php:577
+msgid "You are up to date"
+msgstr ""
+
+#: includes/class-admin.php:584
+#, php-format
+msgid "Last checked %s ago."
+msgstr ""
+
+#: includes/class-admin.php:593
+msgid "Update now"
+msgstr ""
+
+#: includes/class-admin.php:598
+msgid "Check for a new version"
+msgstr ""
+
+#: includes/class-admin.php:599
+msgid "Changes"
 msgstr ""
 
 #: includes/class-updater.php:90
 msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
 msgstr ""
 
-#: includes/class-updater.php:237
+#: includes/class-updater.php:236
+msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker."
+msgstr ""
+
+#: includes/class-updater.php:263
 msgid "Could not rename the update folder."
 msgstr ""
 
@@ -34,32 +291,305 @@ msgstr ""
 msgid "Persian writing (SEOfa)"
 msgstr ""
 
-#: includes/class-writing.php:86
+#: includes/class-writing.php:86 assets/js/seofa-admin.js:265
 msgid "Checking…"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
-msgid "Zero-width non-joiner after «می»"
+#: assets/js/seofa-admin.js:30
+msgid "Done"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
-msgid "Zero-width non-joiner before «ها» or «ترین»"
+#: assets/js/seofa-admin.js:31
+msgid "Nothing to change"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
-msgid "Zero-width non-joiner before «ای», «اند» or «تر»"
+#: assets/js/seofa-admin.js:32
+msgid "Already restored"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
-msgid "Arabic letters «ي» or «ك»"
+#: assets/js/seofa-admin.js:33
+msgid "The post no longer exists"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
-msgid "Spacing around punctuation"
+#: assets/js/seofa-admin.js:34
+msgid "You may not edit this post"
 msgstr ""
 
-#: assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
-msgid "Persian quotation marks «»"
+#: assets/js/seofa-admin.js:35
+msgid "Someone is editing this post now"
+msgstr ""
+
+#: assets/js/seofa-admin.js:36
+msgid "Edited after the correction"
+msgstr ""
+
+#: assets/js/seofa-admin.js:37
+msgid "Skipped for safety: open it in the editor"
+msgstr ""
+
+#: assets/js/seofa-admin.js:38
+msgid "Could not be saved"
+msgstr ""
+
+#: assets/js/seofa-admin.js:93
+msgid "Show more"
+msgstr ""
+
+#: assets/js/seofa-admin.js:140
+msgid "You were logged out. Reload the page and log in again."
+msgstr ""
+
+#: assets/js/seofa-admin.js:140
+msgid "The server did not answer. Reload the page and try again."
+msgstr ""
+
+#: assets/js/seofa-admin.js:193
+msgid "Stop"
+msgstr ""
+
+#: assets/js/seofa-admin.js:200
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: assets/js/seofa-admin.js:248
+msgid "Draft"
+msgstr ""
+
+#: assets/js/seofa-admin.js:248
+msgid "Pending"
+msgstr ""
+
+#: assets/js/seofa-admin.js:248
+msgid "Private"
+msgstr ""
+
+#: assets/js/seofa-admin.js:248
+msgid "Scheduled"
+msgstr ""
+
+#: assets/js/seofa-admin.js:258 assets/js/seofa-admin.js:260
+msgid "Check the whole site"
+msgstr ""
+
+#: assets/js/seofa-admin.js:258
+msgid "Finds Persian writing mistakes and missing SEO fields in all posts, pages and products. The check changes nothing."
+msgstr ""
+
+#: assets/js/seofa-admin.js:287
+msgid "Correcting… Keep this page open."
+msgstr ""
+
+#: assets/js/seofa-admin.js:359
+#, php-format
+msgid "%1$s corrections in %2$s posts were saved"
+msgstr ""
+
+#: assets/js/seofa-admin.js:360
+msgid "The old texts are in the backups. If you use a cache plugin, clear the cache now."
+msgstr ""
+
+#: assets/js/seofa-admin.js:365
+msgid "Not corrected"
+msgstr ""
+
+#: assets/js/seofa-admin.js:366 assets/js/seofa-admin.js:487 assets/js/seofa-admin.js:503 assets/js/seofa-admin.js:556 assets/js/seofa-admin.js:657 assets/js/seofa-writing-elementor.js:65
+msgid "Title"
+msgstr ""
+
+#: assets/js/seofa-admin.js:366
+msgid "Reason"
+msgstr ""
+
+#: assets/js/seofa-admin.js:411
+msgid "checked"
+msgstr ""
+
+#: assets/js/seofa-admin.js:412
+msgid "with corrections"
+msgstr ""
+
+#: assets/js/seofa-admin.js:413
+msgid "corrections"
+msgstr ""
+
+#: assets/js/seofa-admin.js:416
+msgid "Correct these:"
+msgstr ""
+
+#: assets/js/seofa-admin.js:427
+msgid "Persian writing"
+msgstr ""
+
+#: assets/js/seofa-admin.js:427
+msgid "Look through the list first. Click «Ignore» for a correction that is wrong on your site."
+msgstr ""
+
+#: assets/js/seofa-admin.js:431 assets/js/seofa-writing-classic.js:163 assets/js/seofa-writing-elementor.js:173 assets/js/seofa-writing-panel.js:269
+msgid "Fix all"
+msgstr ""
+
+#: assets/js/seofa-admin.js:433
+#, php-format
+msgid "Save %1$s corrections in %2$s posts? The old texts are stored first, and you can restore them."
+msgstr ""
+
+#: assets/js/seofa-admin.js:436
+msgid "No corrections: the Persian text looks right."
+msgstr ""
+
+#: assets/js/seofa-admin.js:437
+msgid "Check again"
+msgstr ""
+
+#: assets/js/seofa-admin.js:449
+#, php-format
+msgid "Corrections (%s different)"
+msgstr ""
+
+#: assets/js/seofa-admin.js:450
+msgid "Now"
+msgstr ""
+
+#: assets/js/seofa-admin.js:450
+msgid "Corrected"
+msgstr ""
+
+#: assets/js/seofa-admin.js:450
+msgid "Times"
+msgstr ""
+
+#: assets/js/seofa-admin.js:451 assets/js/seofa-admin.js:474 assets/js/seofa-writing-classic.js:186 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:216
+msgid "Ignore"
+msgstr ""
+
+#: assets/js/seofa-admin.js:479 assets/js/seofa-admin.js:588
+#, php-format
+msgid "%1$s in %2$s posts"
+msgstr ""
+
+#: assets/js/seofa-admin.js:486
+#, php-format
+msgid "Posts with corrections (%s)"
+msgstr ""
+
+#: assets/js/seofa-admin.js:487 assets/js/seofa-admin.js:503 assets/js/seofa-admin.js:575 assets/js/seofa-admin.js:657
+msgid "Corrections"
+msgstr ""
+
+#: assets/js/seofa-admin.js:491 assets/js/seofa-writing-classic.js:181 assets/js/seofa-writing-elementor.js:189 assets/js/seofa-writing-panel.js:215
+msgid "Fix"
+msgstr ""
+
+#: assets/js/seofa-admin.js:501
+#, php-format
+msgid "Fix these in the editor (%s)"
+msgstr ""
+
+#: assets/js/seofa-admin.js:502
+msgid "These posts have a block that keeps its text in a special way. Open the post and use «Fix all» in the SEOfa section there."
+msgstr ""
+
+#: assets/js/seofa-admin.js:534
+#, php-format
+msgid "The same keyphrase on several pages (%s)"
+msgstr ""
+
+#: assets/js/seofa-admin.js:534
+msgid "These pages compete with each other in Google. Give each one its own keyphrase."
+msgstr ""
+
+#: assets/js/seofa-admin.js:535
+#, php-format
+msgid "No focus keyphrase (%s)"
+msgstr ""
+
+#: assets/js/seofa-admin.js:538
+#, php-format
+msgid "No meta description of its own (%s)"
+msgstr ""
+
+#: assets/js/seofa-admin.js:541
+#, php-format
+msgid "No main text (%s)"
+msgstr ""
+
+#: assets/js/seofa-admin.js:551
+msgid "SEO list"
+msgstr ""
+
+#: assets/js/seofa-admin.js:551
+msgid "Published pages that need your decision. SEOfa does not fill these in."
+msgstr ""
+
+#: assets/js/seofa-admin.js:556
+msgid "Focus keyphrase"
+msgstr ""
+
+#: assets/js/seofa-admin.js:569
+msgid "Each time you correct posts from the site check, their old texts are stored here."
+msgstr ""
+
+#: assets/js/seofa-admin.js:573
+msgid "There are no backups yet."
+msgstr ""
+
+#: assets/js/seofa-admin.js:575
+msgid "Date"
+msgstr ""
+
+#: assets/js/seofa-admin.js:575
+msgid "Size"
+msgstr ""
+
+#: assets/js/seofa-admin.js:590
+#, php-format
+msgid "%s restored"
+msgstr ""
+
+#: assets/js/seofa-admin.js:593 assets/js/seofa-admin.js:675
+msgid "Restore"
+msgstr ""
+
+#: assets/js/seofa-admin.js:594
+msgid "Put the old texts of this run back? Posts that were edited after the correction are left as they are."
+msgstr ""
+
+#: assets/js/seofa-admin.js:598
+msgid "Posts"
+msgstr ""
+
+#: assets/js/seofa-admin.js:601
+msgid "Delete"
+msgstr ""
+
+#: assets/js/seofa-admin.js:602
+msgid "Delete this backup for good? The posts stay as they are, but this run can no longer be undone."
+msgstr ""
+
+#: assets/js/seofa-admin.js:604
+msgid "The backup was deleted."
+msgstr ""
+
+#: assets/js/seofa-admin.js:615
+msgid "Restoring… Keep this page open."
+msgstr ""
+
+#: assets/js/seofa-admin.js:653
+#, php-format
+msgid "%1$s of %2$s posts were restored."
+msgstr ""
+
+#: assets/js/seofa-admin.js:654
+msgid "Back to the list"
+msgstr ""
+
+#: assets/js/seofa-admin.js:658 assets/js/seofa-admin.js:668
+msgid "Restored"
+msgstr ""
+
+#: assets/js/seofa-admin.js:664
+msgid "This post was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first."
 msgstr ""
 
 #: assets/js/seofa-writing-classic.js:34 assets/js/seofa-writing-panel.js:49
@@ -81,22 +611,6 @@ msgstr ""
 #: assets/js/seofa-writing-classic.js:161 assets/js/seofa-writing-panel.js:254
 #, php-format
 msgid "Suggestions: %d"
-msgstr ""
-
-#: assets/js/seofa-writing-classic.js:163 assets/js/seofa-writing-elementor.js:173 assets/js/seofa-writing-panel.js:269
-msgid "Fix all"
-msgstr ""
-
-#: assets/js/seofa-writing-classic.js:181 assets/js/seofa-writing-elementor.js:189 assets/js/seofa-writing-panel.js:215
-msgid "Fix"
-msgstr ""
-
-#: assets/js/seofa-writing-classic.js:186 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:216
-msgid "Ignore"
-msgstr ""
-
-#: assets/js/seofa-writing-elementor.js:65
-msgid "Title"
 msgstr ""
 
 #: assets/js/seofa-writing-elementor.js:161
