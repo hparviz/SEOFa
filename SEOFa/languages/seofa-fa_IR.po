@@ -32,7 +32,7 @@ msgstr "به‌روزرسانی از گیت‌هاب دانلود نشد: اتص
 msgid "Could not rename the update folder."
 msgstr "تغییر نام پوشه‌ی به‌روزرسانی انجام نشد."
 
-#: includes/class-writing.php:74 assets/js/seofa-writing-panel.js:271
+#: includes/class-writing.php:74 assets/js/seofa-writing-panel.js:294
 msgid "Persian writing (SEOfa)"
 msgstr "نگارش فارسی (سئوفا)"
 
@@ -40,48 +40,60 @@ msgstr "نگارش فارسی (سئوفا)"
 msgid "Checking…"
 msgstr "در حال بررسی…"
 
-#: assets/js/seofa-writing-classic.js:23 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
+#: assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
 msgid "Zero-width non-joiner after «می»"
 msgstr "نیم‌فاصله بعد از «می»"
 
-#: assets/js/seofa-writing-classic.js:24 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
+#: assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
 msgid "Zero-width non-joiner before «ها» or «ترین»"
 msgstr "نیم‌فاصله قبل از «ها» یا «ترین»"
 
-#: assets/js/seofa-writing-classic.js:25 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
+#: assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
 msgid "Zero-width non-joiner before «ای», «اند» or «تر»"
 msgstr "نیم‌فاصله قبل از «ای»، «اند» یا «تر»"
 
-#: assets/js/seofa-writing-classic.js:26 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
+#: assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
 msgid "Arabic letters «ي» or «ك»"
 msgstr "حرف عربی «ي» یا «ك»"
 
-#: assets/js/seofa-writing-classic.js:27 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
+#: assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
 msgid "Spacing around punctuation"
 msgstr "فاصله کنار نشانه‌های نگارشی"
 
-#: assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
+#: assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
 msgid "Persian quotation marks «»"
 msgstr "گیومه‌ی فارسی «»"
 
-#: assets/js/seofa-writing-classic.js:134 assets/js/seofa-writing-elementor.js:169 assets/js/seofa-writing-panel.js:224
+#: assets/js/seofa-writing-classic.js:34 assets/js/seofa-writing-panel.js:49
+msgid "Short description"
+msgstr "توضیح کوتاه"
+
+#: assets/js/seofa-writing-classic.js:35 assets/js/seofa-writing-panel.js:50
+msgid "SEO title"
+msgstr "عنوان سئو"
+
+#: assets/js/seofa-writing-classic.js:36 assets/js/seofa-writing-panel.js:51
+msgid "Meta description"
+msgstr "توضیحات متا"
+
+#: assets/js/seofa-writing-classic.js:156 assets/js/seofa-writing-elementor.js:169 assets/js/seofa-writing-panel.js:247
 msgid "No suggestions. The Persian text looks fine."
 msgstr "پیشنهادی نیست؛ متن فارسی درست به نظر می‌رسد."
 
-#: assets/js/seofa-writing-classic.js:139 assets/js/seofa-writing-panel.js:231
+#: assets/js/seofa-writing-classic.js:161 assets/js/seofa-writing-panel.js:254
 #, php-format
 msgid "Suggestions: %d"
 msgstr "پیشنهادها: %d"
 
-#: assets/js/seofa-writing-classic.js:141 assets/js/seofa-writing-elementor.js:173 assets/js/seofa-writing-panel.js:246
+#: assets/js/seofa-writing-classic.js:163 assets/js/seofa-writing-elementor.js:173 assets/js/seofa-writing-panel.js:269
 msgid "Fix all"
 msgstr "اصلاح همه"
 
-#: assets/js/seofa-writing-classic.js:159 assets/js/seofa-writing-elementor.js:189 assets/js/seofa-writing-panel.js:194
+#: assets/js/seofa-writing-classic.js:181 assets/js/seofa-writing-elementor.js:189 assets/js/seofa-writing-panel.js:215
 msgid "Fix"
 msgstr "اصلاح"
 
-#: assets/js/seofa-writing-classic.js:164 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:195
+#: assets/js/seofa-writing-classic.js:186 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:216
 msgid "Ignore"
 msgstr "نادیده بگیر"
 

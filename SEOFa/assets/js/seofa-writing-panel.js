@@ -44,6 +44,13 @@
 		quotes: __( 'Persian quotation marks «»', 'seofa' ),
 	};
 
+	// Where a suggestion is, when it is not in the title or the content.
+	var PLACES = {
+		excerpt: __( 'Short description', 'seofa' ),
+		'seo-title': __( 'SEO title', 'seofa' ),
+		'seo-description': __( 'Meta description', 'seofa' ),
+	};
+
 	function toHtml( value ) {
 		if ( value && typeof value.toHTMLString === 'function' ) {
 			return value.toHTMLString();
@@ -124,6 +131,20 @@
 			} );
 		}
 
+		var excerpt = select( 'core/editor' ).getEditedPostAttribute( 'excerpt' );
+		if ( typeof excerpt === 'string' && excerpt ) {
+			list.push( {
+				key: 'excerpt',
+				html: excerpt,
+				write: function ( html ) {
+					wp.data.dispatch( 'core/editor' ).editPost( { excerpt: html } );
+				},
+			} );
+		}
+		if ( window.SEOfaSeoFields ) {
+			list = list.concat( window.SEOfaSeoFields.sources() );
+		}
+
 		( function walk( blocks ) {
 			blocks.forEach( function ( block ) {
 				textPaths( block ).forEach( function ( path ) {
@@ -185,7 +206,7 @@
 		return el(
 			'li',
 			{ className: 'seofa-writing__item', style: { marginBottom: '12px' } },
-			el( 'div', { style: { fontSize: '11px', opacity: 0.75 } }, LABELS[ s.rule ] || s.rule ),
+			el( 'div', { style: { fontSize: '11px', opacity: 0.75 } }, ( PLACES[ props.item.source ] ? PLACES[ props.item.source ] + ' · ' : '' ) + ( LABELS[ s.rule ] || s.rule ) ),
 			el( 'div', { dir: 'rtl', style: { textDecoration: 'line-through', opacity: 0.7 } }, s.before ),
 			el( 'div', { dir: 'rtl' }, s.after ),
 			el(
@@ -207,13 +228,15 @@
 			return {
 				blocks: select( 'core/block-editor' ).getBlocks(),
 				title: select( 'core/editor' ).getEditedPostAttribute( 'title' ),
+				excerpt: select( 'core/editor' ).getEditedPostAttribute( 'excerpt' ),
+				seo: window.SEOfaSeoFields ? window.SEOfaSeoFields.signature() : '',
 			};
 		}, [] );
 		var all = wp.element.useMemo(
 			function () {
 				return collect( wp.data.select );
 			},
-			[ state.blocks, state.title ]
+			[ state.blocks, state.title, state.excerpt, state.seo ]
 		);
 		var items = all.filter( function ( item ) {
 			return ! ignored[ item.key ];

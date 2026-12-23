@@ -95,14 +95,28 @@ final class Writing {
 			return;
 		}
 		$this->enqueue_engine();
+		$this->enqueue_fields();
 		wp_enqueue_script(
 			'seofa-writing-classic',
 			SEOFA_URL . 'assets/js/seofa-writing-classic.js',
-			array( 'seofa-writing', 'wp-i18n', 'jquery' ),
+			array( 'seofa-writing', 'seofa-writing-fields', 'wp-i18n', 'jquery' ),
 			Editor_Analysis::asset_version( 'assets/js/seofa-writing-classic.js' ),
 			true
 		);
 		wp_set_script_translations( 'seofa-writing-classic', 'seofa', SEOFA_DIR . 'languages' );
+	}
+
+	/**
+	 * The SEO title and meta description of Rank Math or Yoast SEO, for the two editors that check them.
+	 */
+	private function enqueue_fields() {
+		wp_enqueue_script(
+			'seofa-writing-fields',
+			SEOFA_URL . 'assets/js/seofa-writing-fields.js',
+			array(),
+			Editor_Analysis::asset_version( 'assets/js/seofa-writing-fields.js' ),
+			true
+		);
 	}
 
 	/**
@@ -128,10 +142,11 @@ final class Writing {
 		}
 
 		$this->enqueue_engine();
+		$this->enqueue_fields();
 		wp_enqueue_script(
 			'seofa-writing-panel',
 			SEOFA_URL . 'assets/js/seofa-writing-panel.js',
-			array( 'seofa-writing', 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-blocks', 'wp-i18n', 'wp-rich-text' ),
+			array( 'seofa-writing', 'seofa-writing-fields', 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-blocks', 'wp-i18n', 'wp-rich-text' ),
 			Editor_Analysis::asset_version( 'assets/js/seofa-writing-panel.js' ),
 			true
 		);

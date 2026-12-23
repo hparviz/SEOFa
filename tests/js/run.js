@@ -49,6 +49,25 @@ for ( const [ text, want ] of [
 }
 check( M.canonicalizeAll( null, keys ) === null, 'canonicalizeAll passes null through' );
 
+// Persian, Arabic and Latin digits are the same number.
+for ( const [ text, key, want ] of [
+	[ 'فریزر عرض ۱۴۳ کد', 'فریزر عرض 143', 'فریزر عرض 143 کد' ],
+	[ 'فریزر عرض 143', 'فریزر عرض ۱۴۳', 'فریزر عرض ۱۴۳' ],
+	[ 'فریزر عرض ۱۴۳', 'فریزر عرض 14', 'فریزر عرض ۱۴۳' ],
+	[ 'سال ۱۴۰۴', '404', 'سال ۱۴۰۴' ],
+] ) {
+	check( M.canonicalize( text, key ) === want, `canonicalize digits: ${ text } / ${ key }` );
+}
+for ( const [ text, key, want ] of [
+	[ 'فریزر مونودونتی با عرض ۱۴۳ سانتی', 'فریزر عرض 143', 'فریزر مونودونتی با عرض 143 سانتی' ],
+	[ '<img src="a-62.jpg">مدل KR-62', 'مدل KR-۶۲', '<img src="a-62.jpg">مدل KR-۶۲' ],
+	[ 'عرض ۱۴۳۰ و ۵۰', 'عرض 143', 'عرض ۱۴۳۰ و ۵۰' ],
+	[ 'عرض ۱۴۳', 'فریزر', 'عرض ۱۴۳' ],
+] ) {
+	check( M.unifyDigits( text, key ) === want, `unifyDigits: ${ text } / ${ key }` );
+}
+check( M.unifyDigits( null, 'عرض 1' ) === null, 'unifyDigits passes null through' );
+
 // F4 writing checker.
 const Wr = require( path.join( __dirname, '../../SEOFa/assets/js/seofa-writing.js' ) );
 for ( const [ input, expected ] of require( '../fixtures/writing.json' ).cases ) {

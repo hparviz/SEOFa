@@ -6,7 +6,7 @@
  * text to the keyphrase exactly as typed, so exact-match analysers (Rank Math, Yoast) count it.
  *
  * Variants: ي/ى ↔ ی, ك ↔ ک · ZWNJ / space / nothing inside a word · plural «ها» · ezafe and
- * possessive suffixes · diacritics and tatweel. Word boundaries are kept: «کتاب» ≠ «کتابخانه».
+ * possessive suffixes · diacritics and tatweel · digits (143, ۱۴۳, ١٤٣). Word boundaries are kept: «کتاب» ≠ «کتابخانه».
  *
  * Works in browsers and in Node (tests).
  */
@@ -26,6 +26,21 @@
 		'(?:' + ZWNJ + '?ها)?' +
 		'(?:' + ZWNJ + '?(?:' + YEH + YEH + '|ا' + YEH + '|ام|اش|ات|مان|تان|شان|' +
 		YEH + 'م|' + YEH + 'ت|' + YEH + 'ش|' + YEH + '|م|ت|ش))?';
+
+	// One class per digit value: Latin, Persian and Arabic forms of the same digit.
+	var DIGIT_SETS = [ '0123456789', '۰۱۲۳۴۵۶۷۸۹', '٠١٢٣٤٥٦٧٨٩' ];
+	function digitClass( c ) {
+		var set = DIGIT_SETS.filter( function ( s ) {
+			return s.indexOf( c ) !== -1;
+		} )[ 0 ];
+		if ( ! set ) {
+			return '';
+		}
+		var value = set.indexOf( c );
+		return '[' + DIGIT_SETS.map( function ( s ) {
+			return s.charAt( value );
+		} ).join( '' ) + ']';
+	}
 
 	var LETTER_BOUNDARY_BEFORE = '(?<![\\p{L}\\p{M}])';
 	var LETTER_BOUNDARY_AFTER = '(?![\\p{L}\\p{M}])';
@@ -50,7 +65,7 @@
 				// A ZWNJ inside a keyphrase word may be typed as ZWNJ, a space, or nothing.
 				return '[' + ZWNJ + '\\s]?';
 			}
-			return ( CHAR_CLASS[ c ] || escapeRegExp( c ) ) + MARKS_BETWEEN;
+			return digitClass( c ) || ( CHAR_CLASS[ c ] || escapeRegExp( c ) ) + MARKS_BETWEEN;
 		} ).join( '' );
 	}
 
@@ -63,7 +78,9 @@
 			var body = key.split( /\s+/ ).map( function ( w ) {
 				return wordPattern( w ) + SUFFIX;
 			} ).join( '[\\s' + ZWNJ + ']+' );
-			cache[ key ] = LETTER_BOUNDARY_BEFORE + body + LETTER_BOUNDARY_AFTER;
+			// «عرض 14» is not in «عرض 143».
+			cache[ key ] = LETTER_BOUNDARY_BEFORE + ( /^\p{N}/u.test( key ) ? '(?<!\\p{N})' : '' ) + body +
+				LETTER_BOUNDARY_AFTER + ( /\p{N}$/u.test( key ) ? '(?!\\p{N})' : '' );
 		}
 		return new RegExp( cache[ key ], 'gu' );
 	}
@@ -80,6 +97,23 @@
 		return text.replace( re, function () {
 			return target;
 		} );
+	}
+
+	/**
+	 * Writes the numbers of the keyphrase the same way everywhere in the text («عرض ۱۴۳» → «عرض 143»),
+	 * for analysers that look for the words of a keyphrase apart from each other. Tags are not touched.
+	 */
+	function unifyDigits( text, keyphrase ) {
+		if ( ! text || ! keyphrase || typeof text !== 'string' ) {
+			return text;
+		}
+		( String( keyphrase ).match( /[0-9۰-۹٠-٩]+/g ) || [] ).forEach( function ( number ) {
+			var re = new RegExp( '<[^>]*>|(?<!\\p{N})' + Array.from( number ).map( digitClass ).join( '' ) + '(?!\\p{N})', 'gu' );
+			text = text.replace( re, function ( m ) {
+				return m.charAt( 0 ) === '<' ? m : number;
+			} );
+		} );
+		return text;
 	}
 
 	function hasWhole( text, keyphrase ) {
@@ -118,6 +152,7 @@
 		buildRegex: buildRegex,
 		canonicalize: canonicalize,
 		canonicalizeAll: canonicalizeAll,
+		unifyDigits: unifyDigits,
 	};
 
 	if ( typeof module === 'object' && module.exports ) {
