@@ -5,6 +5,8 @@
  * @package SEOfa
  */
 
+global $wpdb; // wp eval-file runs this file inside a function.
+
 $zwnj  = "\u{200C}";
 $posts = array(
 	'scale'    => array( 'ترازو دیجیتال آشپزخانه', 'بهترین ترازوهای دیجیتال برای خانه' ),
