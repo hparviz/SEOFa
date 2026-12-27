@@ -135,6 +135,7 @@ class Admin {
 		return array(
 			'check'    => __( 'Check and fix the site', 'seofa' ),
 			'backups'  => __( 'Backups and restore', 'seofa' ),
+			'searches' => __( 'Site searches', 'seofa' ),
 			'settings' => __( 'Settings', 'seofa' ),
 			'guide'    => __( 'Guide', 'seofa' ),
 		);
@@ -181,6 +182,8 @@ class Admin {
 						$this->render_settings();
 					} elseif ( 'guide' === $tab ) {
 						$this->render_guide();
+					} elseif ( 'searches' === $tab ) {
+						$this->render_searches();
 					} else {
 						?>
 						<div id="seofa-app" data-tab="<?php echo esc_attr( $tab ); ?>"><div class="seofa-card"><p><?php esc_html_e( 'Loading…', 'seofa' ); ?></p></div></div>
@@ -239,6 +242,8 @@ class Admin {
 			'writing'  => array( __( 'Persian writing checker in the editors', 'seofa' ), __( 'Shows suggestions in the block editor, the classic editor, Elementor and the edit page of categories and tags.', 'seofa' ) ),
 			'slugs'    => array( __( 'Clean Persian slugs for new posts and categories', 'seofa' ), __( 'Addresses that are already saved never change.', 'seofa' ) ),
 			'search'   => array( __( 'Persian site search', 'seofa' ), __( 'Finds words in every spelling, also WooCommerce products.', 'seofa' ) ),
+			'keyboard' => array( __( 'Searches typed with the wrong keyboard', 'seofa' ), __( 'When a search finds nothing, it is tried in the other keyboard layout: «jvhc,» finds «ترازو». Works with the Persian site search.', 'seofa' ) ),
+			'report'   => array( __( 'Report of site searches', 'seofa' ), __( 'Counts what visitors search for, for 90 days. Nothing about the visitor is stored, and searches with an email address or a long number are left out.', 'seofa' ) ),
 		);
 		$rules    = array(
 			'mi'      => __( 'Zero-width non-joiner after «می»', 'seofa' ),
@@ -272,6 +277,11 @@ class Admin {
 				<label class="screen-reader-text" for="seofa-ignore"><?php esc_html_e( 'Phrases to leave alone', 'seofa' ); ?></label>
 				<textarea id="seofa-ignore" class="large-text" rows="7" dir="auto" name="<?php echo esc_attr( Settings::OPTION ); ?>[ignore]"><?php echo esc_textarea( implode( "\n", $all['ignore'] ) ); ?></textarea>
 			</section>
+			<section class="seofa-card" id="seofa-synonyms-card">
+				<?php $this->card_head( 'dashicons-randomize', __( 'Synonyms for the site search', 'seofa' ), __( 'On each line, words that mean the same, with a comma between them. A search for one also finds the others, for example: موبایل، گوشی، تلفن همراه', 'seofa' ) ); ?>
+				<label class="screen-reader-text" for="seofa-synonyms"><?php esc_html_e( 'Synonyms for the site search', 'seofa' ); ?></label>
+				<textarea id="seofa-synonyms" class="large-text" rows="6" dir="auto" name="<?php echo esc_attr( Settings::OPTION ); ?>[synonyms]"><?php echo esc_textarea( implode( "\n", $all['synonyms'] ) ); ?></textarea>
+			</section>
 			<section class="seofa-card">
 				<?php $this->card_head( 'dashicons-admin-site-alt3', __( 'What the site check covers', 'seofa' ) ); ?>
 				<?php
@@ -286,10 +296,125 @@ class Admin {
 			</section>
 			<section class="seofa-card">
 				<?php $this->card_head( 'dashicons-trash', __( 'When the plugin is deleted', 'seofa' ) ); ?>
-				<?php $this->checkbox( '[uninstall]', ! empty( $all['uninstall'] ), __( 'Also delete the settings and all backups', 'seofa' ), __( 'Leave this off if you may install SEOfa again: without the backups a correction can no longer be undone.', 'seofa' ) ); ?>
+				<?php $this->checkbox( '[uninstall]', ! empty( $all['uninstall'] ), __( 'Also delete the settings, all backups and the report of searches', 'seofa' ), __( 'Leave this off if you may install SEOfa again: without the backups a correction can no longer be undone.', 'seofa' ) ); ?>
 			</section>
 			<div class="seofa-actions"><?php submit_button( '', 'primary', 'submit', false ); ?></div>
 		</form>
+		<?php
+	}
+
+	/** Tab with the searches of visitors. */
+	private function render_searches() {
+		$days = isset( $_GET['days'] ) ? absint( $_GET['days'] ) : 30; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only chooses what is shown.
+		$days = in_array( $days, array( 7, 30, 90 ), true ) ? $days : 30;
+		if ( isset( $_GET['cleared'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message.
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'The report of searches was deleted.', 'seofa' ) . '</p></div>';
+		}
+		$report  = Search_Report::read( $days );
+		$numbers = array(
+			array( __( 'Searches', 'seofa' ), $report['total'] ),
+			array( __( 'Different searches', 'seofa' ), $report['different'] ),
+			array( __( 'Searches that found nothing', 'seofa' ), $report['missing'] ),
+			array( __( 'Corrected from the wrong keyboard', 'seofa' ), $report['converted'] ),
+		);
+		?>
+		<section class="seofa-card">
+			<?php $this->card_head( 'dashicons-search', __( 'What visitors search for', 'seofa' ), __( 'Your own searches while you are logged in as a writer or manager, and those of search engines, are not counted.', 'seofa' ) ); ?>
+			<?php if ( ! Settings::is_on( 'report' ) ) : ?>
+				<p class="seofa-bad"><?php esc_html_e( 'The report is turned off in the settings, so new searches are not counted.', 'seofa' ); ?></p>
+			<?php endif; ?>
+			<p class="seofa-row">
+				<?php foreach ( array( 7, 30, 90 ) as $period ) : ?>
+					<a class="button<?php echo $period === $days ? ' button-primary' : ''; ?>"<?php echo $period === $days ? ' aria-current="true"' : ''; ?> href="<?php echo esc_url( add_query_arg( 'days', $period, self::url( 'searches' ) ) ); ?>">
+						<?php
+						/* translators: %s: number of days. */
+						echo esc_html( sprintf( __( 'Last %s days', 'seofa' ), number_format_i18n( $period ) ) );
+						?>
+					</a>
+				<?php endforeach; ?>
+			</p>
+			<div class="seofa-stats">
+				<?php foreach ( $numbers as $number ) : ?>
+					<div><strong><?php echo esc_html( number_format_i18n( $number[1] ) ); ?></strong><?php echo esc_html( $number[0] ); ?></div>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( ! $report['total'] ) : ?>
+				<p><?php esc_html_e( 'No searches yet. They appear here as soon as visitors use the search box of your site.', 'seofa' ); ?></p>
+			<?php endif; ?>
+		</section>
+		<?php if ( $report['none'] ) : ?>
+			<section class="seofa-card">
+				<?php $this->card_head( 'dashicons-warning', __( 'Found nothing', 'seofa' ), __( 'Visitors want this and do not find it. If you have it under another name, add both names to the synonyms; otherwise it is an idea for a new page or product.', 'seofa' ) ); ?>
+				<?php $this->searches_table( $report['none'], false ); ?>
+				<p><a class="button" href="<?php echo esc_url( self::url( 'settings' ) . '#seofa-synonyms-card' ); ?>"><?php esc_html_e( 'Edit the synonyms', 'seofa' ); ?></a></p>
+			</section>
+		<?php endif; ?>
+		<?php if ( $report['top'] ) : ?>
+			<section class="seofa-card">
+				<?php $this->card_head( 'dashicons-chart-bar', __( 'Most searched', 'seofa' ) ); ?>
+				<?php $this->searches_table( $report['top'], true ); ?>
+			</section>
+			<section class="seofa-card">
+				<?php $this->card_head( 'dashicons-trash', __( 'Delete the report', 'seofa' ), __( 'Searches older than 90 days are deleted on their own.', 'seofa' ) ); ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="seofa_clear_searches">
+					<?php wp_nonce_field( 'seofa_clear_searches' ); ?>
+					<button class="button" onclick="return confirm( this.dataset.confirm )" data-confirm="<?php esc_attr_e( 'Delete all recorded searches? This cannot be undone.', 'seofa' ); ?>"><?php esc_html_e( 'Delete all recorded searches', 'seofa' ); ?></button>
+				</form>
+			</section>
+			<?php
+		endif;
+	}
+
+	/**
+	 * Table of searches.
+	 *
+	 * @param array[] $rows         Rows of Search_Report::read().
+	 * @param bool    $with_results Show the number of results.
+	 */
+	private function searches_table( $rows, $with_results ) {
+		?>
+		<table class="seofa-table">
+			<thead><tr>
+				<th><?php esc_html_e( 'Search', 'seofa' ); ?></th>
+				<th><?php esc_html_e( 'Times', 'seofa' ); ?></th>
+				<?php if ( $with_results ) : ?>
+					<th><?php esc_html_e( 'Results', 'seofa' ); ?></th>
+				<?php endif; ?>
+				<th><?php esc_html_e( 'Last time', 'seofa' ); ?></th>
+				<th></th>
+			</tr></thead>
+			<tbody>
+			<?php foreach ( $rows as $row ) : ?>
+				<tr>
+					<td>
+						<bdi><?php echo esc_html( $row['term'] ); ?></bdi>
+						<?php if ( $row['converted'] > 0 ) : ?>
+							<small>
+							<?php
+							/* translators: %s: number of searches. */
+							echo esc_html( sprintf( __( 'Typed with the wrong keyboard: %s times', 'seofa' ), number_format_i18n( $row['converted'] ) ) );
+							?>
+							</small>
+						<?php elseif ( Keyboard::is_suspicious( $row['term'] ) && '' !== Keyboard::convert( $row['term'] ) ) : ?>
+							<small>
+							<?php
+							/* translators: %s: the search text on the Persian keyboard. */
+							echo esc_html( sprintf( __( 'On the Persian keyboard: %s', 'seofa' ), Keyboard::convert( $row['term'] ) ) );
+							?>
+							</small>
+						<?php endif; ?>
+					</td>
+					<td data-label="<?php esc_attr_e( 'Times', 'seofa' ); ?>"><?php echo esc_html( number_format_i18n( $row['searches'] ) ); ?></td>
+					<?php if ( $with_results ) : ?>
+						<td data-label="<?php esc_attr_e( 'Results', 'seofa' ); ?>"><?php echo $row['results'] > 0 ? esc_html( number_format_i18n( $row['results'] ) ) : '<span class="seofa-bad">' . esc_html__( 'Nothing', 'seofa' ) . '</span>'; ?></td>
+					<?php endif; ?>
+					<td data-label="<?php esc_attr_e( 'Last time', 'seofa' ); ?>"><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $row['day'] ) ) ); ?></td>
+					<td class="seofa-end"><a href="<?php echo esc_url( add_query_arg( 's', rawurlencode( $row['term'] ), home_url( '/' ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See it on the site', 'seofa' ); ?></a></td>
+				</tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
 		<?php
 	}
 
@@ -325,6 +450,16 @@ class Admin {
 					__( 'Classic editor and WooCommerce products: the «Persian writing (SEOfa)» box in the side column.', 'seofa' ),
 					__( 'Elementor: the button in the bottom corner of the editor.', 'seofa' ),
 					__( 'Save the post afterwards. These corrections are undone with the editor\'s own Undo or the post\'s revisions, not from «Backups and restore».', 'seofa' ),
+				),
+			),
+			array(
+				'dashicons-search',
+				__( 'Site search', 'seofa' ),
+				array(
+					__( '«Site searches» shows what visitors look for and what they do not find. The numbers start from the day this version was installed.', 'seofa' ),
+					__( 'When visitors use another name for something you have, add both names to the synonyms in the settings.', 'seofa' ),
+					__( 'A search typed with the wrong keyboard is corrected when it finds nothing, or when it has signs that English words do not have, such as «;jhf» for «کتاب».', 'seofa' ),
+					__( 'If your theme shows results while the visitor types, those are not in the report: only searches that open the results page are counted.', 'seofa' ),
 				),
 			),
 			array(

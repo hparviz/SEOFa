@@ -7,7 +7,9 @@
 
 define( 'ABSPATH', __DIR__ . '/' );
 require __DIR__ . '/../../SEOFa/includes/class-normalizer.php';
+require __DIR__ . '/../../SEOFa/includes/class-keyboard.php';
 
+use SEOfa\Keyboard;
 use SEOfa\Normalizer;
 
 $fixture = json_decode( (string) file_get_contents( __DIR__ . '/../fixtures/normalize.json' ), true );
@@ -45,6 +47,45 @@ $checks = array(
 	'needs_slug_fix ignores encoded' => ! Normalizer::needs_slug_fix( '%d9%84%d9%be' ),
 );
 foreach ( $checks as $label => $ok ) {
+	++$total;
+	if ( ! $ok ) {
+		++$failed;
+		echo "FAIL $label\n";
+	}
+}
+
+$keyboard = array(
+	'jvhc,'          => 'ترازو',
+	'JVHc,'          => 'ترآزو', // Shift+H is «آ».
+	';jhf'           => 'کتاب',
+	"',ad"           => 'گوشی',
+	'g\\ jh\\'       => 'لپ تاپ',
+	'gm jhm'         => 'لپ تاپ',
+	'هحاخدث'         => 'iphone',
+	'مشحفخح ششححمث'  => 'laptop aapple',
+	'سشئسعدل'        => 'samsung',
+	"لپ\u{200C}تاپ" => 'gmjhm',
+	'hp'             => '', // Too short.
+	'12345'          => '',
+	'iphone گوشی'    => '', // Both alphabets.
+	''               => '',
+);
+foreach ( $keyboard as $typed => $want ) {
+	++$total;
+	$got = Keyboard::convert( (string) $typed );
+	if ( $got !== $want ) {
+		++$failed;
+		echo "FAIL Keyboard::convert($typed) = $got, want $want\n";
+	}
+}
+
+foreach ( array( ';jhf', "',ad", 'n,vfdk', 'g\\ jh\\' ) as $typed ) {
+	$checks[ "suspicious $typed" ] = Keyboard::is_suspicious( $typed );
+}
+foreach ( array( 'digital scale', 'red, blue', "men's shoes", 'usb-c', 'کتاب' ) as $typed ) {
+	$checks[ "not suspicious $typed" ] = ! Keyboard::is_suspicious( $typed );
+}
+foreach ( array_slice( $checks, 6 ) as $label => $ok ) {
 	++$total;
 	if ( ! $ok ) {
 		++$failed;

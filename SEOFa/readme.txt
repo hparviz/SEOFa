@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,14 @@ The search box of your site, the WooCommerce product search and the admin post l
 
 Searches in English or other languages are not touched. No index table is created: the comparison is done in the database query itself.
 
+**Wrong keyboard:** a visitor who types «jvhc,» because the keyboard was set to English gets the results for «ترازو», and «هحاخدث» finds "iphone". This is tried when a search finds nothing, or when it has signs that English words do not have, such as «;jhf» for «کتاب».
+
+**Synonyms:** write words that mean the same on one line in the settings, such as «موبایل، گوشی، تلفن همراه», and a search for one also finds the others.
+
+= Report of site searches =
+
+SEOfa > Site searches shows what visitors look for in the last 7, 30 or 90 days, and which searches found nothing: ideas for synonyms, new pages and new products. Only the search text, the day, the number of times and the number of results are stored.
+
 = Persian writing checker =
 
 A "Persian writing (SEOfa)" panel lists common writing mistakes in the title and the text, each with the text before and after the fix:
@@ -76,6 +84,8 @@ The check also lists published pages without a focus keyphrase, without a meta d
 = Privacy =
 
 SEOfa sends nothing about your site or its visitors anywhere. The settings are one option, and the backups of corrected texts are in one table of your own database (`seofa_backups`) until you delete them.
+
+The report of site searches is in the table `seofa_searches` of your own database for 90 days. It has no IP address, account, browser or time of the visitor, and searches that contain an email address, a web address or a number of 7 digits or more are not stored. You can turn the report off in the settings and delete it with one click. SEOfa suggests a text for your privacy policy under Settings > Privacy.
 
 = Supported =
 
@@ -121,6 +131,8 @@ Publish a new post with a Persian title such as «لپ‌تاپ استوک». Th
 
 Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ» or «كتاب»: posts and products written «لپ‌تاپ» or «کتاب» are found.
 
+After a few days open SEOfa > Site searches. When visitors use another name for something you have, add both names under SEOfa > Settings > Synonyms for the site search.
+
 == Frequently Asked Questions ==
 
 = Does SEOfa change my content? =
@@ -141,13 +153,22 @@ Yes, under SEOfa > Settings, where you can also turn off single writing rules. O
 
 = Does the search slow down my site? =
 
-WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few text replacements to that same query, and only when the search contains Persian or Arabic letters. On very large stores a dedicated search plugin (with an index) is still the better choice.
+WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds text replacements to that same query, and only when the search contains Persian or Arabic letters or one of your synonyms. In our test with 3000 long posts on MariaDB, a search for two words took about half a second instead of a tenth, and up to one second with synonyms. On very large stores a dedicated search plugin (with an index) is still the better choice.
+
+= Why are some searches not in the report? =
+
+The report counts searches that open the results page. Results that a theme shows while the visitor types, pages that come from a page cache, search engines, and people who are logged in as a writer or manager are not counted.
 
 = Yoast SEO still shows the slug check as orange =
 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.8.0 =
+* New: report of site searches. See what visitors look for and which searches find nothing, without storing anything about the visitor.
+* New: searches typed with the wrong keyboard are corrected: «jvhc,» finds «ترازو», and «هحاخدث» finds "iphone".
+* New: synonyms for the site search, such as «موبایل، گوشی، تلفن همراه».
 
 = 0.7.0 =
 * New: categories, tags and product categories. The site check reads their names, descriptions, SEO titles and meta descriptions, corrects them with a backup, and lists categories without a keyphrase or meta description.
