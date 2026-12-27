@@ -21,7 +21,7 @@ final class Settings {
 	const MAX_LENGTH  = 200;
 
 	/** Parts of the plugin that can be turned off. */
-	const FEATURES = array( 'analysis', 'writing', 'slugs', 'search', 'keyboard', 'report' );
+	const FEATURES = array( 'analysis', 'writing', 'slugs', 'search', 'keyboard', 'report', 'autofix', 'images' );
 
 	/** Most lines of synonyms, words on a line, and letters on a line. */
 	const MAX_SYNONYMS = 200;
@@ -44,6 +44,8 @@ final class Settings {
 			'search'     => 1,
 			'keyboard'   => 1,
 			'report'     => 1,
+			'autofix'    => 0,
+			'images'     => 1,
 			'synonyms'   => array(),
 			'rules'      => array_fill_keys( self::RULES, 1 ),
 			'types'      => array( 'post', 'page', 'product' ),
@@ -221,6 +223,7 @@ final class Settings {
 		return array(
 			'rules'  => array_map( 'boolval', $all['rules'] ),
 			'ignore' => $all['ignore'],
+			'auto'   => ! empty( $all['autofix'] ),
 		);
 	}
 }

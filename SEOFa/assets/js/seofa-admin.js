@@ -377,7 +377,7 @@
 
 	function results( log ) {
 		var writing = el( 'div' );
-		show( app, report( log ), writing, seoCard() );
+		show( app, report( log ), writing, seoCard(), imagesCard() );
 		drawWriting( writing );
 	}
 
@@ -602,6 +602,65 @@
 			) );
 		} );
 		return card;
+	}
+
+	/** Images without an alternative text, each with a field to write one. */
+	function imagesCard() {
+		var card = el( 'section', { className: 'seofa-card', hidden: true } );
+		function load() {
+			request( 'images' ).then( function ( list ) {
+				if ( ! list.total ) {
+					card.hidden = true;
+					return;
+				}
+				/* translators: %s: number of images */
+				show( card,
+					head( 'dashicons-format-image', sprintf( __( 'Images without an alternative text (%s)', 'seofa' ), number( list.total ) ), __( 'Google Images and people who cannot see the picture read this text. Write in a few words what is in the picture. It is used for featured images, products, galleries and images you insert from now on; an image that is already inside a text keeps its own.', 'seofa' ) ),
+					table( [ __( 'Image', 'seofa' ), __( 'Alternative text', 'seofa' ) ], list.items, imageRow ),
+					list.total > list.items.length && button( __( 'Show the next images', 'seofa' ), load )
+				);
+				card.hidden = false;
+			} ).catch( function () {
+				card.hidden = true;
+			} );
+		}
+		load();
+		return card;
+	}
+
+	function imageRow( image ) {
+		var input = el( 'input', { type: 'text', className: 'regular-text', dir: 'auto', maxLength: 500, 'aria-label': __( 'Alternative text', 'seofa' ) } );
+		var status = el( 'small', { role: 'status' } );
+		var save = button( __( 'Save', 'seofa' ), function () {
+			if ( ! input.value.trim() ) {
+				input.focus();
+				return;
+			}
+			save.disabled = true;
+			request( 'alt', { id: image.id, text: input.value }, true ).then( function ( answer ) {
+				var done = answer.result === 'done';
+				status.textContent = done ? __( 'Done', 'seofa' ) : answer.result === 'changed' ? __( 'This image already has an alternative text', 'seofa' ) : RESULTS[ answer.result ] || RESULTS.failed;
+				status.className = done ? '' : 'seofa-bad';
+				input.disabled = done;
+				save.disabled = done;
+			} ).catch( function ( e ) {
+				status.textContent = errorText( e );
+				status.className = 'seofa-bad';
+				save.disabled = false;
+			} );
+		} );
+		input.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'Enter' && ! save.disabled ) {
+				save.click();
+			}
+		} );
+		return el( 'tr', {},
+			el( 'td', { className: 'seofa-image' },
+				el( 'a', { href: image.edit, target: '_blank', rel: 'noopener' }, image.thumb ? el( 'img', { src: image.thumb, alt: '', width: 60, height: 60, loading: 'lazy' } ) : null, el( 'bdi', {}, image.name ) ),
+				image.page && el( 'small', {}, image.page )
+			),
+			el( 'td', {}, el( 'div', { className: 'seofa-row' }, input, save ), status )
+		);
 	}
 
 	/* ------------------------------------------------------------------ Backups */

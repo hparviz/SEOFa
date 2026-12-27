@@ -167,7 +167,7 @@ final class Writing {
 		wp_enqueue_script(
 			'seofa-writing-panel',
 			SEOFA_URL . 'assets/js/seofa-writing-panel.js',
-			array( 'seofa-writing', 'seofa-writing-fields', 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-blocks', 'wp-i18n', 'wp-rich-text' ),
+			array( 'seofa-writing', 'seofa-writing-fields', 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-blocks', 'wp-i18n', 'wp-rich-text', 'wp-hooks', 'wp-notices' ),
 			Editor_Analysis::asset_version( 'assets/js/seofa-writing-panel.js' ),
 			true
 		);

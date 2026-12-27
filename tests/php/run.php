@@ -79,6 +79,20 @@ foreach ( $keyboard as $typed => $want ) {
 	}
 }
 
+foreach ( array(
+	array( 'اشپزخانه', 'لوازم آشپز‌خانه', true ),
+	array( 'آب', 'کتاب', false ),
+	array( 'کتاب', "كـتابِ", true ),
+	array( '143', 'عرض ۱۴۳', true ),
+	array( '۱۴۳', 'عرض ١٤٣ و 143', true ),
+	array( 'لپتاپ', "لپ\u{200C}تاپ", true ),
+	array( 'لپتاپ', "لپ\u{00A0}تاپ", true ),
+	array( 'مسولیت', 'مسئولیت', false ),
+	array( 'c++(x)[1]|a.b\\^$', 'زبان c++(x)[۱]|a.b\\^$', true ),
+	array( 'a.b', 'axb', false ),
+) as $case ) {
+	$checks[ 'pattern ' . $case[0] . ' in ' . $case[1] ] = ( 1 === preg_match( '/' . Normalizer::search_pattern( $case[0] ) . '/iu', $case[1] ) ) === $case[2];
+}
 foreach ( array( ';jhf', "',ad", 'n,vfdk', 'g\\ jh\\' ) as $typed ) {
 	$checks[ "suspicious $typed" ] = Keyboard::is_suspicious( $typed );
 }

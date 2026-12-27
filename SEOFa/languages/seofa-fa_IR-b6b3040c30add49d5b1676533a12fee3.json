@@ -25,6 +25,9 @@
 			"Already restored": [
 				"قبلاً بازگردانی شده"
 			],
+			"Alternative text": [
+				"متن جایگزین"
+			],
 			"Another category or tag already has this name: merge them first": [
 				"دسته یا برچسب دیگری همین نام را دارد؛ اول آن دو را یکی کنید"
 			],
@@ -100,8 +103,17 @@
 			"Focus keyphrase": [
 				"عبارت کلیدی"
 			],
+			"Google Images and people who cannot see the picture read this text. Write in a few words what is in the picture. It is used for featured images, products, galleries and images you insert from now on; an image that is already inside a text keeps its own.": [
+				"گوگل و کسانی که تصویر را نمی‌بینند این متن را می‌خوانند. در چند کلمه بنویسید در تصویر چیست. برای تصویر شاخص، محصول، گالری و تصویرهایی که از این به بعد در متن می‌گذارید استفاده می‌شود؛ تصویری که از قبل داخل متن است متن خودش را دارد."
+			],
 			"Ignore": [
 				"نادیده بگیر"
+			],
+			"Image": [
+				"تصویر"
+			],
+			"Images without an alternative text (%s)": [
+				"تصاویر بدون متن جایگزین (%s)"
 			],
 			"It no longer exists": [
 				"دیگر وجود ندارد"
@@ -175,6 +187,9 @@
 			"SEO list": [
 				"فهرست سئو"
 			],
+			"Save": [
+				"ذخیره"
+			],
 			"Save %1$s corrections in %2$s items? The old texts are stored first, and you can restore them.": [
 				"%1$s اصلاح در %2$s مورد ذخیره شود؟ متن‌های قبلی اول ذخیره می‌شوند و می‌توانید برشان گردانید."
 			],
@@ -183,6 +198,9 @@
 			],
 			"Show more": [
 				"نمایش بیشتر"
+			],
+			"Show the next images": [
+				"تصاویر بعدی"
 			],
 			"Size": [
 				"حجم"
@@ -228,6 +246,9 @@
 			],
 			"These posts have a block that keeps its text in a special way. Open the post and use «Fix all» in the SEOfa section there.": [
 				"این نوشته‌ها بلوکی دارند که متنش را به شکل خاصی نگه می‌دارد. نوشته را باز کنید و همان‌جا در بخش سئوفا «اصلاح همه» را بزنید."
+			],
+			"This image already has an alternative text": [
+				"این تصویر متن جایگزین دارد"
 			],
 			"Times": [
 				"تعداد"

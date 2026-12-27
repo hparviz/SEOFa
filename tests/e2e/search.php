@@ -18,6 +18,8 @@ $posts = array(
 	'tanwin'   => array( 'نکته', 'مثلاً این نکته' ),
 	'english'  => array( 'Digital scale', 'A digital kitchen scale' ),
 	'password' => array( 'محرمانه', 'كتاب محرمانه' ),
+	'madda'    => array( 'لیوان', 'عرض 143 سانت، آبمیوه خوری' ),
+	'long'     => array( 'بلند', str_repeat( 'خر خ تر ', 60000 ) . ' یخچال فريزر' ),
 );
 $ids = array();
 foreach ( $posts as $key => $post ) {
@@ -72,6 +74,23 @@ $check( 'Search: «مثلا» finds «مثلاً»', array( 'tanwin' ), $find( '
 $check( 'Search: exclusion «لپتاپ -گیمینگ»', array( 'spaced', 'zwnj' ), $sorted( $find( 'لپتاپ -گیمینگ' ) ) );
 $check( 'Search: English search untouched', array( 'english' ), $find( 'digital scale' ) );
 $check( 'Search: only title column', array( 'scale' ), $find( 'ترازو', array( 'search_columns' => array( 'post_title' ) ) ) );
+
+// Both ways to compare: a regular expression, and replacements for old databases and very long texts.
+$check( 'Search: the database understands the patterns', true, SEOfa\Search::can_match() );
+$check( 'Search: «ابمیوه» finds «آبمیوه»', array( 'madda' ), $find( 'ابمیوه' ) );
+$check( 'Search: «۱۴۳» finds «143»', array( 'madda' ), $find( '۱۴۳' ) );
+foreach ( array( '__return_true', '__return_false' ) as $way ) {
+	add_filter( 'seofa_search_regexp', $way );
+	$label = 'Search (' . ( '__return_true' === $way ? 'patterns' : 'replacements' ) . '): ';
+	$check( $label . 'a very long text', array( 'long' ), $find( 'یخچال فریزر' ) );
+	$check( $label . 'not in a very long text', array(), $find( 'خریدار' ) );
+	$check( $label . 'spellings', array( 'joined', 'spaced', 'zwnj' ), $sorted( $find( 'لپتاپ' ) ) );
+	$check( $label . 'exclusion', array( 'spaced', 'zwnj' ), $sorted( $find( 'لپتاپ -گیمینگ' ) ) );
+	$check( $label . 'exact', array( 'madda' ), $find( 'ليوان', array( 'exact' => true ) ) );
+	$check( $label . 'signs', array(), $find( 'ترازو.*[(' ) );
+	remove_filter( 'seofa_search_regexp', $way );
+}
+$check( 'Search: no database error', '', $wpdb->last_error );
 
 add_filter( 'seofa_search_query', '__return_false' );
 // The plural only matches literally without SEOfa (holds for every MySQL collation and SQLite).
