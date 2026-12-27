@@ -90,8 +90,8 @@ final class Site_Content {
 			return null;
 		}
 		$elementor = self::is_elementor( $post->ID );
-		$type = get_post_type_object( $post->post_type );
-		$edit = (string) get_edit_post_link( $post->ID, 'raw' );
+		$type      = get_post_type_object( $post->post_type );
+		$edit      = (string) get_edit_post_link( $post->ID, 'raw' );
 		return array(
 			'id'     => $post->ID,
 			'title'  => '' !== $post->post_title ? wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES ) : '#' . $post->ID,

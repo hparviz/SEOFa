@@ -109,7 +109,7 @@ final class Writing {
 	 * Enqueue the checker on the classic editor screen and the edit page of a term.
 	 */
 	public function enqueue_classic() {
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$screen  = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		$is_term = $screen && 'term' === $screen->base && isset( Settings::available_taxonomies()[ $screen->taxonomy ] );
 		if ( ! $is_term && ( ! $screen || 'post' !== $screen->base || ! $this->is_classic( get_post() ) ) ) {
 			return;
