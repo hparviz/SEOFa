@@ -236,8 +236,8 @@ class Admin {
 		$all      = Settings::all();
 		$features = array(
 			'analysis' => array( __( 'Persian keyphrases in Rank Math and Yoast SEO', 'seofa' ), __( 'The score counts «ي/ی», ZWNJ, plurals and ezafe as the same keyphrase.', 'seofa' ) ),
-			'writing'  => array( __( 'Persian writing checker in the editors', 'seofa' ), __( 'Shows suggestions next to the post in the block editor, the classic editor and Elementor.', 'seofa' ) ),
-			'slugs'    => array( __( 'Clean Persian slugs for new posts', 'seofa' ), __( 'Addresses that are already saved never change.', 'seofa' ) ),
+			'writing'  => array( __( 'Persian writing checker in the editors', 'seofa' ), __( 'Shows suggestions in the block editor, the classic editor, Elementor and the edit page of categories and tags.', 'seofa' ) ),
+			'slugs'    => array( __( 'Clean Persian slugs for new posts and categories', 'seofa' ), __( 'Addresses that are already saved never change.', 'seofa' ) ),
 			'search'   => array( __( 'Persian site search', 'seofa' ), __( 'Finds words in every spelling, also WooCommerce products.', 'seofa' ) ),
 		);
 		$rules    = array(
@@ -278,6 +278,10 @@ class Admin {
 				foreach ( Settings::available_types() as $name => $label ) {
 					$this->checkbox( '[types][]', in_array( $name, $all['types'], true ), $label, '', $name );
 				}
+				echo '<h3>' . esc_html__( 'Categories and tags', 'seofa' ) . '</h3>';
+				foreach ( Settings::available_taxonomies() as $name => $label ) {
+					$this->checkbox( '[taxonomies][]', in_array( $name, $all['taxonomies'], true ), $label, '', $name );
+				}
 				?>
 			</section>
 			<section class="seofa-card">
@@ -297,8 +301,8 @@ class Admin {
 				__( 'Fix the writing of the whole site', 'seofa' ),
 				array(
 					__( 'Open «Check and fix the site» and click «Check the whole site». Nothing changes in this step.', 'seofa' ),
-					__( 'Look through the list of corrections. If one is wrong for your site, click «Ignore»; it is left alone from then on, everywhere.', 'seofa' ),
-					__( 'Try one post first with its own «Fix» button and look at it on the site. Then click «Fix all».', 'seofa' ),
+					__( 'Look through «Need a look». If a correction is wrong for your site, click «Ignore»; it is left alone from then on, everywhere.', 'seofa' ),
+					__( 'Try one post first with its own «Fix» button and look at it on the site. Then click «Fix the sure ones», and after your look also «Fix all».', 'seofa' ),
 					__( 'Keep the page open until it is done. If you use a cache plugin, clear the cache at the end.', 'seofa' ),
 				),
 			),
@@ -306,10 +310,10 @@ class Admin {
 				'dashicons-backup',
 				__( 'Undo a correction', 'seofa' ),
 				array(
-					__( 'Before each correction the old text is stored. Open «Backups and restore» and click «Restore» for a whole run, or for one post.', 'seofa' ),
+					__( 'Before each correction the old text is stored. Open «Backups and restore» and click «Restore» for a whole run, or for one post or category.', 'seofa' ),
 					__( 'A post that you edited after the correction is not overwritten; you can restore it on its own if you want the old text back.', 'seofa' ),
 					__( 'After several runs, restore the newest one first.', 'seofa' ),
-					__( 'Backups are kept until you delete them. They hold only the title, text, short description, SEO title and meta description, so keep the normal backup of your site too.', 'seofa' ),
+					__( 'Backups are kept until you delete them. They hold only the name or title, text, short description, SEO title and meta description, so keep the normal backup of your site too.', 'seofa' ),
 				),
 			),
 			array(
@@ -317,6 +321,7 @@ class Admin {
 				__( 'Fix one post while you write', 'seofa' ),
 				array(
 					__( 'Block editor: the «Persian writing (SEOfa)» section in the sidebar of the post.', 'seofa' ),
+					__( 'Categories and tags: the «Persian writing (SEOfa)» part of the edit page, under the description.', 'seofa' ),
 					__( 'Classic editor and WooCommerce products: the «Persian writing (SEOfa)» box in the side column.', 'seofa' ),
 					__( 'Elementor: the button in the bottom corner of the editor.', 'seofa' ),
 					__( 'Save the post afterwards. These corrections are undone with the editor\'s own Undo or the post\'s revisions, not from «Backups and restore».', 'seofa' ),

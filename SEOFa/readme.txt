@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.1
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ SEOfa runs next to Rank Math or Yoast SEO (it does not replace them) and fixes t
 
 = Persian keyphrase matching =
 
-In the block editor, the classic editor and Elementor, SEOfa teaches the content analysis of Rank Math and Yoast SEO that all the variants above are the same keyphrase: in the content, the introduction, subheadings, the SEO title, the meta description and (Rank Math) the URL.
+In the block editor, the classic editor, Elementor and the edit page of categories and tags, SEOfa teaches the content analysis of Rank Math and Yoast SEO that all the variants above are the same keyphrase: in the content, the introduction, subheadings, the SEO title, the meta description and (Rank Math) the URL.
 
 Only the copy of the text that those plugins analyse is changed. This part never modifies your posts.
 
@@ -35,7 +35,7 @@ Only the copy of the text that those plugins analyse is changed. This part never
 
 WordPress deletes the ZWNJ when it builds a slug, so «لپ‌تاپ استوک» becomes «لپتاپ-استوک». SEOfa makes it «لپ-تاپ-استوک», and writes Arabic «ي»/«ك» as Persian «ی»/«ک».
 
-**Slugs that are already saved are never changed.** Only a slug created on first publish, or one you type yourself, is affected.
+**Slugs that are already saved are never changed.** Only a slug created on first publish, or one you type yourself, is affected. New categories and tags get the same clean slugs.
 
 = Persian site search =
 
@@ -59,15 +59,17 @@ A "Persian writing (SEOfa)" panel lists common writing mistakes in the title and
 * a space before «،», «؛», «؟», «.» or a missing space after them,
 * straight quotes around Persian text: "سلام" → «سلام».
 
-It is in the Post sidebar of the block editor, in a box in the sidebar of the classic editor, and behind a "Persian writing (SEOfa)" button in the corner of the Elementor editor (it checks the page title and the text of every widget).
+It is in the Post sidebar of the block editor, in a box in the sidebar of the classic editor, and behind a "Persian writing (SEOfa)" button in the corner of the Elementor editor (it checks the page title and the text of every widget). On the edit page of a category, tag or product category it is under the description.
 
 Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, spreadsheet formulas, shortcodes, links and HTML are never touched, and fixes in the content can be undone with the editor's Undo. The SEO title and meta description are not part of the editor's Undo history: check them before you save.
 
 = Check and fix the whole site =
 
-SEOfa > Check and fix the site looks for these mistakes in all posts, pages and products at once: titles, texts, short descriptions, SEO titles, meta descriptions and Elementor widgets. You see every correction first, can click "Ignore" for a phrase that is right on your site, and then fix one post or all of them.
+SEOfa > Check and fix the site looks for these mistakes in all posts, pages, products, categories and tags at once: titles and names, texts, short descriptions, SEO titles, meta descriptions and Elementor widgets. You see every correction first and can click "Ignore" for a phrase that is right on your site.
 
-Before a post is corrected its old text is stored. Under "Backups and restore" you can put back a whole run or one post; a post that was edited after the correction is not overwritten unless you ask for it.
+The corrections are in two groups. "Sure" ones are right whatever the sentence means, such as «كتاب» → «کتاب» and «می شود» → «می‌شود». The others "need a look", such as a dot between two words that may be an address. Fix only the sure ones, one post, or everything.
+
+Before a text is corrected the old one is stored. Under "Backups and restore" you can put back a whole run, one post or one category; a post that was edited after the correction is not overwritten unless you ask for it.
 
 The check also lists published pages without a focus keyphrase, without a meta description, or with the same keyphrase as another page.
 
@@ -81,8 +83,6 @@ SEOfa sends nothing about your site or its visitors anywhere. The settings are o
 * Rank Math SEO (free) and Yoast SEO (free). Either one, or both.
 * Site search: WordPress search and WooCommerce product search (any theme that uses the standard search).
 * MySQL, MariaDB and SQLite.
-
-Category pages are planned.
 
 Development happens on [GitHub](https://github.com/hparviz/SEOFa).
 
@@ -113,8 +113,8 @@ Publish a new post with a Persian title such as «لپ‌تاپ استوک». Th
 = The whole site =
 
 1. Open SEOfa in the dashboard menu and click "Check the whole site". This changes nothing.
-2. Look through the corrections, and click "Ignore" for the ones that are wrong for your site.
-3. Fix one post first and look at it. Then click "Fix all", and clear the cache if you use a cache plugin.
+2. Look through the corrections that need a look, and click "Ignore" for the ones that are wrong for your site.
+3. Fix one post first and look at it. Then click "Fix the sure ones" or "Fix all", and clear the cache if you use a cache plugin.
 4. To undo, open "Backups and restore" and click "Restore".
 
 = Site search =
@@ -148,6 +148,13 @@ WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds a few 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.7.0 =
+* New: categories, tags and product categories. The site check reads their names, descriptions, SEO titles and meta descriptions, corrects them with a backup, and lists categories without a keyphrase or meta description.
+* New: on the edit page of a category or tag, Rank Math and Yoast SEO understand Persian spellings of the keyphrase, and the writing checker is under the description.
+* New: corrections are split into "sure" ones, with their own button, and ones that need a look.
+* New: a new category or tag gets a clean Persian slug. Saved slugs never change.
+* Two categories or tags never get the same name: SEOfa tells you when they should be merged.
 
 = 0.6.1 =
 * The site check and the backups use the WordPress REST API, which checks every value before it is used.

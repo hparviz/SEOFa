@@ -15,9 +15,10 @@
  *   punct    «سلام ،» → «سلام،»            no space before Persian punctuation; a space after it
  *   quotes   "سلام" → «سلام»               Persian quotation marks
  *
- * Each suggestion: { id, rule, edits: [ { start, end, text } ], before, after, phrase, fixed }. Offsets
+ * Each suggestion: { id, rule, sure, edits: [ { start, end, text } ], before, after, phrase, fixed }. Offsets
  * are positions in the html string given to suggest(). apply( html, edits ) applies edits. phrase is
- * the words the edit touches («تیرآهن ها») and fixed is the same words after the edit.
+ * the words the edit touches («تیرآهن ها») and fixed is the same words after the edit. sure is false for a
+ * correction that depends on the meaning, so that a person should look at it («می گلدان», quotation marks).
  *
  * configure( { rules: { mi: false }, ignore: [ 'بلوتوث ها' ] } ) turns rules off and leaves phrases
  * alone. In the browser it is read from window.seofaWritingConfig (SEOfa → Settings).
@@ -60,6 +61,43 @@
 	// One is not enough: «وسیله ای بی نظیر», «دوره ای سی روزه».
 	var LETTER_NAME = '(?:ای|بی|سی|دی|اف|جی|اچ|آی|کی|کیو|ال|ام|ان|او|پی|آر|اس|تی|یو|وی|ایکس|وای)';
 	var ABBREVIATION = '(?:[ \\u00a0' + ZWNJ + ']+' + LETTER_NAME + '){2}' + WORD_END;
+
+	// Verbs after «می», without their endings: a correction before one of these is sure.
+	var VERB_STEMS = 'باش|شو|شد|کن|کرد|توان|توانست|گرد|گردید|گردان|گیر|گرفت|ده|داد|گو|گوی|گفت|آ|آی|آمد|آور|آورد|خواه|خواست|رو|رفت|رس|رسید|رسان|رساند|' +
+		'زن|زد|مان|ماند|ساز|ساخت|دان|دانست|بین|دید|نما|نمای|نمود|یاب|یافت|پرداز|پرداخت|خور|خورد|خر|خرید|فروش|فروخت|خوان|خواند|نویس|نوشت|' +
+		'گذار|گذاشت|گذر|گذشت|گذران|دار|داشت|بر|برد|بند|بست|پوش|پوشان|پوشید|پوشاند|پذیر|پذیرفت|پرس|پرسید|پسند|پسندید|پز|پخت|ریز|ریخت|شکن|شکست|شوی|شست|شناس|شناخت|شنو|شنید|' +
+		'کش|کشید|کشان|کوش|کوشید|گشا|گشای|گشود|گرا|گزین|نشین|نشست|نشان|نشاند|نه|نهاد|انداز|انداخت|افت|افتاد|افزا|افزای|افزود|آموز|آموخت|آزما|آزمای|' +
+		'ارز|ارزید|ایست|ایستاد|باز|باخت|بخش|بخشید|بار|بارید|پیوند|پیوست|پیما|پیمای|پیچ|پیچید|ترس|ترسید|تراش|تراشید|تاب|تابید|جه|جو|جوی|جوش|جوشید|چرخ|چرخید|چرخان|چین|چید|چسب|چسبید|چسبان|چسباند|' +
+		'خواب|خوابید|خند|خندید|خیز|دو|دوز|دوخت|درخش|درخشید|روی|سپار|سپرد|سوز|سوخت|سوزان|سوزاند|سنج|سنجید|طلب|طلبید|فرست|فرستاد|فهم|فهمید|فشار|کاه|کاهد|کاست|کار|کاشت|لرز|لغز|میر|مرد|مال|نام|نامید|' +
+		'انجام|انجامید|اندیش|اندیشید|انگیز|پر|پرید|پاش|پاشید|پال|پرور|پرورد|پرست|پندار|تپ|تاز|خراش|خز|رقص|رنج|سرا|سرای|سرود|شمار|شمرد|شتاب|طراز|غلت|فریب|گداز|گمار|گستر|گسترد|گسترش|مک|نواز|نواخت|هراس|ورز|ورزید|بای|بایست';
+	var VERB_ENDINGS = '(?:م|ی|د|یم|ید|ند|ه)?';
+	// Object endings («می‌کندش») and «ها» are left out: a person looks at those.
+	var IS_VERB = new RegExp( '^ن?می[ ' + ZWNJ + ']*(?:' + VERB_STEMS + ')' + VERB_ENDINGS + '$' );
+	// Stems that are nouns too: without an ending they are not a verb («ماه می باز»).
+	var NOUNS = /[ \u200c](?:باز|بار|پر|مال|کار|جو|روی|نام|دو|نه|ده|رو|چین|چرخ|رقص|رنج|کش|بند|خواب|تاب|سوز|گذر|پوش|بخش|مان|باش|شو|کن|گو|پیچ|جوش|شمار|فشار|نشان|بین|زن|دار|ساز|دان|خر)$/;
+	var PERSIAN_START = /^[\s\u00a0]*[\u0600-\u06ff]/;
+
+	/**
+	 * Whether a correction is right whatever the sentence means.
+	 */
+	function isSure( rule, text, at, phrase ) {
+		if ( rule === 'mi' ) {
+			phrase = persianLetters( phrase ).replace( /\u00a0/g, ' ' );
+			return IS_VERB.test( phrase ) && ! NOUNS.test( phrase );
+		}
+		if ( rule === 'suffix' ) {
+			return ! /[ \u200c]ام$/.test( phrase ); // «گفته ام», but also «شبکه ام …».
+		}
+		if ( rule === 'punct' ) {
+			// A space before the mark is always wrong. A dot between two words may be an address or an abbreviation.
+			return ! /[^\s\u00a0][:.][^\s\u00a0]|[\s\u00a0][:.][^\s\u00a0]/.test( phrase );
+		}
+		if ( rule === 'quotes' ) {
+			// Not «لوله 2"», where the mark means inches, and not a very long quotation, which may be two halves.
+			return phrase.length < 80 && PERSIAN_START.test( phrase.slice( 1 ) ) && ! /[0-9\u06f0-\u06f9]\s*$/.test( text.slice( Math.max( 0, at - 3 ), at ) );
+		}
+		return true; // Arabic letters, «ها», «ترین».
+	}
 
 	// Same length as the text, so positions stay the same.
 	function persianLetters( text ) {
@@ -372,6 +410,7 @@
 			return {
 				id: s.rule + ':' + ( run.start + first ),
 				rule: s.rule,
+				sure: isSure( s.rule, text, first, s.rule === 'quotes' ? text.slice( first, last ) : words[ 0 ] ),
 				edits: s.edits.map( function ( e ) {
 					return { start: run.start + e.start, end: run.start + e.end, text: e.text };
 				} ),

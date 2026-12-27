@@ -3,7 +3,7 @@
  * Backups of the texts that the site check changes, and putting them back.
  *
  * Every correction from the site check stores the old text first, in the table {prefix}seofa_backups:
- * one row per post and run, with the old texts and a fingerprint of the new ones. A post that someone
+ * one row per post or term and run, with the old texts and a fingerprint of the new ones. A post that someone
  * edited after the correction is not overwritten unless the user asks for it.
  *
  * @package SEOfa
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Backups {
 
-	const DB_VERSION = '1';
+	const DB_VERSION = '2';
 	const DB_OPTION  = 'seofa_db_version';
 
 	/**
@@ -48,6 +48,7 @@ final class Backups {
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   run varchar(20) NOT NULL,
   post_id bigint(20) unsigned NOT NULL,
+  kind varchar(10) NOT NULL DEFAULT 'post',
   user_id bigint(20) unsigned NOT NULL DEFAULT 0,
   created datetime NOT NULL,
   changes int(10) unsigned NOT NULL DEFAULT 0,
@@ -73,16 +74,17 @@ final class Backups {
 	}
 
 	/**
-	 * Store the old texts of a post.
+	 * Store the old texts of a post or a term.
 	 *
 	 * @param string $run     Run.
-	 * @param int    $post_id Post ID.
+	 * @param int    $post_id Post ID or term ID.
 	 * @param array  $old     Store key => old text.
 	 * @param array  $now     Store key => new text.
 	 * @param int    $changes Number of corrections.
+	 * @param string $kind    post or term.
 	 * @return int Row ID, 0 on failure.
 	 */
-	public static function add( $run, $post_id, $old, $now, $changes ) {
+	public static function add( $run, $post_id, $old, $now, $changes, $kind = 'post' ) {
 		global $wpdb;
 		self::install();
 		$data = self::encode( $old, $now );
@@ -94,12 +96,13 @@ final class Backups {
 			array(
 				'run'     => $run,
 				'post_id' => $post_id,
+				'kind'    => $kind,
 				'user_id' => get_current_user_id(),
 				'created' => gmdate( 'Y-m-d H:i:s' ),
 				'changes' => max( 0, (int) $changes ),
 				'data'    => $data,
 			),
-			array( '%s', '%d', '%d', '%s', '%d', '%s' )
+			array( '%s', '%d', '%s', '%d', '%s', '%d', '%s' )
 		);
 		$id = $ok ? (int) $wpdb->insert_id : 0;
 		// Read it back: a backup that cannot be read is no backup.
@@ -140,7 +143,7 @@ final class Backups {
 	 * One backup.
 	 *
 	 * @param int $id Row ID.
-	 * @return array|null With the keys id, run, post_id, changes, restored, old, new.
+	 * @return array|null With the keys id, run, post_id, kind, changes, restored, old, new.
 	 */
 	public static function row( $id ) {
 		global $wpdb;
@@ -156,6 +159,7 @@ final class Backups {
 			'id'       => (int) $row['id'],
 			'run'      => $row['run'],
 			'post_id'  => (int) $row['post_id'],
+			'kind'     => $row['kind'] ?? 'post',
 			'changes'  => (int) $row['changes'],
 			'restored' => (bool) $row['restored'],
 			'old'      => $data['old'],
@@ -182,7 +186,7 @@ final class Backups {
 	 */
 	public static function rows( $run ) {
 		global $wpdb;
-		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, post_id, changes, restored FROM %i WHERE run = %s ORDER BY id DESC', self::table(), $run ), ARRAY_A );
+		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, post_id, kind, changes, restored FROM %i WHERE run = %s ORDER BY id DESC', self::table(), $run ), ARRAY_A );
 	}
 
 	/**
@@ -201,17 +205,19 @@ final class Backups {
 		if ( $row['restored'] ) {
 			return 'already';
 		}
-		$post = get_post( $row['post_id'] );
-		if ( ! $post ) {
+		$is_term = 'term' === $row['kind'];
+		$object  = $is_term ? get_term( $row['post_id'] ) : get_post( $row['post_id'] );
+		if ( ! $object || is_wp_error( $object ) ) {
 			return 'gone';
 		}
-		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+		if ( ! current_user_can( $is_term ? 'edit_term' : 'edit_post', $row['post_id'] ) ) {
 			return 'denied';
 		}
-		if ( function_exists( 'wp_check_post_lock' ) && wp_check_post_lock( $post->ID ) ) {
+		if ( ! $is_term && function_exists( 'wp_check_post_lock' ) && wp_check_post_lock( $row['post_id'] ) ) {
 			return 'locked';
 		}
-		$stores  = Site_Content::stores( $post );
+		$content = $is_term ? Term_Content::class : Site_Content::class;
+		$stores  = $content::stores( $object );
 		$changed = false;
 		foreach ( $row['new'] as $key => $md5 ) {
 			$changed = $changed || md5( $stores[ $key ] ?? '' ) !== $md5;
@@ -221,9 +227,9 @@ final class Backups {
 		}
 		if ( $changed ) {
 			// Keys that are gone now (the SEO title was deleted) are backed up as empty.
-			$ok = self::add( self::new_run(), $post->ID, array_merge( array_fill_keys( array_keys( $row['old'] ), '' ), array_intersect_key( $stores, $row['old'] ) ), $row['old'], 0 ) && Site_Content::write( $post, $row['old'] );
+			$ok = self::add( self::new_run(), $row['post_id'], array_merge( array_fill_keys( array_keys( $row['old'] ), '' ), array_intersect_key( $stores, $row['old'] ) ), $row['old'], 0, $row['kind'] ) && $content::write( $object, $row['old'] );
 		} else {
-			$ok = Site_Content::write( $post, $row['old'] );
+			$ok = $content::write( $object, $row['old'] );
 		}
 		if ( ! $ok ) {
 			return 'failed';

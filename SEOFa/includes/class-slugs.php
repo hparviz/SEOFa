@@ -28,6 +28,28 @@ final class Slugs {
 			return;
 		}
 		add_filter( 'wp_insert_post_data', array( $this, 'filter_post_data' ), 20, 4 );
+		add_filter( 'wp_insert_term_data', array( $this, 'filter_term_data' ), 20, 3 );
+	}
+
+	/**
+	 * Builds the slug of a new category or tag from its Persian name. Saved terms are never touched, and
+	 * neither is a slug that the user typed.
+	 *
+	 * @param array  $data     Term data about to be saved.
+	 * @param string $taxonomy Taxonomy.
+	 * @param array  $args     Arguments of wp_insert_term().
+	 * @return array
+	 */
+	public function filter_term_data( $data, $taxonomy, $args ) {
+		$name = wp_specialchars_decode( (string) $data['name'], ENT_QUOTES );
+		if ( ! empty( $args['slug'] ) || ! Normalizer::needs_slug_fix( $name ) ) {
+			return $data;
+		}
+		$slug = sanitize_title( Normalizer::slug_source( $name ) );
+		if ( '' !== $slug ) {
+			$data['slug'] = wp_unique_term_slug( $slug, (object) array_merge( $args, array( 'taxonomy' => $taxonomy ) ) );
+		}
+		return $data;
 	}
 
 	/**

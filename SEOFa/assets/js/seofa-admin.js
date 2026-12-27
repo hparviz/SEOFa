@@ -30,8 +30,9 @@
 		done: __( 'Done', 'seofa' ),
 		same: __( 'Nothing to change', 'seofa' ),
 		already: __( 'Already restored', 'seofa' ),
-		gone: __( 'The post no longer exists', 'seofa' ),
-		denied: __( 'You may not edit this post', 'seofa' ),
+		gone: __( 'It no longer exists', 'seofa' ),
+		denied: __( 'You may not edit this', 'seofa' ),
+		twin: __( 'Another category or tag already has this name: merge them first', 'seofa' ),
 		locked: __( 'Someone is editing this post now', 'seofa' ),
 		changed: __( 'Edited after the correction', 'seofa' ),
 		unsafe: __( 'Skipped for safety: open it in the editor', 'seofa' ),
@@ -216,10 +217,13 @@
 		chosen[ rule ] = true;
 	} );
 
-	function suggest( text ) {
-		return W.suggest( text ).filter( function ( s ) {
-			return chosen[ s.rule ];
-		} );
+	/** The corrections to make: of the chosen rules, and only the sure ones when the user wants that. */
+	function suggester( onlySure ) {
+		return function ( text ) {
+			return W.suggest( text ).filter( function ( s ) {
+				return chosen[ s.rule ] && ( s.sure || ! onlySure );
+			} );
+		};
 	}
 
 	/** What the checker finds in one post, without its text. */
@@ -232,15 +236,15 @@
 			var result = B.check( field.text );
 			item.skipped += result.skipped;
 			result.suggestions.forEach( function ( s ) {
-				item.found.push( { rule: s.rule, phrase: s.phrase.trim(), fixed: s.fixed.trim(), before: s.before, after: s.after } );
+				item.found.push( { rule: s.rule, sure: s.sure, phrase: s.phrase.trim(), fixed: s.fixed.trim(), before: s.before, after: s.after } );
 			} );
 		} );
 		return item;
 	}
 
-	function count( item ) {
+	function count( item, onlySure ) {
 		return item.found.filter( function ( f ) {
-			return chosen[ f.rule ];
+			return chosen[ f.rule ] && ( f.sure || ! onlySure );
 		} ).length;
 	}
 
@@ -255,7 +259,7 @@
 
 	function start( message ) {
 		show( app, el( 'section', { className: 'seofa-card' },
-			head( 'dashicons-search', __( 'Check the whole site', 'seofa' ), __( 'Finds Persian writing mistakes and missing SEO fields in all posts, pages and products. The check changes nothing.', 'seofa' ) ),
+			head( 'dashicons-search', __( 'Check the whole site', 'seofa' ), __( 'Finds Persian writing mistakes and missing SEO fields in all posts, pages, products, categories and tags. The check changes nothing.', 'seofa' ) ),
 			message && el( 'p', { className: 'seofa-bad', role: 'alert' }, message ),
 			button( __( 'Check the whole site', 'seofa' ), scan, true )
 		) );
@@ -282,8 +286,9 @@
 		} );
 	}
 
-	/** Correct posts, then show the results again. */
-	function fix( list ) {
+	/** Correct posts and categories, then show the results again. */
+	function fix( list, onlySure ) {
+		var suggest = suggester( onlySure );
 		var bar = progressBar( __( 'Correcting… Keep this page open.', 'seofa' ) );
 		var run = '';
 		var log = { done: 0, changes: 0, problems: [] };
@@ -355,8 +360,8 @@
 		}
 		var node = el( 'section', { className: 'seofa-card', role: 'status' },
 			head( 'dashicons-yes-alt',
-				/* translators: 1: number of corrections, 2: number of posts */
-				sprintf( __( '%1$s corrections in %2$s posts were saved', 'seofa' ), number( log.changes ), number( log.done ) ),
+				/* translators: 1: number of corrections, 2: number of posts and categories */
+				sprintf( __( '%1$s corrections in %2$s items were saved', 'seofa' ), number( log.changes ), number( log.done ) ),
 				__( 'The old texts are in the backups. If you use a cache plugin, clear the cache now.', 'seofa' ) ),
 			log.error && el( 'p', { className: 'seofa-bad' }, log.error ),
 			log.done ? el( 'p', {}, el( 'a', { className: 'button', href: config.backups }, __( 'Backups and restore', 'seofa' ) ) ) : null
@@ -390,7 +395,11 @@
 					return;
 				}
 				var key = f.rule + ' ' + f.phrase;
-				var g = groups[ key ] = groups[ key ] || { rule: f.rule, phrase: f.phrase, fixed: f.fixed, before: f.before, after: f.after, n: 0, posts: {} };
+				var g = groups[ key ] = groups[ key ] || { rule: f.rule, sure: true, phrase: f.phrase, fixed: f.fixed, before: f.before, after: f.after, n: 0, posts: {} };
+				if ( ! f.sure && g.sure ) {
+					g.sure = false;
+					g.before = f.before;
+				}
 				g.n++;
 				g.posts[ item.id ] = true;
 			} );
@@ -400,17 +409,35 @@
 		} ).sort( function ( a, b ) {
 			return b.n - a.n;
 		} );
-		var todo = items.filter( count ).sort( function ( a, b ) {
+		var todo = items.filter( function ( item ) {
+			return count( item ) > 0;
+		} ).sort( function ( a, b ) {
 			return count( b ) - count( a );
 		} );
-		var all = list.reduce( function ( n, g ) {
-			return n + g.n;
-		}, 0 );
+		var sum = function ( onlySure ) {
+			return todo.reduce( function ( n, item ) {
+				return n + count( item, onlySure );
+			}, 0 );
+		};
+		var all = sum();
+		var sure = sum( true );
+		var fixButton = function ( label, onlySure, primary ) {
+			var these = todo.filter( function ( item ) {
+				return count( item, onlySure ) > 0;
+			} );
+			return button( label, function () {
+				/* translators: 1: number of corrections, 2: number of posts and categories */
+				if ( window.confirm( sprintf( __( 'Save %1$s corrections in %2$s items? The old texts are stored first, and you can restore them.', 'seofa' ), number( onlySure ? sure : all ), number( these.length ) ) ) ) {
+					fix( these, onlySure );
+				}
+			}, primary );
+		};
 
 		var stats = el( 'div', { className: 'seofa-stats' },
 			el( 'div', {}, el( 'strong', {}, number( items.length ) ), __( 'checked', 'seofa' ) ),
 			el( 'div', {}, el( 'strong', {}, number( todo.length ) ), __( 'with corrections', 'seofa' ) ),
-			el( 'div', {}, el( 'strong', {}, number( all ) ), __( 'corrections', 'seofa' ) )
+			el( 'div', {}, el( 'strong', {}, number( sure ) ), __( 'sure corrections', 'seofa' ) ),
+			el( 'div', {}, el( 'strong', {}, number( all - sure ) ), __( 'need a look', 'seofa' ) )
 		);
 
 		var rules = el( 'fieldset', { className: 'seofa-rules' }, el( 'legend', {}, __( 'Correct these:', 'seofa' ) ) );
@@ -424,16 +451,15 @@
 		} );
 
 		var card = el( 'section', { className: 'seofa-card' },
-			head( 'dashicons-editor-spellcheck', __( 'Persian writing', 'seofa' ), __( 'Look through the list first. Click «Ignore» for a correction that is wrong on your site.', 'seofa' ) ),
+			head( 'dashicons-editor-spellcheck', __( 'Persian writing', 'seofa' ), __( 'Look through the corrections that need a look, and click «Ignore» for one that is wrong on your site.', 'seofa' ) ),
 			stats,
 			Object.keys( totals ).length ? rules : null,
 			el( 'div', { className: 'seofa-row' },
-				todo.length ? button( __( 'Fix all', 'seofa' ), function () {
-					/* translators: 1: number of corrections, 2: number of posts */
-					if ( window.confirm( sprintf( __( 'Save %1$s corrections in %2$s posts? The old texts are stored first, and you can restore them.', 'seofa' ), number( all ), number( todo.length ) ) ) ) {
-						fix( todo );
-					}
-				}, true ) : el( 'p', {}, __( 'No corrections: the Persian text looks right.', 'seofa' ) ),
+				todo.length ? null : el( 'p', {}, __( 'No corrections: the Persian text looks right.', 'seofa' ) ),
+				/* translators: %s: number of corrections */
+				sure ? fixButton( sprintf( __( 'Fix the sure ones (%s)', 'seofa' ), number( sure ) ), true, true ) : null,
+				/* translators: %s: number of corrections */
+				all > sure ? fixButton( sprintf( __( 'Fix all, also those that need a look (%s)', 'seofa' ), number( all ) ), false, false ) : null,
 				button( __( 'Check again', 'seofa' ), scan )
 			)
 		);
@@ -443,11 +469,11 @@
 		}
 
 		var lists = el( 'section', { className: 'seofa-card' } );
-		if ( list.length ) {
-			lists.appendChild( el( 'details', { open: true },
-				/* translators: %s: number of different corrections */
-				el( 'summary', {}, sprintf( __( 'Corrections (%s different)', 'seofa' ), number( list.length ) ) ),
-				table( [ __( 'Now', 'seofa' ), __( 'Corrected', 'seofa' ), __( 'Times', 'seofa' ), '' ], list, function ( g ) {
+		var corrections = function ( title, help, these, open ) {
+			return these.length ? el( 'details', { open: open },
+				el( 'summary', {}, sprintf( title, number( these.length ) ) ),
+				el( 'p', {}, help ),
+				table( [ __( 'Now', 'seofa' ), __( 'Corrected', 'seofa' ), __( 'Times', 'seofa' ), '' ], these, function ( g ) {
 					var ignore = button( __( 'Ignore', 'seofa' ), function () {
 						ignore.disabled = true;
 						request( 'ignore', { phrase: g.phrase, add: true } ).then( function ( phrases ) {
@@ -475,15 +501,32 @@
 					return el( 'tr', {},
 						el( 'td', {}, el( 'del', {}, g.phrase ), el( 'small', {}, g.before ) ),
 						el( 'td', {}, el( 'ins', {}, g.fixed ), el( 'small', {}, RULES[ g.rule ] ) ),
-						/* translators: 1: number of times, 2: number of posts */
-						el( 'td', {}, sprintf( __( '%1$s in %2$s posts', 'seofa' ), number( g.n ), number( Object.keys( g.posts ).length ) ) ),
+						/* translators: 1: number of times, 2: number of posts and categories */
+						el( 'td', {}, sprintf( __( '%1$s in %2$s items', 'seofa' ), number( g.n ), number( Object.keys( g.posts ).length ) ) ),
 						el( 'td', { className: 'seofa-end' }, ignore )
 					);
 				} )
-			) );
+			) : null;
+		};
+		if ( list.length ) {
+			var unsure = list.filter( function ( g ) {
+				return ! g.sure;
+			} );
+			[
+				/* translators: %s: number of different corrections */
+				corrections( __( 'Need a look (%s different)', 'seofa' ), __( 'These depend on the meaning of the sentence. Most of them are right, but read them first.', 'seofa' ), unsure, true ),
+				/* translators: %s: number of different corrections */
+				corrections( __( 'Sure (%s different)', 'seofa' ), __( 'These are right whatever the sentence means: Arabic letters, a zero-width non-joiner before «ها» and after «می» with a verb, and spaces before punctuation.', 'seofa' ), list.filter( function ( g ) {
+					return g.sure;
+				} ), ! unsure.length ),
+			].forEach( function ( details ) {
+				if ( details ) {
+					lists.appendChild( details );
+				}
+			} );
 			lists.appendChild( el( 'details', {},
-				/* translators: %s: number of posts */
-				el( 'summary', {}, sprintf( __( 'Posts with corrections (%s)', 'seofa' ), number( todo.length ) ) ),
+				/* translators: %s: number of posts and categories */
+				el( 'summary', {}, sprintf( __( 'Posts and categories with corrections (%s)', 'seofa' ), number( todo.length ) ) ),
 				table( [ __( 'Title', 'seofa' ), __( 'Corrections', 'seofa' ), '' ], todo, function ( item ) {
 					return el( 'tr', {},
 						titleCell( item ),
@@ -566,7 +609,7 @@
 	function backups( message ) {
 		request( 'runs' ).then( function ( runs ) {
 			var card = el( 'section', { className: 'seofa-card' },
-				head( 'dashicons-backup', __( 'Backups and restore', 'seofa' ), __( 'Each time you correct posts from the site check, their old texts are stored here.', 'seofa' ) ),
+				head( 'dashicons-backup', __( 'Backups and restore', 'seofa' ), __( 'Each time you correct texts from the site check, the old ones are stored here.', 'seofa' ) ),
 				message && el( 'p', { role: 'status' }, el( 'strong', {}, message ) )
 			);
 			if ( ! runs.length ) {
@@ -584,22 +627,22 @@
 		return el( 'tr', {},
 			el( 'td', {}, run.date, el( 'small', {}, run.user ) ),
 			el( 'td', {},
-				/* translators: 1: number of times, 2: number of posts */
-				sprintf( __( '%1$s in %2$s posts', 'seofa' ), number( run.changes ), number( run.items ) ),
+				/* translators: 1: number of times, 2: number of posts and categories */
+				sprintf( __( '%1$s in %2$s items', 'seofa' ), number( run.changes ), number( run.items ) ),
 				/* translators: %s: number of posts */
 				run.restored ? el( 'small', {}, sprintf( __( '%s restored', 'seofa' ), number( run.restored ) ) ) : null ),
 			el( 'td', {}, run.size ),
 			el( 'td', { className: 'seofa-end' },
 				run.restored < run.items ? button( __( 'Restore', 'seofa' ), function () {
-					if ( window.confirm( __( 'Put the old texts of this run back? Posts that were edited after the correction are left as they are.', 'seofa' ) ) ) {
+					if ( window.confirm( __( 'Put the old texts of this run back? Those that were edited after the correction are left as they are.', 'seofa' ) ) ) {
 						restoreRun( run );
 					}
 				}, true ) : null, ' ',
-				button( __( 'Posts', 'seofa' ), function () {
+				button( __( 'List', 'seofa' ), function () {
 					openRun( run );
 				} ), ' ',
 				button( __( 'Delete', 'seofa' ), function () {
-					if ( window.confirm( __( 'Delete this backup for good? The posts stay as they are, but this run can no longer be undone.', 'seofa' ) ) ) {
+					if ( window.confirm( __( 'Delete this backup for good? The site stays as it is, but this run can no longer be undone.', 'seofa' ) ) ) {
 						request( 'delete_run', { run: run.run } ).then( function () {
 							backups( __( 'The backup was deleted.', 'seofa' ) );
 						} ).catch( function ( e ) {
@@ -650,7 +693,7 @@
 			show( app, el( 'section', { className: 'seofa-card' },
 				head( 'dashicons-backup', run.date ),
 				/* translators: 1: number of posts restored, 2: number of posts tried */
-				results && el( 'p', { role: 'status' }, el( 'strong', {}, sprintf( __( '%1$s of %2$s posts were restored.', 'seofa' ), number( done ), number( Object.keys( results ).length ) ) ) ),
+				results && el( 'p', { role: 'status' }, el( 'strong', {}, sprintf( __( '%1$s of %2$s items were restored.', 'seofa' ), number( done ), number( Object.keys( results ).length ) ) ) ),
 				el( 'p', {}, button( __( 'Back to the list', 'seofa' ), function () {
 					backups();
 				} ) ),
@@ -661,7 +704,7 @@
 						request( 'restore', { ids: [ row.id ], force: force } ).then( function ( answer ) {
 							var result = answer[ row.id ];
 							action.disabled = false;
-							if ( result === 'changed' && window.confirm( __( 'This post was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first.', 'seofa' ) ) ) {
+							if ( result === 'changed' && window.confirm( __( 'It was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first.', 'seofa' ) ) ) {
 								again( true );
 								return;
 							}

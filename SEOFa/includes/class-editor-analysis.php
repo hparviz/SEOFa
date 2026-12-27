@@ -61,11 +61,11 @@ final class Editor_Analysis {
 	}
 
 	/**
-	 * Enqueue the matcher and the integrations on the post edit screen (block or classic editor).
+	 * Enqueue the matcher and the integrations on the edit screen of a post (block or classic editor) or a term.
 	 */
 	public function enqueue() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || 'post' !== $screen->base ) {
+		if ( ! $screen || ! in_array( $screen->base, array( 'post', 'term' ), true ) ) {
 			return;
 		}
 		$this->enqueue_scripts();

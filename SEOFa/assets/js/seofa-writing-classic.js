@@ -1,9 +1,9 @@
 /**
- * SEOfa — Persian writing checker in the classic editor (F4).
+ * SEOfa — Persian writing checker in the classic editor and on the edit page of categories and tags (F4).
  *
  * Fills the «Persian writing (SEOfa)» meta box with the suggestions of SEOfaWriting for the title,
- * the content and the excerpt or product short description (Visual or Text tab), and the SEO title and
- * meta description. Nothing changes until the user clicks «Fix» or «Fix all».
+ * the content and the excerpt or product short description (Visual or Text tab), or the name and the
+ * description of a category, and the SEO title and meta description. Nothing changes until the user clicks «Fix» or «Fix all».
  * The page builds its DOM with textContent only: no HTML from the post is ever inserted as markup.
  */
 ( function ( W ) {
@@ -17,6 +17,10 @@
 	var __ = wp.i18n.__;
 	var sprintf = wp.i18n.sprintf;
 	var MAX_SHOWN = 30;
+	var IS_TERM = !! document.getElementById( 'edittag' );
+	var TITLE = IS_TERM ? 'name' : 'title';
+	// Yoast SEO keeps the name of the description field when it makes an editor of it; Rank Math does not.
+	var EDITORS = IS_TERM ? [ 'description', 'rank_math_description_editor' ] : [ 'content', 'excerpt' ];
 	var ignored = {};
 	var timer = null;
 
@@ -50,7 +54,7 @@
 	}
 
 	/**
-	 * The text of the main editor («content») or of the short description / excerpt («excerpt»).
+	 * The text of one of EDITORS, from its visual editor or its textarea.
 	 */
 	function editorSource( id ) {
 		var ed = visualEditor( id );
@@ -79,7 +83,7 @@
 
 	function sources() {
 		var list = [];
-		var title = document.getElementById( 'title' );
+		var title = document.getElementById( TITLE );
 		if ( title && title.value ) {
 			list.push( {
 				key: 'title',
@@ -91,7 +95,7 @@
 			} );
 		}
 
-		[ 'content', 'excerpt' ].forEach( function ( id ) {
+		EDITORS.forEach( function ( id ) {
 			var src = editorSource( id );
 			if ( src ) {
 				list.push( src );
@@ -201,7 +205,7 @@
 
 	var watched = [];
 	function watchEditor( ed ) {
-		if ( ed && ( ed.id === 'content' || ed.id === 'excerpt' ) && watched.indexOf( ed ) === -1 ) {
+		if ( ed && EDITORS.indexOf( ed.id ) !== -1 && watched.indexOf( ed ) === -1 ) {
 			watched.push( ed );
 			ed.on( 'keyup change SetContent', later );
 			later();
@@ -226,7 +230,7 @@
 		later();
 	}
 
-	[ 'title', 'content', 'excerpt' ].forEach( function ( id ) {
+	[ TITLE ].concat( EDITORS ).forEach( function ( id ) {
 		var el = document.getElementById( id );
 		if ( el ) {
 			el.addEventListener( 'input', later );
@@ -241,7 +245,7 @@
 	// TinyMCE may start before or after this script: look for it for a while.
 	var tries = 0;
 	var finder = setInterval( function () {
-		[ 'content', 'excerpt' ].forEach( function ( id ) {
+		EDITORS.forEach( function ( id ) {
 			watchEditor( window.tinymce && window.tinymce.get( id ) );
 		} );
 		watchSeoFields();
@@ -251,7 +255,7 @@
 	}, 500 );
 	// Switching between the Visual and Text tabs changes where the content lives.
 	document.addEventListener( 'click', function ( e ) {
-		if ( e.target && /^(content|excerpt)-(html|tmce)$/.test( e.target.id || '' ) ) {
+		if ( e.target && /-(html|tmce)$/.test( e.target.id || '' ) && EDITORS.indexOf( e.target.id.replace( /-\w+$/, '' ) ) !== -1 ) {
 			later();
 		}
 	} );

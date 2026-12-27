@@ -31,14 +31,25 @@ class Rest {
 
 	/** The routes and the values they accept. */
 	public function routes() {
+		$id    = array(
+			'type'    => array( 'integer', 'string' ),
+			'minimum' => 1,
+			'pattern' => '^t[1-9][0-9]*$', // A term; see Term_Content.
+		);
 		$ids   = array(
 			'type'     => 'array',
 			'required' => true,
 			'maxItems' => self::BATCH,
-			'items'    => array(
-				'type'    => 'integer',
-				'minimum' => 1,
-			),
+			'items'    => $id,
+		);
+		$rows  = array_merge(
+			$ids,
+			array(
+				'items' => array(
+					'type'    => 'integer',
+					'minimum' => 1,
+				),
+			)
 		);
 		$run   = array(
 			'type'    => 'string',
@@ -84,10 +95,7 @@ class Rest {
 				'type'                 => 'object',
 				'additionalProperties' => false,
 				'properties'           => array(
-					'id'     => array(
-						'type'     => 'integer',
-						'required' => true,
-					),
+					'id'     => array_merge( $id, array( 'required' => true ) ),
 					'count'  => array(
 						'type'     => 'integer',
 						'minimum'  => 0,
@@ -120,7 +128,7 @@ class Rest {
 			'runs'       => array(),
 			'rows'       => array( 'run' => $run ),
 			'restore'    => array(
-				'ids'   => $ids,
+				'ids'   => $rows,
 				'force' => $flag,
 			),
 			'delete_run' => array( 'run' => $run ),
@@ -149,12 +157,12 @@ class Rest {
 	}
 
 	/**
-	 * IDs of the posts to check.
+	 * IDs of the posts and terms to check.
 	 *
-	 * @return int[]
+	 * @return array
 	 */
 	public function ids() {
-		return Site_Content::ids();
+		return array_merge( Site_Content::ids(), Term_Content::ids() );
 	}
 
 	/**
@@ -164,7 +172,12 @@ class Rest {
 	 * @return array
 	 */
 	public function items( $request ) {
-		return array_values( array_filter( array_map( array( Site_Content::class, 'item' ), $request['ids'] ) ) );
+		$items = array();
+		foreach ( $request['ids'] as $id ) {
+			$term    = Term_Content::term_id( $id );
+			$items[] = $term ? Term_Content::item( $term ) : Site_Content::item( $id );
+		}
+		return array_values( array_filter( $items ) );
 	}
 
 	/**
@@ -178,7 +191,14 @@ class Rest {
 		$run     = '' !== $request['run'] ? $request['run'] : Backups::new_run();
 		$results = array();
 		foreach ( $request['posts'] as $post ) {
-			$results[ $post['id'] ] = $this->is_late() ? 'later' : Site_Content::fix( $post['id'], $post['fields'], $run, $post['count'] );
+			$term = Term_Content::term_id( $post['id'] );
+			if ( $this->is_late() ) {
+				$results[ $post['id'] ] = 'later';
+			} elseif ( $term ) {
+				$results[ $post['id'] ] = Term_Content::fix( $term, $post['fields'], $run, $post['count'] );
+			} else {
+				$results[ $post['id'] ] = Site_Content::fix( $post['id'], $post['fields'], $run, $post['count'] );
+			}
 		}
 		return array(
 			'run'     => $run,
@@ -227,11 +247,25 @@ class Rest {
 	public function rows( $request ) {
 		$rows = array();
 		foreach ( Backups::rows( $request['run'] ) as $row ) {
-			$post   = get_post( (int) $row['post_id'] );
+			$title = '';
+			$edit  = '';
+			if ( 'term' === $row['kind'] ) {
+				$term = get_term( (int) $row['post_id'] );
+				if ( $term instanceof \WP_Term ) {
+					$title = Term_Content::title( $term );
+					$edit  = (string) get_edit_term_link( $term, $term->taxonomy );
+				}
+			} else {
+				$post = get_post( (int) $row['post_id'] );
+				if ( $post ) {
+					$title = wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES );
+					$edit  = (string) get_edit_post_link( $post->ID, 'raw' );
+				}
+			}
 			$rows[] = array(
 				'id'       => (int) $row['id'],
-				'title'    => $post && '' !== $post->post_title ? wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES ) : '#' . (int) $row['post_id'],
-				'edit'     => $post ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
+				'title'    => '' !== $title ? $title : '#' . (int) $row['post_id'],
+				'edit'     => $edit,
 				'changes'  => (int) $row['changes'],
 				'restored' => (bool) $row['restored'],
 			);
