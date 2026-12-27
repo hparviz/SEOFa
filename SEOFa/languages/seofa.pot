@@ -10,15 +10,15 @@ msgstr ""
 msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker for one post or the whole site, with backups."
 msgstr ""
 
-#: seofa.php includes/class-admin.php:367 includes/class-updater.php:231
+#: seofa.php includes/class-admin.php:502 includes/class-updater.php:231
 msgid "Hamid Parviz"
 msgstr ""
 
-#: includes/class-admin.php:39 includes/class-admin.php:355
+#: includes/class-admin.php:39 includes/class-admin.php:490
 msgid "Telegram channel"
 msgstr ""
 
-#: includes/class-admin.php:40 includes/class-admin.php:139 includes/class-admin.php:168
+#: includes/class-admin.php:40 includes/class-admin.php:140 includes/class-admin.php:169
 msgid "Guide"
 msgstr ""
 
@@ -26,11 +26,11 @@ msgstr ""
 msgid "Check the site"
 msgstr ""
 
-#: includes/class-admin.php:55 includes/class-admin.php:138
+#: includes/class-admin.php:55 includes/class-admin.php:139
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin.php:79 includes/class-admin.php:79 includes/class-admin.php:158 includes/class-admin.php:164
+#: includes/class-admin.php:79 includes/class-admin.php:79 includes/class-admin.php:159 includes/class-admin.php:165 includes/class-search-report.php:274
 msgid "SEOfa"
 msgstr ""
 
@@ -42,200 +42,363 @@ msgstr ""
 msgid "Backups and restore"
 msgstr ""
 
-#: includes/class-admin.php:165
+#: includes/class-admin.php:138
+msgid "Site searches"
+msgstr ""
+
+#: includes/class-admin.php:166
 msgid "Persian for Rank Math and Yoast SEO, clean Persian slugs, a site search that finds every spelling, and correct Persian writing."
 msgstr ""
 
-#: includes/class-admin.php:186
+#: includes/class-admin.php:189
 msgid "Loading…"
 msgstr ""
 
-#: includes/class-admin.php:187
+#: includes/class-admin.php:190
 msgid "This page needs JavaScript."
 msgstr ""
 
-#: includes/class-admin.php:238
+#: includes/class-admin.php:241
 msgid "Persian keyphrases in Rank Math and Yoast SEO"
 msgstr ""
 
-#: includes/class-admin.php:238
+#: includes/class-admin.php:241
 msgid "The score counts «ي/ی», ZWNJ, plurals and ezafe as the same keyphrase."
 msgstr ""
 
-#: includes/class-admin.php:239
+#: includes/class-admin.php:242
 msgid "Persian writing checker in the editors"
 msgstr ""
 
-#: includes/class-admin.php:239
+#: includes/class-admin.php:242
 msgid "Shows suggestions in the block editor, the classic editor, Elementor and the edit page of categories and tags."
 msgstr ""
 
-#: includes/class-admin.php:240
+#: includes/class-admin.php:243
 msgid "Clean Persian slugs for new posts and categories"
 msgstr ""
 
-#: includes/class-admin.php:240
+#: includes/class-admin.php:243
 msgid "Addresses that are already saved never change."
 msgstr ""
 
-#: includes/class-admin.php:241
+#: includes/class-admin.php:244
 msgid "Persian site search"
 msgstr ""
 
-#: includes/class-admin.php:241
+#: includes/class-admin.php:244
 msgid "Finds words in every spelling, also WooCommerce products."
 msgstr ""
 
-#: includes/class-admin.php:244 assets/js/seofa-admin.js:21 assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
+#: includes/class-admin.php:245
+msgid "Searches typed with the wrong keyboard"
+msgstr ""
+
+#: includes/class-admin.php:245
+msgid "When a search finds nothing, it is tried in the other keyboard layout: «jvhc,» finds «ترازو». Works with the Persian site search."
+msgstr ""
+
+#: includes/class-admin.php:246
+msgid "Report of site searches"
+msgstr ""
+
+#: includes/class-admin.php:246
+msgid "Counts what visitors search for, for 90 days. Nothing about the visitor is stored, and searches with an email address or a long number are left out."
+msgstr ""
+
+#: includes/class-admin.php:249 assets/js/seofa-admin.js:21 assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
 msgid "Zero-width non-joiner after «می»"
 msgstr ""
 
-#: includes/class-admin.php:245 assets/js/seofa-admin.js:22 assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
+#: includes/class-admin.php:250 assets/js/seofa-admin.js:22 assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
 msgid "Zero-width non-joiner before «ها» or «ترین»"
 msgstr ""
 
-#: includes/class-admin.php:246 assets/js/seofa-admin.js:23 assets/js/seofa-writing-classic.js:30 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
+#: includes/class-admin.php:251 assets/js/seofa-admin.js:23 assets/js/seofa-writing-classic.js:30 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
 msgid "Zero-width non-joiner before «ای», «اند» or «تر»"
 msgstr ""
 
-#: includes/class-admin.php:247 assets/js/seofa-admin.js:24 assets/js/seofa-writing-classic.js:31 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
+#: includes/class-admin.php:252 assets/js/seofa-admin.js:24 assets/js/seofa-writing-classic.js:31 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
 msgid "Arabic letters «ي» or «ك»"
 msgstr ""
 
-#: includes/class-admin.php:248 assets/js/seofa-admin.js:25 assets/js/seofa-writing-classic.js:32 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
+#: includes/class-admin.php:253 assets/js/seofa-admin.js:25 assets/js/seofa-writing-classic.js:32 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
 msgid "Spacing around punctuation"
 msgstr ""
 
-#: includes/class-admin.php:249 assets/js/seofa-admin.js:26 assets/js/seofa-writing-classic.js:33 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
+#: includes/class-admin.php:254 assets/js/seofa-admin.js:26 assets/js/seofa-writing-classic.js:33 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
 msgid "Persian quotation marks «»"
 msgstr ""
 
-#: includes/class-admin.php:255
+#: includes/class-admin.php:260
 msgid "Parts of SEOfa"
 msgstr ""
 
-#: includes/class-admin.php:255
+#: includes/class-admin.php:260
 msgid "Turn off what you do not need."
 msgstr ""
 
-#: includes/class-admin.php:263
+#: includes/class-admin.php:268
 msgid "Writing rules"
 msgstr ""
 
-#: includes/class-admin.php:263
+#: includes/class-admin.php:268
 msgid "For the editors and the site check."
 msgstr ""
 
-#: includes/class-admin.php:271 includes/class-admin.php:272
+#: includes/class-admin.php:276 includes/class-admin.php:277
 msgid "Phrases to leave alone"
 msgstr ""
 
-#: includes/class-admin.php:271
+#: includes/class-admin.php:276
 msgid "One phrase on each line, as it is written on your site. The «Ignore» button of the site check adds to this list."
 msgstr ""
 
-#: includes/class-admin.php:276
-msgid "What the site check covers"
+#: includes/class-admin.php:281 includes/class-admin.php:282
+msgid "Synonyms for the site search"
 msgstr ""
 
 #: includes/class-admin.php:281
+msgid "On each line, words that mean the same, with a comma between them. A search for one also finds the others, for example: موبایل، گوشی، تلفن همراه"
+msgstr ""
+
+#: includes/class-admin.php:286
+msgid "What the site check covers"
+msgstr ""
+
+#: includes/class-admin.php:291
 msgid "Categories and tags"
 msgstr ""
 
-#: includes/class-admin.php:288
+#: includes/class-admin.php:298
 msgid "When the plugin is deleted"
 msgstr ""
 
-#: includes/class-admin.php:289
-msgid "Also delete the settings and all backups"
+#: includes/class-admin.php:299
+msgid "Also delete the settings, all backups and the report of searches"
 msgstr ""
 
-#: includes/class-admin.php:289
+#: includes/class-admin.php:299
 msgid "Leave this off if you may install SEOfa again: without the backups a correction can no longer be undone."
 msgstr ""
 
-#: includes/class-admin.php:301
-msgid "Fix the writing of the whole site"
-msgstr ""
-
-#: includes/class-admin.php:303
-msgid "Open «Check and fix the site» and click «Check the whole site». Nothing changes in this step."
-msgstr ""
-
-#: includes/class-admin.php:304
-msgid "Look through «Need a look». If a correction is wrong for your site, click «Ignore»; it is left alone from then on, everywhere."
-msgstr ""
-
-#: includes/class-admin.php:305
-msgid "Try one post first with its own «Fix» button and look at it on the site. Then click «Fix the sure ones», and after your look also «Fix all»."
-msgstr ""
-
-#: includes/class-admin.php:306
-msgid "Keep the page open until it is done. If you use a cache plugin, clear the cache at the end."
-msgstr ""
-
 #: includes/class-admin.php:311
-msgid "Undo a correction"
-msgstr ""
-
-#: includes/class-admin.php:313
-msgid "Before each correction the old text is stored. Open «Backups and restore» and click «Restore» for a whole run, or for one post or category."
-msgstr ""
-
-#: includes/class-admin.php:314
-msgid "A post that you edited after the correction is not overwritten; you can restore it on its own if you want the old text back."
+msgid "The report of searches was deleted."
 msgstr ""
 
 #: includes/class-admin.php:315
-msgid "After several runs, restore the newest one first."
+msgid "Searches"
 msgstr ""
 
 #: includes/class-admin.php:316
-msgid "Backups are kept until you delete them. They hold only the name or title, text, short description, SEO title and meta description, so keep the normal backup of your site too."
+msgid "Different searches"
 msgstr ""
 
-#: includes/class-admin.php:321
-msgid "Fix one post while you write"
+#: includes/class-admin.php:317
+msgid "Searches that found nothing"
 msgstr ""
 
-#: includes/class-admin.php:323
-msgid "Block editor: the «Persian writing (SEOfa)» section in the sidebar of the post."
+#: includes/class-admin.php:318
+msgid "Corrected from the wrong keyboard"
+msgstr ""
+
+#: includes/class-admin.php:322
+msgid "What visitors search for"
+msgstr ""
+
+#: includes/class-admin.php:322
+msgid "Your own searches while you are logged in as a writer or manager, and those of search engines, are not counted."
 msgstr ""
 
 #: includes/class-admin.php:324
+msgid "The report is turned off in the settings, so new searches are not counted."
+msgstr ""
+
+#: includes/class-admin.php:331
+#, php-format
+msgid "Last %s days"
+msgstr ""
+
+#: includes/class-admin.php:342
+msgid "No searches yet. They appear here as soon as visitors use the search box of your site."
+msgstr ""
+
+#: includes/class-admin.php:347
+msgid "Found nothing"
+msgstr ""
+
+#: includes/class-admin.php:347
+msgid "Visitors want this and do not find it. If you have it under another name, add both names to the synonyms; otherwise it is an idea for a new page or product."
+msgstr ""
+
+#: includes/class-admin.php:349
+msgid "Edit the synonyms"
+msgstr ""
+
+#: includes/class-admin.php:354
+msgid "Most searched"
+msgstr ""
+
+#: includes/class-admin.php:358
+msgid "Delete the report"
+msgstr ""
+
+#: includes/class-admin.php:358
+msgid "Searches older than 90 days are deleted on their own."
+msgstr ""
+
+#: includes/class-admin.php:362
+msgid "Delete all recorded searches? This cannot be undone."
+msgstr ""
+
+#: includes/class-admin.php:362
+msgid "Delete all recorded searches"
+msgstr ""
+
+#: includes/class-admin.php:379
+msgid "Search"
+msgstr ""
+
+#: includes/class-admin.php:380 includes/class-admin.php:408 assets/js/seofa-admin.js:476
+msgid "Times"
+msgstr ""
+
+#: includes/class-admin.php:382 includes/class-admin.php:410
+msgid "Results"
+msgstr ""
+
+#: includes/class-admin.php:384 includes/class-admin.php:412
+msgid "Last time"
+msgstr ""
+
+#: includes/class-admin.php:396
+#, php-format
+msgid "Typed with the wrong keyboard: %s times"
+msgstr ""
+
+#: includes/class-admin.php:403
+#, php-format
+msgid "On the Persian keyboard: %s"
+msgstr ""
+
+#: includes/class-admin.php:410
+msgid "Nothing"
+msgstr ""
+
+#: includes/class-admin.php:413
+msgid "See it on the site"
+msgstr ""
+
+#: includes/class-admin.php:426
+msgid "Fix the writing of the whole site"
+msgstr ""
+
+#: includes/class-admin.php:428
+msgid "Open «Check and fix the site» and click «Check the whole site». Nothing changes in this step."
+msgstr ""
+
+#: includes/class-admin.php:429
+msgid "Look through «Need a look». If a correction is wrong for your site, click «Ignore»; it is left alone from then on, everywhere."
+msgstr ""
+
+#: includes/class-admin.php:430
+msgid "Try one post first with its own «Fix» button and look at it on the site. Then click «Fix the sure ones», and after your look also «Fix all»."
+msgstr ""
+
+#: includes/class-admin.php:431
+msgid "Keep the page open until it is done. If you use a cache plugin, clear the cache at the end."
+msgstr ""
+
+#: includes/class-admin.php:436
+msgid "Undo a correction"
+msgstr ""
+
+#: includes/class-admin.php:438
+msgid "Before each correction the old text is stored. Open «Backups and restore» and click «Restore» for a whole run, or for one post or category."
+msgstr ""
+
+#: includes/class-admin.php:439
+msgid "A post that you edited after the correction is not overwritten; you can restore it on its own if you want the old text back."
+msgstr ""
+
+#: includes/class-admin.php:440
+msgid "After several runs, restore the newest one first."
+msgstr ""
+
+#: includes/class-admin.php:441
+msgid "Backups are kept until you delete them. They hold only the name or title, text, short description, SEO title and meta description, so keep the normal backup of your site too."
+msgstr ""
+
+#: includes/class-admin.php:446
+msgid "Fix one post while you write"
+msgstr ""
+
+#: includes/class-admin.php:448
+msgid "Block editor: the «Persian writing (SEOfa)» section in the sidebar of the post."
+msgstr ""
+
+#: includes/class-admin.php:449
 msgid "Categories and tags: the «Persian writing (SEOfa)» part of the edit page, under the description."
 msgstr ""
 
-#: includes/class-admin.php:325
+#: includes/class-admin.php:450
 msgid "Classic editor and WooCommerce products: the «Persian writing (SEOfa)» box in the side column."
 msgstr ""
 
-#: includes/class-admin.php:326
+#: includes/class-admin.php:451
 msgid "Elementor: the button in the bottom corner of the editor."
 msgstr ""
 
-#: includes/class-admin.php:327
+#: includes/class-admin.php:452
 msgid "Save the post afterwards. These corrections are undone with the editor's own Undo or the post's revisions, not from «Backups and restore»."
 msgstr ""
 
-#: includes/class-admin.php:332
+#: includes/class-admin.php:457
+msgid "Site search"
+msgstr ""
+
+#: includes/class-admin.php:459
+msgid "«Site searches» shows what visitors look for and what they do not find. The numbers start from the day this version was installed."
+msgstr ""
+
+#: includes/class-admin.php:460
+msgid "When visitors use another name for something you have, add both names to the synonyms in the settings."
+msgstr ""
+
+#: includes/class-admin.php:461
+msgid "A search typed with the wrong keyboard is corrected when it finds nothing, or when it has signs that English words do not have, such as «;jhf» for «کتاب»."
+msgstr ""
+
+#: includes/class-admin.php:462
+msgid "If your theme shows results while the visitor types, those are not in the report: only searches that open the results page are counted."
+msgstr ""
+
+#: includes/class-admin.php:467
 msgid "Rank Math and Yoast SEO"
 msgstr ""
 
-#: includes/class-admin.php:334
+#: includes/class-admin.php:469
 msgid "There is nothing to click: the score understands Persian spellings as soon as SEOfa is active. The score changes only where the keyphrase was written in another form."
 msgstr ""
 
-#: includes/class-admin.php:335
+#: includes/class-admin.php:470
 msgid "The site check also lists posts without a focus keyphrase, without a meta description, or with the keyphrase of another post. SEOfa does not fill these in; that choice is yours."
 msgstr ""
 
-#: includes/class-admin.php:348
+#: includes/class-admin.php:483
 msgid "Full guide on GitHub"
 msgstr ""
 
-#: includes/class-admin.php:368
+#: includes/class-admin.php:503
 msgid "Creator of SEOfa. Follow the channel for tutorials, release news and support."
+msgstr ""
+
+#: includes/class-search-report.php:263
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-search-report.php:274
+msgid "When you search on this site, we count the search text to see what visitors look for. It is stored for 90 days without your IP address, account or any other information about you."
 msgstr ""
 
 #: includes/class-updater.php:92
@@ -466,10 +629,6 @@ msgstr ""
 
 #: assets/js/seofa-admin.js:476
 msgid "Corrected"
-msgstr ""
-
-#: assets/js/seofa-admin.js:476
-msgid "Times"
 msgstr ""
 
 #: assets/js/seofa-admin.js:477 assets/js/seofa-admin.js:500 assets/js/seofa-writing-classic.js:190 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:216

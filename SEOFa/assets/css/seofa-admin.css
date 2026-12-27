@@ -68,5 +68,5 @@
 .seofa-table small{display:block;color:var(--muted);margin-top:3px}
 .seofa-card details>summary{cursor:pointer;font-weight:600;font-size:14px}
 .seofa-card details+details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
-@media (max-width:600px){.seofa-table,.seofa-table tbody,.seofa-table tr,.seofa-table td{display:block}.seofa-table thead{display:none}.seofa-table td{border:0;padding:4px 0}.seofa-table tr{border-bottom:1px solid var(--line);padding:8px 0;display:block}.seofa-table .seofa-end{text-align:start}}
+@media (max-width:600px){.seofa-table,.seofa-table tbody,.seofa-table tr,.seofa-table td{display:block}.seofa-table thead{display:none}.seofa-table td{border:0;padding:4px 0}.seofa-table tr{border-bottom:1px solid var(--line);padding:8px 0;display:block}.seofa-table .seofa-end{text-align:start}.seofa-table td[data-label]::before{content:attr(data-label) ": ";color:var(--muted)}}
 .seofa-wrap [hidden]{display:none!important}
