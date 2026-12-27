@@ -89,22 +89,9 @@ final class Site_Content {
 		if ( ! $post || ! in_array( $post->post_type, self::types(), true ) || ! current_user_can( 'edit_post', $post->ID ) ) {
 			return null;
 		}
-		$fields    = array();
 		$elementor = self::is_elementor( $post->ID );
-		foreach ( self::texts( $post ) as $key => $text ) {
-			if ( '' === trim( $text ) || ! preg_match( '//u', $text ) ) {
-				continue; // Empty, or broken UTF-8 that would not survive the trip to the browser.
-			}
-			$fields[] = array(
-				'key'  => $key,
-				'text' => $text,
-				'md5'  => md5( $text ),
-				// Elementor keeps a plain copy of the page in post_content: correct it too, but count it once.
-				'copy' => $elementor && 'post_content' === $key,
-			);
-		}
-		$type = get_post_type_object( $post->post_type );
-		$edit = (string) get_edit_post_link( $post->ID, 'raw' );
+		$type      = get_post_type_object( $post->post_type );
+		$edit      = (string) get_edit_post_link( $post->ID, 'raw' );
 		return array(
 			'id'     => $post->ID,
 			'title'  => '' !== $post->post_title ? wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES ) : '#' . $post->ID,
@@ -113,8 +100,32 @@ final class Site_Content {
 			'edit'   => $elementor ? add_query_arg( 'action', 'elementor', $edit ) : $edit,
 			'empty'  => ! $elementor && '' === trim( wp_strip_all_tags( $post->post_content ) ) && false === strpos( $post->post_content, '<img' ),
 			'seo'    => self::seo( $post->ID ),
-			'fields' => $fields,
+			// Elementor keeps a plain copy of the page in post_content: correct it too, but count it once.
+			'fields' => self::fields( self::texts( $post ), $elementor ? 'post_content' : '' ),
 		);
+	}
+
+	/**
+	 * Texts for the browser, with a fingerprint each.
+	 *
+	 * @param array  $texts Key => text.
+	 * @param string $copy  Key of a text that is only a copy of the others.
+	 * @return array
+	 */
+	public static function fields( $texts, $copy = '' ) {
+		$fields = array();
+		foreach ( $texts as $key => $text ) {
+			if ( '' === trim( $text ) || ! preg_match( '//u', $text ) ) {
+				continue; // Empty, or broken UTF-8 that would not survive the trip to the browser.
+			}
+			$fields[] = array(
+				'key'  => $key,
+				'text' => $text,
+				'md5'  => md5( $text ),
+				'copy' => $copy === $key,
+			);
+		}
+		return $fields;
 	}
 
 	/**
@@ -288,18 +299,9 @@ final class Site_Content {
 		if ( function_exists( 'wp_check_post_lock' ) && wp_check_post_lock( $post->ID ) ) {
 			return 'locked';
 		}
-		$texts = self::texts( $post );
-		$now   = array();
-		foreach ( $fields as $field ) {
-			$key = is_array( $field ) && isset( $field['key'] ) && is_string( $field['key'] ) ? $field['key'] : '';
-			if ( ! isset( $texts[ $key ], $field['md5'], $field['edits'] ) || md5( $texts[ $key ] ) !== $field['md5'] ) {
-				return 'changed';
-			}
-			$text = self::apply_edits( $texts[ $key ], $field['edits'] );
-			if ( null === $text || ! self::is_safe( $texts[ $key ], $text ) ) {
-				return 'unsafe';
-			}
-			$now[ $key ] = $text;
+		$now = self::edited( self::texts( $post ), $fields );
+		if ( ! is_array( $now ) ) {
+			return $now;
 		}
 
 		$stores = self::stores( $post );
@@ -336,6 +338,29 @@ final class Site_Content {
 			return 'same';
 		}
 		return self::save( $post, $write, $run, $count ) ? 'done' : 'failed';
+	}
+
+	/**
+	 * The texts after the edits of the browser, when all of them are allowed.
+	 *
+	 * @param array $texts  Key => text, as it is stored now.
+	 * @param array $fields See fix().
+	 * @return array|string Key => new text; or changed, unsafe.
+	 */
+	public static function edited( $texts, $fields ) {
+		$now = array();
+		foreach ( $fields as $field ) {
+			$key = is_array( $field ) && isset( $field['key'] ) && is_string( $field['key'] ) ? $field['key'] : '';
+			if ( ! isset( $texts[ $key ], $field['md5'], $field['edits'] ) || md5( $texts[ $key ] ) !== $field['md5'] ) {
+				return 'changed';
+			}
+			$text = self::apply_edits( $texts[ $key ], $field['edits'] );
+			if ( null === $text || ! self::is_safe( $texts[ $key ], $text ) ) {
+				return 'unsafe';
+			}
+			$now[ $key ] = $text;
+		}
+		return $now;
 	}
 
 	/**

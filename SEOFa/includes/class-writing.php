@@ -32,6 +32,25 @@ final class Writing {
 		add_action( 'add_meta_boxes', array( $this, 'add_classic_box' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_classic' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_elementor' ) );
+		add_action( 'admin_init', array( $this, 'add_term_rows' ) );
+	}
+
+	/**
+	 * The checker on the edit page of every public category, tag and other term, after the other fields.
+	 */
+	public function add_term_rows() {
+		foreach ( array_keys( Settings::available_taxonomies() ) as $taxonomy ) {
+			add_action( $taxonomy . '_edit_form_fields', array( $this, 'render_term_row' ), 99 );
+		}
+	}
+
+	/**
+	 * Row of the term form that holds the checker. The script fills it.
+	 */
+	public function render_term_row() {
+		echo '<tr class="form-field"><th scope="row">' . esc_html__( 'Persian writing (SEOfa)', 'seofa' ) . '</th><td>';
+		$this->render_classic_box();
+		echo '</td></tr>';
 	}
 
 	/**
@@ -87,11 +106,12 @@ final class Writing {
 	}
 
 	/**
-	 * Enqueue the checker on the classic editor screen.
+	 * Enqueue the checker on the classic editor screen and the edit page of a term.
 	 */
 	public function enqueue_classic() {
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || 'post' !== $screen->base || ! $this->is_classic( get_post() ) ) {
+		$screen  = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$is_term = $screen && 'term' === $screen->base && isset( Settings::available_taxonomies()[ $screen->taxonomy ] );
+		if ( ! $is_term && ( ! $screen || 'post' !== $screen->base || ! $this->is_classic( get_post() ) ) ) {
 			return;
 		}
 		self::enqueue_engine();

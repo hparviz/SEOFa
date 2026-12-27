@@ -33,14 +33,15 @@ final class Settings {
 	 */
 	public static function defaults() {
 		return array(
-			'analysis'  => 1,
-			'writing'   => 1,
-			'slugs'     => 1,
-			'search'    => 1,
-			'rules'     => array_fill_keys( self::RULES, 1 ),
-			'types'     => array( 'post', 'page', 'product' ),
-			'ignore'    => array(),
-			'uninstall' => 0,
+			'analysis'   => 1,
+			'writing'    => 1,
+			'slugs'      => 1,
+			'search'     => 1,
+			'rules'      => array_fill_keys( self::RULES, 1 ),
+			'types'      => array( 'post', 'page', 'product' ),
+			'taxonomies' => array( 'category', 'post_tag', 'product_cat', 'product_tag', 'product_brand' ),
+			'ignore'     => array(),
+			'uninstall'  => 0,
 		);
 	}
 
@@ -81,6 +82,25 @@ final class Settings {
 	}
 
 	/**
+	 * Taxonomies the site check can cover: public ones that are edited in the dashboard.
+	 *
+	 * @return array Name => label.
+	 */
+	public static function available_taxonomies() {
+		$taxonomies = array();
+		foreach ( get_taxonomies(
+			array(
+				'public'  => true,
+				'show_ui' => true,
+			),
+			'objects'
+		) as $name => $taxonomy ) {
+			$taxonomies[ $name ] = $taxonomy->labels->name;
+		}
+		return $taxonomies;
+	}
+
+	/**
 	 * Clean the settings before they are saved.
 	 *
 	 * @param mixed $in Submitted settings.
@@ -95,7 +115,9 @@ final class Settings {
 		foreach ( self::RULES as $rule ) {
 			$out['rules'][ $rule ] = empty( $in['rules'][ $rule ] ) ? 0 : 1;
 		}
-		$out['types']  = array_values( array_filter( array_map( 'sanitize_key', array_filter( (array) ( $in['types'] ?? array() ), 'is_string' ) ) ) );
+		foreach ( array( 'types', 'taxonomies' ) as $list ) {
+			$out[ $list ] = array_values( array_filter( array_map( 'sanitize_key', array_filter( (array) ( $in[ $list ] ?? array() ), 'is_string' ) ) ) );
+		}
 		$out['ignore'] = self::phrases( $in['ignore'] ?? array() );
 		return $out;
 	}

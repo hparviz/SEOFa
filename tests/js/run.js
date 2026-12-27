@@ -131,6 +131,15 @@ for ( const [ input, expected ] of require( '../fixtures/writing.json' ).cases )
 const sug = Wr.suggest( 'این کار انجام می شود و تمام' );
 check( sug.length === 1 && sug[ 0 ].rule === 'mi' && sug[ 0 ].before.includes( 'می شود' ) && sug[ 0 ].after.includes( 'می\u200cشود' ), 'suggestion has rule, before and after' );
 check( sug[ 0 ].phrase === 'می شود' && sug[ 0 ].fixed === 'می\u200cشود', 'suggestion has the words it touches' );
+for ( const [ text, sure ] of [
+	[ 'می شود', true ], [ 'مي خوانم', true ], [ 'نمی توانند', true ], [ 'میشود', true ], [ 'می گلدان', false ], [ 'می کندش', false ], [ 'می بازار', false ],
+	[ 'کتاب ها', true ], [ 'كتاب', true ], [ 'حرفه ای', true ], [ 'رفته اند', true ], [ 'گفته ام', false ],
+	[ 'سلام ، خوب', true ], [ 'سلام ،خوب', true ], [ 'سلام،خوب', true ], [ 'تمام شد .بعد', false ], [ 'رفت.آمد', false ],
+	[ '"سلام" گفت', true ], [ 'لوله 2" و 3" خوب', false ],
+] ) {
+	const all = Wr.suggest( text );
+	check( all.length > 0 && all.every( ( s ) => s.sure ) === sure, `${ text }: want ${ sure ? 'sure' : 'a look' }, got ${ JSON.stringify( all.map( ( s ) => [ s.phrase, s.sure ] ) ) }` );
+}
 Wr.configure( { rules: { plural: false }, ignore: [ 'مي شود' ] } );
 check( Wr.fixAll( 'کتاب ها می شود و می رود' ) === 'کتاب ها می شود و می\u200cرود', 'configure: a rule turned off and an ignored phrase' );
 Wr.configure( { ignore: [ 'تیم ها' ] } );
