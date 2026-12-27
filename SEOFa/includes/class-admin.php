@@ -240,6 +240,7 @@ class Admin {
 		$features = array(
 			'analysis' => array( __( 'Persian keyphrases in Rank Math and Yoast SEO', 'seofa' ), __( 'The score counts «ي/ی», ZWNJ, plurals and ezafe as the same keyphrase.', 'seofa' ) ),
 			'writing'  => array( __( 'Persian writing checker in the editors', 'seofa' ), __( 'Shows suggestions in the block editor, the classic editor, Elementor and the edit page of categories and tags.', 'seofa' ) ),
+			'autofix'  => array( __( 'Correct the sure mistakes when a post is saved', 'seofa' ), __( 'In the block editor, the classic editor and Elementor. Only corrections that are right in every sentence, such as «كتاب» and «می شود»; phrases to leave alone stay as they are. Needs the writing checker above.', 'seofa' ) ),
 			'slugs'    => array( __( 'Clean Persian slugs for new posts and categories', 'seofa' ), __( 'Addresses that are already saved never change.', 'seofa' ) ),
 			'search'   => array( __( 'Persian site search', 'seofa' ), __( 'Finds words in every spelling, also WooCommerce products.', 'seofa' ) ),
 			'keyboard' => array( __( 'Searches typed with the wrong keyboard', 'seofa' ), __( 'When a search finds nothing, it is tried in the other keyboard layout: «jvhc,» finds «ترازو». Works with the Persian site search.', 'seofa' ) ),
@@ -288,6 +289,7 @@ class Admin {
 				foreach ( Settings::available_types() as $name => $label ) {
 					$this->checkbox( '[types][]', in_array( $name, $all['types'], true ), $label, '', $name );
 				}
+				$this->checkbox( '[images]', ! empty( $all['images'] ), __( 'Images in the media library', 'seofa' ), __( 'Alternative text, caption and description, and a list of images without an alternative text.', 'seofa' ) );
 				echo '<h3>' . esc_html__( 'Categories and tags', 'seofa' ) . '</h3>';
 				foreach ( Settings::available_taxonomies() as $name => $label ) {
 					$this->checkbox( '[taxonomies][]', in_array( $name, $all['taxonomies'], true ), $label, '', $name );
@@ -449,6 +451,7 @@ class Admin {
 					__( 'Categories and tags: the «Persian writing (SEOfa)» part of the edit page, under the description.', 'seofa' ),
 					__( 'Classic editor and WooCommerce products: the «Persian writing (SEOfa)» box in the side column.', 'seofa' ),
 					__( 'Elementor: the button in the bottom corner of the editor.', 'seofa' ),
+					__( 'If you turn on «Correct the sure mistakes when a post is saved» in the settings, you do not have to click for those.', 'seofa' ),
 					__( 'Save the post afterwards. These corrections are undone with the editor\'s own Undo or the post\'s revisions, not from «Backups and restore».', 'seofa' ),
 				),
 			),

@@ -201,6 +201,47 @@
 		} );
 	}
 
+	// What the user ignored in the panel, also for the corrections on saving.
+	var left = {};
+
+	/** The sure corrections, made when the post is saved if the user turned that on. */
+	function fixOnSave( edits, options ) {
+		if ( options && ( options.isAutosave || options.isPreview ) ) {
+			return edits;
+		}
+		var keys = collect( wp.data.select ).filter( function ( item ) {
+			return item.suggestion.sure && ! left[ item.key ];
+		} ).map( function ( item ) {
+			return item.key;
+		} );
+		if ( ! keys.length ) {
+			return edits;
+		}
+		fix( keys );
+		// The editor has already collected what it saves: collect the corrected texts again.
+		var editor = wp.data.select( 'core/editor' );
+		var content = editor.getEditedPostContent();
+		// As the editor itself does before it saves: otherwise the post still counts as changed afterwards.
+		wp.data.dispatch( 'core/editor' ).editPost( { content: content }, { undoIgnore: true } );
+		var next = Object.assign( {}, edits, { content: content } );
+		[ 'title', 'excerpt' ].forEach( function ( key ) {
+			var now = editor.getEditedPostAttribute( key );
+			if ( typeof now === 'string' && now !== editor.getCurrentPostAttribute( key ) ) {
+				next[ key ] = now;
+			}
+		} );
+		wp.data.dispatch( 'core/notices' ).createInfoNotice(
+			/* translators: %d: number of corrections. */
+			sprintf( __( 'SEOfa made %d sure corrections in the Persian writing.', 'seofa' ), keys.length ),
+			{ type: 'snackbar', id: 'seofa-writing-saved' }
+		);
+		return next;
+	}
+
+	if ( window.seofaWritingConfig && window.seofaWritingConfig.auto && wp.hooks ) {
+		wp.hooks.addFilter( 'editor.preSavePost', 'seofa/writing', fixOnSave );
+	}
+
 	function Item( props ) {
 		var s = props.item.suggestion;
 		return el(
@@ -281,6 +322,7 @@
 							onIgnore: function () {
 								var next = Object.assign( {}, ignored );
 								next[ item.key ] = true;
+								left[ item.key ] = true;
 								setIgnored( next );
 							},
 						} );

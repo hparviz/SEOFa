@@ -18,6 +18,7 @@ $check         = static function ( $name, $expected, $got ) use ( &$seofa_result
 require __DIR__ . '/search.php';
 require __DIR__ . '/site.php';
 require __DIR__ . '/terms.php';
+require __DIR__ . '/images.php';
 require __DIR__ . '/slugs.php'; // Last: it re-registers the slug filter.
 
 $seofa_failed = array_filter(

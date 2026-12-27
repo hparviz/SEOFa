@@ -31,6 +31,12 @@ final class Search {
 	 */
 	private static $converted = false;
 
+	/** Where the answer of can_match() is kept, with the version of the database. */
+	const REGEXP_OPTION = 'seofa_search_regexp';
+
+	/** On MySQL, texts of this many bytes or more are compared without a regular expression: it limits the time of one. */
+	const MAX_REGEXP = 50000;
+
 	/**
 	 * Hooks.
 	 */
@@ -106,7 +112,7 @@ final class Search {
 		$all = str_replace( Normalizer::ZWNJ, '', Normalizer::normalize( $all ) );
 		foreach ( (array) preg_split( '/[\s,]+/u', $text, -1, PREG_SPLIT_NO_EMPTY ) as $word ) {
 			$stem = Normalizer::search_stem( Normalizer::search_key( $word ) );
-			if ( ! preg_match( '/(?<![\p{L}\p{N}])' . preg_quote( $stem, '/' ) . '/iu', $all ) ) {
+			if ( ! preg_match( '/(?<![\p{L}\p{N}])' . Normalizer::search_pattern( $stem ) . '/iu', $all ) ) {
 				return false;
 			}
 		}
@@ -281,7 +287,54 @@ final class Search {
 	private function like( $column, $needle, $normalized, $n, $op = 'LIKE' ) {
 		global $wpdb;
 		$column = "{$wpdb->posts}.{$column}";
-		return ( $normalized ? $this->sql_normalized( $column ) : $column ) . ' ' . $op . ' ' . $wpdb->prepare( '%s', $n . $wpdb->esc_like( $needle ) . $n );
+		$like   = ( $normalized ? $this->sql_normalized( $column ) : $column ) . ' ' . $op . ' ' . $wpdb->prepare( '%s', $n . $wpdb->esc_like( $needle ) . $n );
+		if ( ! $normalized || ! self::can_match() ) {
+			return $like;
+		}
+		// Many times faster than the replacements.
+		$pattern = Normalizer::search_pattern( $needle );
+		$regexp  = $column . ' REGEXP ' . $wpdb->prepare( '%s', $n ? $pattern : '^' . $pattern . '$' );
+		if ( 'LIKE' !== $op ) {
+			$regexp = 'NOT (' . $regexp . ')';
+		}
+		if ( false !== stripos( $wpdb->db_server_info(), 'mariadb' ) ) {
+			return $regexp; // Has no such limit, and its REPLACE() takes seconds on a very long text.
+		}
+		return 'CASE WHEN LENGTH(' . $column . ') < ' . self::MAX_REGEXP . ' THEN ' . $regexp . ' ELSE ' . $like . ' END';
+	}
+
+	/**
+	 * Whether the database understands the regular expressions of Normalizer::search_pattern(). MySQL before
+	 * version 8 compares bytes, not letters. Tried once for each version of the database.
+	 *
+	 * @return bool
+	 */
+	public static function can_match() {
+		global $wpdb;
+		static $can = null;
+		if ( null === $can ) {
+			$server = md5( $wpdb->db_server_info() . $wpdb->posts );
+			$stored = get_option( self::REGEXP_OPTION );
+			if ( ! is_array( $stored ) || ( $stored['server'] ?? '' ) !== $server ) {
+				$pattern = Normalizer::search_pattern( 'کتابها12' );
+				$quiet   = $wpdb->suppress_errors();
+				// The last part finds out whether the column can be compared with Persian text at all.
+				$result = $wpdb->get_var( $wpdb->prepare( 'SELECT CASE WHEN %s REGEXP %s AND NOT (%s REGEXP %s) AND (SELECT COUNT(*) FROM (SELECT post_title FROM %i LIMIT 1) t WHERE post_title REGEXP %s) >= 0 THEN 1 ELSE 0 END', "x كتاب\u{200C}ها ۱٢ y", $pattern, "كتب\u{200C}ها ۱٢", $pattern, $wpdb->posts, $pattern ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- asks the database what it can do.
+				$wpdb->suppress_errors( $quiet );
+				$stored = array(
+					'server' => $server,
+					'can'    => 1 === (int) $result ? 1 : 0,
+				);
+				update_option( self::REGEXP_OPTION, $stored );
+			}
+			$can = (bool) $stored['can'];
+		}
+		/**
+		 * Whether the Persian search uses regular expressions. Default: when the database supports them.
+		 *
+		 * @param bool $can Use them.
+		 */
+		return (bool) apply_filters( 'seofa_search_regexp', $can );
 	}
 
 	/**

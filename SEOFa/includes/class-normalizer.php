@@ -90,6 +90,46 @@ final class Normalizer {
 	}
 
 	/**
+	 * Letters a search also finds in another form. Only in this direction: «آشپزخانه» is often typed
+	 * without the madda, but a search for «آب» must not find «کتاب».
+	 *
+	 * @var array<string,string>
+	 */
+	const SEARCH_CLASSES = array(
+		'ی' => '[یيىئ]',
+		'ک' => '[کك]',
+		'ا' => '[اآأإ]',
+		'و' => '[وؤ]',
+		'ه' => '[هةۀ]',
+	);
+
+	/** The digits 0 to 9 in Persian and Arabic. */
+	const DIGITS = array( array( '۰', '٠' ), array( '۱', '١' ), array( '۲', '٢' ), array( '۳', '٣' ), array( '۴', '٤' ), array( '۵', '٥' ), array( '۶', '٦' ), array( '۷', '٧' ), array( '۸', '٨' ), array( '۹', '٩' ) );
+
+	/**
+	 * Regular expression that finds a search key in a text that is not normalized: the letters of the key,
+	 * each in all its forms, with ZWNJ, spaces, diacritics or tatweel between them. Understood by MySQL 8,
+	 * MariaDB and PHP.
+	 *
+	 * @param string $key Term already passed through search_key().
+	 * @return string
+	 */
+	public static function search_pattern( $key ) {
+		$classes = self::SEARCH_CLASSES;
+		foreach ( self::DIGITS as $digit => $forms ) {
+			$class = '[' . $digit . implode( '', $forms ) . ']';
+			foreach ( array_merge( array( (string) $digit ), $forms ) as $form ) {
+				$classes[ $form ] = $class;
+			}
+		}
+		$letters = array();
+		foreach ( (array) preg_split( '//u', $key, -1, PREG_SPLIT_NO_EMPTY ) as $letter ) {
+			$letters[] = $classes[ $letter ] ?? preg_replace( '/[\\\\.+*?\[\]^$(){}|\/#-]/', '\\\\$0', $letter );
+		}
+		return implode( "[\u{00A0}\u{200C} \u{064B}-\u{0652}\u{0670}\u{0640}]*", $letters );
+	}
+
+	/**
 	 * Form of a search term that is compared with the normalized columns: Persian letters,
 	 * no diacritics, and no ZWNJ or space, so «لپ‌تاپ», «لپ تاپ» and «لپتاپ» are one word.
 	 *

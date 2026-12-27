@@ -4,7 +4,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.8.0
+Stable tag: 0.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,7 +44,9 @@ The search box of your site, the WooCommerce product search and the admin post l
 * «کتاب» and «كتاب», «دیجیتال» and «ديجيتال»,
 * «لپ‌تاپ», «لپ تاپ» and «لپتاپ»,
 * «ترازوهای» and «ترازوی» also find «ترازو»,
-* «مثلا» finds «مثلاً».
+* «مثلا» finds «مثلاً»,
+* «اشپزخانه» finds «آشپزخانه»,
+* «۱۴۳» finds «143».
 
 Searches in English or other languages are not touched. No index table is created: the comparison is done in the database query itself.
 
@@ -71,6 +73,8 @@ It is in the Post sidebar of the block editor, in a box in the sidebar of the cl
 
 Nothing is changed until you click "Fix" on a suggestion or "Fix all". Code blocks, spreadsheet formulas, shortcodes, links and HTML are never touched, and fixes in the content can be undone with the editor's Undo. The SEO title and meta description are not part of the editor's Undo history: check them before you save.
 
+**Correct on saving:** in the settings you can let SEOfa make the sure corrections by itself when you save a post in the block editor, the classic editor or Elementor. This is off until you turn it on, and never happens on an autosave.
+
 = Check and fix the whole site =
 
 SEOfa > Check and fix the site looks for these mistakes in all posts, pages, products, categories and tags at once: titles and names, texts, short descriptions, SEO titles, meta descriptions and Elementor widgets. You see every correction first and can click "Ignore" for a phrase that is right on your site.
@@ -80,6 +84,8 @@ The corrections are in two groups. "Sure" ones are right whatever the sentence m
 Before a text is corrected the old one is stored. Under "Backups and restore" you can put back a whole run, one post or one category; a post that was edited after the correction is not overwritten unless you ask for it.
 
 The check also lists published pages without a focus keyphrase, without a meta description, or with the same keyphrase as another page.
+
+**Images:** alternative texts, captions and descriptions of the media library are checked too, and images without an alternative text are listed with a field to write one.
 
 = Privacy =
 
@@ -137,7 +143,7 @@ After a few days open SEOfa > Site searches. When visitors use another name for 
 
 = Does SEOfa change my content? =
 
-Not on its own. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all". In an editor nothing is saved until you save the post. On the "Check and fix the site" page the corrections are saved at once, after the old text is stored as a backup.
+Not on its own, unless you turn on «Correct the sure mistakes when a post is saved» in the settings. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all". In an editor nothing is saved until you save the post. On the "Check and fix the site" page the corrections are saved at once, after the old text is stored as a backup.
 
 = Can I undo a correction? =
 
@@ -153,7 +159,7 @@ Yes, under SEOfa > Settings, where you can also turn off single writing rules. O
 
 = Does the search slow down my site? =
 
-WordPress search already reads every post with `LIKE '%…%'`. SEOfa adds text replacements to that same query, and only when the search contains Persian or Arabic letters or one of your synonyms. In our test with 3000 long posts on MariaDB, a search for two words took about half a second instead of a tenth, and up to one second with synonyms. On very large stores a dedicated search plugin (with an index) is still the better choice.
+WordPress search already reads every post with `LIKE '%…%'`. SEOfa compares with a pattern in that same query, and only when the search contains Persian or Arabic letters or one of your synonyms. In our test with 3000 long posts on MySQL 8 and MariaDB 11, a search took 0.05 to 0.2 seconds, and up to 0.3 seconds with synonyms. MySQL 5.7 does not understand these patterns; there SEOfa uses a slower way. On very large stores a dedicated search plugin (with an index) is still the better choice.
 
 = Why are some searches not in the report? =
 
@@ -164,6 +170,12 @@ The report counts searches that open the results page. Results that a theme show
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
 == Changelog ==
+
+= 0.9.0 =
+* Faster: the Persian site search is 2 to 15 times faster on MySQL 8 and MariaDB, and a very long post no longer slows it down.
+* New: the search also finds «آشپزخانه» for «اشپزخانه», and «143» for «۱۴۳».
+* New: optional correction of the sure mistakes when a post is saved, in the block editor, the classic editor and Elementor.
+* New: images. The site check corrects alternative texts, captions and descriptions, and lists images without an alternative text so you can write one.
 
 = 0.8.0 =
 * New: report of site searches. See what visitors look for and which searches find nothing, without storing anything about the visitor.

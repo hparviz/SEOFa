@@ -21,6 +21,9 @@ class Rest {
 	/** Most posts in one request. */
 	const BATCH = 10;
 
+	/** Images without an alternative text that are shown at once. */
+	const IMAGES = 30;
+
 	/** Seconds after which a request leaves the rest of its posts for the next one. */
 	const TIME = 12;
 
@@ -121,6 +124,20 @@ class Rest {
 				'run'   => $run,
 				'posts' => $posts,
 			),
+			'images'     => array(),
+			'alt'        => array(
+				'id'   => array(
+					'type'     => 'integer',
+					'minimum'  => 1,
+					'required' => true,
+				),
+				'text' => array(
+					'type'      => 'string',
+					'required'  => true,
+					'minLength' => 1,
+					'maxLength' => 500,
+				),
+			),
 			'ignore'     => array(
 				'phrase' => $phrase,
 				'add'    => $flag,
@@ -204,6 +221,25 @@ class Rest {
 			'run'     => $run,
 			'results' => (object) $results,
 		);
+	}
+
+	/**
+	 * Images without an alternative text.
+	 *
+	 * @return array
+	 */
+	public function images() {
+		return Site_Content::images_without_alt( self::IMAGES );
+	}
+
+	/**
+	 * Write the alternative text of an image that has none.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function alt( $request ) {
+		return array( 'result' => Site_Content::add_alt( $request['id'], $request['text'] ) );
 	}
 
 	/**

@@ -27,6 +27,9 @@ final class Site_Content {
 	/** Where Elementor keeps a page. */
 	const ELEMENTOR = '_elementor_data';
 
+	/** Where WordPress keeps the alternative text of an image. */
+	const ALT = '_wp_attachment_image_alt';
+
 	/**
 	 * SEO fields of the active SEO plugins: [ focus keyphrase, SEO title, meta description, noindex ].
 	 *
@@ -54,6 +57,95 @@ final class Site_Content {
 	}
 
 	/**
+	 * Whether a post is checked: its type is chosen, or it is an image and images are.
+	 *
+	 * @param \WP_Post|null $post Post.
+	 * @return bool
+	 */
+	private static function is_checked( $post ) {
+		if ( ! $post ) {
+			return false;
+		}
+		return 'attachment' === $post->post_type ? Settings::is_on( 'images' ) && wp_attachment_is_image( $post ) : in_array( $post->post_type, self::types(), true );
+	}
+
+	/**
+	 * IDs of the images in the media library that have an alternative text, a caption or a description.
+	 *
+	 * @return int[]
+	 */
+	private static function image_ids() {
+		global $wpdb;
+		if ( ! Settings::is_on( 'images' ) ) {
+			return array();
+		}
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT p.ID FROM %i p LEFT JOIN %i m ON m.post_id = p.ID AND m.meta_key = %s WHERE p.post_type = 'attachment' AND p.post_mime_type LIKE %s AND ( p.post_excerpt <> '' OR p.post_content <> '' OR m.meta_value <> '' ) ORDER BY p.ID", $wpdb->posts, $wpdb->postmeta, self::ALT, 'image/%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the check reads the texts as they are now.
+		return array_map( 'intval', $ids );
+	}
+
+	/**
+	 * Images without an alternative text: those that belong to a page or product first.
+	 *
+	 * @param int $limit Most images in the list.
+	 * @return array total and items.
+	 */
+	public static function images_without_alt( $limit ) {
+		global $wpdb;
+		$list = array(
+			'total' => 0,
+			'items' => array(),
+		);
+		if ( ! Settings::is_on( 'images' ) ) {
+			return $list;
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- the check reads the images as they are now.
+		$list['total'] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i p WHERE p.post_type = 'attachment' AND p.post_mime_type LIKE %s AND NOT EXISTS ( SELECT 1 FROM %i m WHERE m.post_id = p.ID AND m.meta_key = %s AND m.meta_value <> '' )", $wpdb->posts, 'image/%', $wpdb->postmeta, self::ALT ) );
+		$ids           = $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM %i p LEFT JOIN %i parent ON parent.ID = p.post_parent AND parent.post_status = 'publish' WHERE p.post_type = 'attachment' AND p.post_mime_type LIKE %s AND NOT EXISTS ( SELECT 1 FROM %i m WHERE m.post_id = p.ID AND m.meta_key = %s AND m.meta_value <> '' ) ORDER BY CASE WHEN parent.ID IS NULL THEN 1 ELSE 0 END, p.ID DESC LIMIT %d", $wpdb->posts, $wpdb->posts, 'image/%', $wpdb->postmeta, self::ALT, $limit ) );
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			$post            = get_post( (int) $id );
+			$parent          = $post->post_parent ? get_post( $post->post_parent ) : null;
+			$list['items'][] = array(
+				'id'    => $post->ID,
+				'name'  => wp_basename( (string) get_attached_file( $post->ID ) ),
+				'thumb' => (string) wp_get_attachment_image_url( $post->ID, 'thumbnail' ),
+				'page'  => $parent ? self::title( $parent ) : '',
+				'edit'  => (string) get_edit_post_link( $post->ID, 'raw' ),
+			);
+		}
+		return $list;
+	}
+
+	/**
+	 * Write the alternative text of an image that has none.
+	 *
+	 * @param int    $id  Attachment ID.
+	 * @param string $alt Alternative text.
+	 * @return string done | denied | changed | failed
+	 */
+	public static function add_alt( $id, $alt ) {
+		$post = get_post( $id );
+		if ( ! $post || 'attachment' !== $post->post_type || ! self::is_checked( $post ) || ! current_user_can( 'edit_post', $id ) ) {
+			return 'denied';
+		}
+		if ( '' !== (string) get_post_meta( $id, self::ALT, true ) ) {
+			return 'changed'; // Someone wrote one in the meantime.
+		}
+		$alt = sanitize_text_field( $alt );
+		return '' !== $alt && update_post_meta( $id, self::ALT, wp_slash( $alt ) ) ? 'done' : 'failed';
+	}
+
+	/**
+	 * Title of a post, as text.
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return string
+	 */
+	private static function title( $post ) {
+		return '' !== $post->post_title ? wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES ) : '#' . $post->ID;
+	}
+
+	/**
 	 * IDs of all posts that are checked, in order.
 	 *
 	 * @return int[]
@@ -61,9 +153,9 @@ final class Site_Content {
 	public static function ids() {
 		$types = self::types();
 		if ( ! $types ) {
-			return array();
+			return self::image_ids();
 		}
-		return array_map(
+		$ids = array_map(
 			'intval',
 			get_posts(
 				array(
@@ -76,6 +168,7 @@ final class Site_Content {
 				)
 			)
 		);
+		return array_merge( $ids, self::image_ids() );
 	}
 
 	/**
@@ -86,7 +179,7 @@ final class Site_Content {
 	 */
 	public static function item( $id ) {
 		$post = get_post( $id );
-		if ( ! $post || ! in_array( $post->post_type, self::types(), true ) || ! current_user_can( 'edit_post', $post->ID ) ) {
+		if ( ! self::is_checked( $post ) || ! current_user_can( 'edit_post', $post->ID ) ) {
 			return null;
 		}
 		$elementor = self::is_elementor( $post->ID );
@@ -94,8 +187,8 @@ final class Site_Content {
 		$edit      = (string) get_edit_post_link( $post->ID, 'raw' );
 		return array(
 			'id'     => $post->ID,
-			'title'  => '' !== $post->post_title ? wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES ) : '#' . $post->ID,
-			'type'   => $type ? $type->labels->singular_name : $post->post_type,
+			'title'  => self::title( $post ),
+			'type'   => 'attachment' === $post->post_type ? __( 'Image', 'seofa' ) : ( $type ? $type->labels->singular_name : $post->post_type ),
 			'status' => $post->post_status,
 			'edit'   => $elementor ? add_query_arg( 'action', 'elementor', $edit ) : $edit,
 			'empty'  => ! $elementor && '' === trim( wp_strip_all_tags( $post->post_content ) ) && false === strpos( $post->post_content, '<img' ),
@@ -174,6 +267,15 @@ final class Site_Content {
 	 * @return array Store key => text. A key is a column (post_title) or «meta:» and a meta key.
 	 */
 	public static function stores( $post ) {
+		if ( 'attachment' === $post->post_type ) {
+			// The title of an image is mostly its file name, and visitors do not see it.
+			$alt = get_post_meta( $post->ID, self::ALT, true );
+			return array(
+				'post_content'      => (string) $post->post_content,
+				'post_excerpt'      => (string) $post->post_excerpt,
+				'meta:' . self::ALT => is_string( $alt ) ? $alt : '',
+			);
+		}
 		$out = array(
 			'post_title'   => (string) $post->post_title,
 			'post_content' => (string) $post->post_content,
@@ -293,7 +395,7 @@ final class Site_Content {
 	 */
 	public static function fix( $id, $fields, $run, $count ) {
 		$post = get_post( $id );
-		if ( ! $post || ! in_array( $post->post_type, self::types(), true ) || ! current_user_can( 'edit_post', $post->ID ) ) {
+		if ( ! self::is_checked( $post ) || ! current_user_can( 'edit_post', $post->ID ) ) {
 			return 'denied';
 		}
 		if ( function_exists( 'wp_check_post_lock' ) && wp_check_post_lock( $post->ID ) ) {
@@ -419,6 +521,7 @@ final class Site_Content {
 			return $data;
 		};
 		add_filter( 'wp_insert_post_data', $exact, PHP_INT_MAX, 2 );
+		add_filter( 'wp_insert_attachment_data', $exact, PHP_INT_MAX, 2 );
 		$result = wp_update_post(
 			wp_slash(
 				array_merge(
@@ -432,6 +535,7 @@ final class Site_Content {
 			true
 		);
 		remove_filter( 'wp_insert_post_data', $exact, PHP_INT_MAX );
+		remove_filter( 'wp_insert_attachment_data', $exact, PHP_INT_MAX );
 		return ! is_wp_error( $result ) && $result;
 	}
 

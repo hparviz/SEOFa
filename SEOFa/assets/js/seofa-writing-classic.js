@@ -260,5 +260,20 @@
 		}
 	} );
 
+	if ( window.seofaWritingConfig && window.seofaWritingConfig.auto ) {
+		// Before the handlers of the page, which read the texts.
+		document.addEventListener( 'submit', function ( e ) {
+			if ( e.target && [ 'post', 'edittag' ].indexOf( e.target.id ) !== -1 ) {
+				fix(
+					collect().filter( function ( item ) {
+						return item.suggestion.sure;
+					} ).map( function ( item ) {
+						return item.key;
+					} )
+				);
+			}
+		}, true );
+	}
+
 	render();
 } )( window.SEOfaWriting );

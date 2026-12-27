@@ -206,6 +206,20 @@
 	setInterval( render, 3000 );
 	window.addEventListener( 'load', function () {
 		if ( window.$e && $e.commands && typeof $e.commands.on === 'function' ) {
+			if ( window.seofaWritingConfig && window.seofaWritingConfig.auto ) {
+				$e.commands.on( 'run:before', function ( component, command ) {
+					// Not «document/save/auto», which runs while the user is typing.
+					if ( [ 'document/save/default', 'document/save/update', 'document/save/publish', 'document/save/draft' ].indexOf( command ) !== -1 && ready() ) {
+						fix(
+							collect().filter( function ( item ) {
+								return item.suggestion.sure;
+							} ).map( function ( item ) {
+								return item.key;
+							} )
+						);
+					}
+				} );
+			}
 			$e.commands.on( 'run:after', function () {
 				setTimeout( render, 50 );
 			} );
