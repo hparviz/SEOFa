@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+html{width:772px;height:250px;overflow:hidden}
+body{width:772px;height:250px;display:flex;align-items:center;justify-content:space-between;padding:0 42px;color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;background:radial-gradient(circle at 0 0,#6d6af0 0,transparent 38%),linear-gradient(120deg,#4f46e5,#7c3aed 55%,#db2777)}
+.brand{display:flex;align-items:center;gap:15px}
+.logo{width:54px;height:54px;border-radius:13px;background:rgba(255,255,255,.2)}
+h1{font-size:47px;line-height:1.15;letter-spacing:-1px}
+.text p{margin-top:13px;font-size:17.5px;line-height:1.35;font-weight:500}
+.cards{width:348px;display:grid;gap:10px}
+.card{border-radius:12px;padding:10px 16px 11px}
+.card small{display:block;font-size:11.5px;font-weight:700;margin-bottom:3px}
+.card p{direction:rtl;font:700 22px/1.45 Tahoma;text-align:right}
+.before{background:rgba(40,12,80,.55)}
+.before b{color:#ffb4c8}
+.after{background:#fff;color:#2e1f7a}
+.after small{color:#04724d}
+.after b{color:#c01a62}
+[dir=rtl] body{font-family:Tahoma,sans-serif}
+i{display:inline-block;width:.09em}
+[dir=rtl] h1{letter-spacing:0;font-size:46px}
+[dir=rtl] .text p{font-size:17px;line-height:1.65;margin-top:8px}
+[dir=rtl] .card small{font-size:12px}
+</style>
+<body>
+<div class="text"><div class="brand"><svg class="logo" viewBox="0 0 256 256"><g transform="translate(128 128) scale(.8) translate(-126 -124)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><circle cx="114" cy="112" r="78" stroke-width="17"/><path d="M174 172 216 214" stroke-width="25"/><path d="M147 84C134 72 113 78 113 93C113 110 145 104 145 124C145 146 86 152 77 129C74 121 76 113 80 106" stroke-width="16"/></g></svg><h1 data-fa="سئوفا">SEOfa</h1></div>
+<p data-fa="فارسی درست برای رنک‌مث و یوست،&lt;br&gt;نامک، جستجو و نگارش کل سایت">Persian for Rank Math and Yoast SEO,<br>slugs, site search and writing.</p></div>
+<div class="cards">
+<div class="card before"><small data-fa="قبل: «ي» و «ك» عربی، بدون نیم‌فاصله">Before: Arabic letters, missing half-spaces</small><p><b>ك</b>تاب ها<b>ي</b> خوب را م<b>ي</b> خوانم</p></div>
+<div class="card after"><small data-fa="بعد: فارسی درست">After: correct Persian</small><p><b>ک</b>تاب‌ها<b>ی</b> خوب را م<b>ی‌</b>خوانم</p></div>
+</div>
+<script>
+if(location.hash==='#fa'){document.documentElement.dir='rtl';document.documentElement.lang='fa';document.querySelectorAll('[data-fa]').forEach(function(e){e.innerHTML=e.dataset.fa})}
+// A little room at every half-space, so that it can be seen at this size.
+document.querySelectorAll('p,small').forEach(function(e){e.innerHTML=e.innerHTML.replace(/\u200c/g,'\u200c<i></i>')})
+</script>
