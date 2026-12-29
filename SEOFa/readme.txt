@@ -1,5 +1,6 @@
 === SEOfa ===
 Contributors: hparviz
+Donate link: https://hparviz.ir
 Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
@@ -23,7 +24,21 @@ In our tests a single Arabic «ي» dropped the Rank Math score of a well-optimi
 
 The WordPress site search (and the WooCommerce product search) has the same problem: a visitor who types «کتاب» does not find a product written «كتاب», and «لپتاپ» does not find «لپ‌تاپ».
 
-SEOfa runs next to Rank Math or Yoast SEO (it does not replace them) and fixes this:
+SEOfa runs next to Rank Math or Yoast SEO (it does not replace them) and fixes this.
+
+Author: Hamid Parviz - [hparviz.ir](https://hparviz.ir) - [Telegram](https://t.me/hparvizir)
+Source code: [github.com/hparviz/SEOFa](https://github.com/hparviz/SEOFa)
+
+= Features =
+
+* The score of Rank Math and Yoast SEO counts every Persian spelling of the focus keyphrase.
+* Clean Persian slugs for new posts, products, categories and tags.
+* A site search, also for WooCommerce products, that finds every spelling, understands searches typed with the wrong keyboard, and knows your synonyms.
+* A report of what visitors search for and what they do not find.
+* A Persian writing checker in the block editor, the classic editor and Elementor.
+* One check for the whole site, with corrections you see first and a backup you can restore.
+* A list of pages without a keyphrase or meta description, and of images without an alternative text.
+* English and Persian interface.
 
 = Persian keyphrase matching =
 
@@ -100,8 +115,6 @@ The report of site searches is in the table `seofa_searches` of your own databas
 * Site search: WordPress search and WooCommerce product search (any theme that uses the standard search).
 * MySQL, MariaDB and SQLite.
 
-Development happens on [GitHub](https://github.com/hparviz/SEOFa).
-
 == Installation ==
 
 1. In your WordPress admin, go to Plugins > Add New Plugin, search for "SEOfa" and click Install Now. Or upload the `seofa.zip` file under Plugins > Add New Plugin > Upload Plugin.
@@ -169,6 +182,16 @@ The report counts searches that open the results page. Results that a theme show
 
 Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa cannot reach yet. This is a known limitation.
 
+== Screenshots ==
+
+1. The site check: every correction is shown first, the sure ones apart from those that need a look.
+2. Rank Math finds the keyphrase «ترازو دیجیتال» in a text that says «ترازوي ديجيتال».
+3. The Persian writing checker in the block editor.
+4. What visitors search for, and which searches found nothing (example data).
+5. Backups: put back a whole run or one post.
+6. Images without an alternative text, with a field to write one.
+7. Settings: turn off what you do not need.
+
 == Changelog ==
 
 = 0.9.0 =
@@ -202,50 +225,4 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 * Fix: «تیرآهن هاش» (H beam) is no longer changed to «تیرآهن‌هاش».
 * Arabic letters and missing zero-width non-joiners in the same word are now corrected in one go.
 
-= 0.5.4 =
-* Fix: with a Persian URL, Rank Math could say that the focus keyphrase is not in the URL when it was there, for keyphrases with «برای» or «ها».
-* Fix: in Elementor, the writing checker no longer offers to change the quotation marks in form style settings (WPForms), which would have broken them.
-* Fix: «ویژه ای سی یو» (ICU) and similar abbreviations no longer get a wrong suggestion.
-* The writing checker knows more adjectives before «تر», such as «مقاوم تر» and «بادوام تر».
-
-= 0.5.3 =
-* New: Persian, Arabic and Latin digits count as the same number in the focus keyphrase («عرض 143» and «عرض ۱۴۳»).
-* New: in the block editor and the classic editor, the writing checker also reads the excerpt or product short description, and the SEO title and meta description of Rank Math and Yoast SEO.
-* Fix: in the classic editor, the checker could say the text looks fine while the visual editor was still loading.
-
-= 0.5.2 =
-* New: the writing checker finds «کرده ایم», «شده اند», «گفته ام», and more forms of «میخواهم» and «لوکس تر».
-* New: in the block editor it also reads tables and Rank Math's FAQ and HowTo blocks.
-* Fix: a space on the wrong side of a dot or comma («شهدا .ابتدای») is corrected in one step.
-* Fix: fewer wrong suggestions: the month «می», «هات ۱۰۰», abbreviations such as «ای.وی.», addresses such as «دیجی‌کالا.کام», Arabic names and quotes inside «…».
-
-= 0.5.1 =
-* Fix: when a post has several focus keyphrases that are variants of each other (such as «حسابداری شرکتی» and «حسابداری شرکت»), the Rank Math score of the first one no longer drops.
-* Fix: the writing checker in the block editor now also reads the Classic block, so posts written before the block editor are checked in full.
-* Fix: spreadsheet formulas and abbreviations such as «ق.م.م» are left alone.
-* New: the writing checker finds «میشود», «می‌ شود», «هزینه‌ ها», «حرفه ای» and «دقیق تر».
-
-= 0.5.0 =
-* New: Persian translation of the whole interface (writing checker in the block editor, classic editor and Elementor, and the Plugins screen).
-* New: GitHub, Telegram channel and guide links under the plugin on the Plugins screen.
-* New (GitHub download only): updates from GitHub releases appear in Dashboard > Updates. The WordPress.org version is updated by WordPress.org.
-
-= 0.4.1 =
-* Fix: in the classic editor, Undo after a writing fix now takes back only that fix. Before, when the text had been pasted or set by a script, Undo could empty the editor.
-
-= 0.4.0 =
-* New: keyphrase matching and the writing checker now also work in the classic editor and in Elementor.
-* The writing checker never touches shortcodes.
-
-= 0.3.0 =
-* New: Persian writing checker in the block editor: zero-width non-joiner after «می» and before «ها», Arabic letters, punctuation spacing and Persian quotation marks. Suggestions only; nothing changes until you click Fix.
-
-= 0.2.1 =
-* Code hardening: every value in the search query goes through $wpdb->prepare(), and typed slugs are sanitized before use.
-* Readme: installation and how-to-use sections.
-
-= 0.2.0 =
-* New: Persian site search. Arabic/Persian letters, ZWNJ, space or joined words, plurals, ezafe and diacritics all find the same posts and products.
-
-= 0.1.0 =
-* First release: Persian keyphrase matching for Rank Math and Yoast SEO in the block editor, and Persian-friendly slugs for new posts.
+The changes of older versions are on [GitHub](https://github.com/hparviz/SEOFa/releases).

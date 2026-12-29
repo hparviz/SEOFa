@@ -446,7 +446,7 @@
 				rules.appendChild( el( 'label', {}, el( 'input', { type: 'checkbox', checked: chosen[ rule ], onchange: function () {
 					chosen[ rule ] = this.checked;
 					drawWriting( node );
-				} } ), ' ' + RULES[ rule ] + ' (' + number( totals[ rule ] ) + ')' ) );
+				} } ), ' ', el( 'bdi', {}, RULES[ rule ] ), ' (' + number( totals[ rule ] ) + ')' ) );
 			}
 		} );
 
