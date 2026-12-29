@@ -13,6 +13,9 @@
 			"%1$s in %2$s items": [
 				"%1$s بار در %2$s مورد"
 			],
+			"%1$s links were added in %2$s pages": [
+				"%1$s لینک در %2$s صفحه اضافه شد"
+			],
 			"%1$s of %2$s": [
 				"%1$s از %2$s"
 			],
@@ -21,6 +24,18 @@
 			],
 			"%s restored": [
 				"%s مورد بازگردانی شده"
+			],
+			"A visitor who has read one of these has nowhere to go next. Add a link to a related page where it fits.": [
+				"کسی که یکی از این‌ها را خوانده راهی به صفحه‌ی بعدی ندارد. هر جا مناسب است به یک صفحه‌ی مرتبط لینک بدهید."
+			],
+			"Add %s links to your pages? The old texts are stored first, and you can restore them.": [
+				"%s لینک به صفحه‌های شما اضافه شود؟ اول از متن‌های قبلی پشتیبان گرفته می‌شود و می‌توانید برشان گردانید."
+			],
+			"Add the chosen links (%s)": [
+				"افزودن لینک‌های انتخاب‌شده (%s)"
+			],
+			"Adding the links… Keep this page open.": [
+				"در حال افزودن لینک‌ها… این صفحه را باز نگه دارید."
 			],
 			"Already restored": [
 				"قبلاً بازگردانی شده"
@@ -48,6 +63,9 @@
 			],
 			"Checking…": [
 				"در حال بررسی…"
+			],
+			"Choose the sentences where a link helps the reader. Pages with the fewest links come first, and only a few links are suggested on each page.": [
+				"جمله‌هایی را انتخاب کنید که لینک در آن‌ها به خواننده کمک می‌کند. صفحه‌هایی که کمترین لینک را گرفته‌اند اول می‌آیند و برای هر صفحه فقط چند لینک پیشنهاد می‌شود."
 			],
 			"Correct these:": [
 				"این‌ها را اصلاح کن:"
@@ -79,11 +97,14 @@
 			"Draft": [
 				"پیش‌نویس"
 			],
-			"Each time you correct texts from the site check, the old ones are stored here.": [
-				"هر بار که از بررسی سایت متنی را اصلاح می‌کنید، متن قبلی اینجا ذخیره می‌شود."
+			"Each time you correct texts from the site check or add internal links, the old texts are stored here.": [
+				"هر بار که از بررسی سایت متنی را اصلاح کنید یا لینک داخلی اضافه کنید، متن‌های قبلی اینجا نگه داشته می‌شوند."
 			],
 			"Edited after the correction": [
 				"بعد از اصلاح ویرایش شده است"
+			],
+			"Find places for links": [
+				"پیدا کردن جای لینک"
 			],
 			"Finds Persian writing mistakes and missing SEO fields in all posts, pages, products, categories and tags. The check changes nothing.": [
 				"اشکال‌های نگارشی فارسی و فیلدهای خالی سئو را در همه‌ی نوشته‌ها، برگه‌ها، محصولات، دسته‌ها و برچسب‌ها پیدا می‌کند. بررسی چیزی را تغییر نمی‌دهد."
@@ -115,11 +136,26 @@
 			"Images without an alternative text (%s)": [
 				"تصاویر بدون متن جایگزین (%s)"
 			],
+			"In:": [
+				"در:"
+			],
+			"Internal links": [
+				"لینک‌های داخلی"
+			],
 			"It no longer exists": [
 				"دیگر وجود ندارد"
 			],
 			"It was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first.": [
 				"بعد از اصلاح ویرایش شده است. باز هم متن قبلی برگردد؟ متن فعلی اول به‌عنوان پشتیبان جدید ذخیره می‌شود."
+			],
+			"Link to": [
+				"لینک به"
+			],
+			"Link «%1$s» to «%2$s»": [
+				"لینک «%1$s» به «%2$s»"
+			],
+			"Links between your own pages help visitors and Google find them. SEOfa finds sentences that mention another page of your site, and pages that no text links to. This step changes nothing.": [
+				"لینک بین صفحه‌های خودتان کمک می‌کند بازدیدکننده و گوگل آن‌ها را پیدا کنند. سئوفا جمله‌هایی را پیدا می‌کند که به صفحه‌ی دیگری از سایت شما اشاره دارند، و صفحه‌هایی را که هیچ متنی به آن‌ها لینک نداده است. در این مرحله چیزی تغییر نمی‌کند."
 			],
 			"List": [
 				"فهرست"
@@ -142,6 +178,12 @@
 			"No meta description of its own (%s)": [
 				"بدون توضیحات متای اختصاصی (%s)"
 			],
+			"No places for new links were found. SEOfa looks for the focus keyphrases and titles of your pages in the texts of the others; more focus keyphrases give more suggestions.": [
+				"جایی برای لینک تازه پیدا نشد. سئوفا عبارت‌های کلیدی و عنوان صفحه‌های شما را در متن صفحه‌های دیگر جستجو می‌کند؛ هر چه عبارت کلیدی بیشتری وارد کرده باشید، پیشنهاد بیشتری می‌گیرید."
+			],
+			"Not added": [
+				"اضافه نشد"
+			],
 			"Not corrected": [
 				"اصلاح نشد"
 			],
@@ -150,6 +192,12 @@
 			],
 			"Now": [
 				"الان"
+			],
+			"Pages that link to no other page (%s)": [
+				"صفحه‌هایی که به هیچ صفحه‌ی دیگری لینک ندارند (%s)"
+			],
+			"Pages that no text links to (%s)": [
+				"صفحه‌هایی که هیچ متنی به آن‌ها لینک نداده (%s)"
 			],
 			"Pending": [
 				"در انتظار بازبینی"
@@ -171,6 +219,9 @@
 			],
 			"Put the old texts of this run back? Those that were edited after the correction are left as they are.": [
 				"متن‌های قبلی این نوبت برگردند؟ مواردی که بعد از اصلاح ویرایش شده‌اند دست‌نخورده می‌مانند."
+			],
+			"Reading the pages…": [
+				"در حال خواندن صفحه‌ها…"
 			],
 			"Reason": [
 				"دلیل"
@@ -196,6 +247,9 @@
 			"Scheduled": [
 				"زمان‌بندی‌شده"
 			],
+			"Sentence": [
+				"جمله"
+			],
 			"Show more": [
 				"نمایش بیشتر"
 			],
@@ -217,6 +271,9 @@
 			"Stop": [
 				"توقف"
 			],
+			"Suggestions for links": [
+				"پیشنهادهای لینک"
+			],
 			"Sure (%s different)": [
 				"مطمئن (%s مورد متفاوت)"
 			],
@@ -229,6 +286,9 @@
 			"The same keyphrase on several pages (%s)": [
 				"یک عبارت کلیدی برای چند صفحه (%s)"
 			],
+			"The sentence has changed": [
+				"جمله تغییر کرده است"
+			],
 			"The server did not answer. Reload the page and try again.": [
 				"سرور پاسخ نداد. صفحه را دوباره باز کنید و باز امتحان کنید."
 			],
@@ -240,6 +300,9 @@
 			],
 			"These depend on the meaning of the sentence. Most of them are right, but read them first.": [
 				"درستی این‌ها به معنی جمله بستگی دارد. بیشترشان درست‌اند، ولی اول بخوانیدشان."
+			],
+			"These pages are not linked from the text of any page that was read, nor from a menu. Lists such as the blog, categories and related posts are not counted.": [
+				"به این صفحه‌ها نه از متن صفحه‌های خوانده‌شده لینکی هست و نه از منوها. فهرست‌هایی مثل وبلاگ، دسته‌ها و نوشته‌های مرتبط حساب نشده‌اند."
 			],
 			"These pages compete with each other in Google. Give each one its own keyphrase.": [
 				"این صفحه‌ها در گوگل با هم رقابت می‌کنند. برای هر کدام عبارت کلیدی جدا بگذارید."
@@ -274,8 +337,23 @@
 			"checked": [
 				"بررسی‌شده"
 			],
+			"linked from %s pages": [
+				"از %s صفحه لینک دارد"
+			],
 			"need a look": [
 				"نیاز به نگاه"
+			],
+			"no links yet": [
+				"هنوز لینکی ندارد"
+			],
+			"pages read": [
+				"صفحه خوانده شد"
+			],
+			"pages that no text links to": [
+				"صفحه بدون لینک از متن‌ها"
+			],
+			"suggested links": [
+				"لینک پیشنهادی"
 			],
 			"sure corrections": [
 				"اصلاح مطمئن"

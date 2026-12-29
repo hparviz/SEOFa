@@ -112,6 +112,56 @@ class Rest {
 				),
 			),
 		);
+		$links  = array(
+			'type'     => 'array',
+			'required' => true,
+			'maxItems' => self::BATCH,
+			'items'    => array(
+				'type'                 => 'object',
+				'additionalProperties' => false,
+				'properties'           => array(
+					'id'     => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+					'fields' => array(
+						'type'     => 'array',
+						'required' => true,
+						'items'    => array(
+							'type'                 => 'object',
+							'additionalProperties' => false,
+							'properties'           => array(
+								'key'   => $field['properties']['key'],
+								'md5'   => $field['properties']['md5'],
+								'links' => array(
+									'type'     => 'array',
+									'required' => true,
+									'minItems' => 1,
+									'items'    => array(
+										'type'       => 'object',
+										'additionalProperties' => false,
+										'properties' => array(
+											'start'  => array(
+												'type'     => 'integer',
+												'minimum'  => 0,
+												'required' => true,
+											),
+											'end'    => array(
+												'type'     => 'integer',
+												'minimum'  => 1,
+												'required' => true,
+											),
+											'target' => array_merge( $id, array( 'required' => true ) ),
+										),
+									),
+								),
+							),
+						),
+					),
+				),
+			),
+		);
 		$phrase = array(
 			'type'      => 'string',
 			'required'  => true,
@@ -138,6 +188,18 @@ class Rest {
 					'maxLength' => 500,
 				),
 			),
+			'targets'    => array(
+				'page' => array(
+					'type'    => 'integer',
+					'minimum' => 1,
+					'default' => 1,
+				),
+			),
+			'link_items' => array( 'ids' => $ids ),
+			'add_links'  => array(
+				'run'   => $run,
+				'posts' => $links,
+			),
 			'ignore'     => array(
 				'phrase' => $phrase,
 				'add'    => $flag,
@@ -157,7 +219,7 @@ class Rest {
 				array(
 					'methods'             => 'POST',
 					'callback'            => array( $this, $name ),
-					'permission_callback' => array( $this, 'allowed' ),
+					'permission_callback' => array( $this, 'targets' === $name ? 'writes' : 'allowed' ),
 					'args'                => $args,
 				)
 			);
@@ -171,6 +233,15 @@ class Rest {
 	 */
 	public function allowed() {
 		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Everyone who writes: the list of published pages, for the suggestions in the editors.
+	 *
+	 * @return bool
+	 */
+	public function writes() {
+		return current_user_can( 'edit_posts' );
 	}
 
 	/**
@@ -240,6 +311,45 @@ class Rest {
 	 */
 	public function alt( $request ) {
 		return array( 'result' => Site_Content::add_alt( $request['id'], $request['text'] ) );
+	}
+
+	/**
+	 * Pages that a text can link to.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function targets( $request ) {
+		return Links::targets( $request['page'] );
+	}
+
+	/**
+	 * Texts and links of some posts.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function link_items( $request ) {
+		return array_values( array_filter( array_map( array( Links::class, 'item' ), array_map( 'intval', $request['ids'] ) ) ) );
+	}
+
+	/**
+	 * Add links to some posts.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function add_links( $request ) {
+		self::load_post_lock();
+		$run     = '' !== $request['run'] ? $request['run'] : Backups::new_run();
+		$results = array();
+		foreach ( $request['posts'] as $post ) {
+			$results[ $post['id'] ] = $this->is_late() ? 'later' : Links::add( $post['id'], $post['fields'], $run );
+		}
+		return array(
+			'run'     => $run,
+			'results' => (object) $results,
+		);
 	}
 
 	/**

@@ -1,0 +1,39 @@
+{
+	"domain": "messages",
+	"locale_data": {
+		"messages": {
+			"": {
+				"domain": "messages",
+				"lang": "fa_IR",
+				"plural-forms": "nplurals=1; plural=0;"
+			},
+			"Add link": [
+				"افزودن لینک"
+			],
+			"Finds places in this text that can link to other pages of your site.": [
+				"جاهایی از این متن را پیدا می‌کند که می‌توانند به صفحه‌های دیگر سایت شما لینک بدهند."
+			],
+			"Ignore": [
+				"نادیده بگیر"
+			],
+			"Internal links (SEOfa)": [
+				"لینک‌های داخلی (سئوفا)"
+			],
+			"No places for a new link. SEOfa looks for the focus keyphrase and the title of your other pages in this text.": [
+				"جایی برای لینک تازه نیست. سئوفا عبارت کلیدی و عنوان صفحه‌های دیگر شما را در این متن جستجو می‌کند."
+			],
+			"Reading the pages of your site…": [
+				"در حال خواندن صفحه‌های سایت شما…"
+			],
+			"Suggest links": [
+				"پیشنهاد لینک"
+			],
+			"Suggestions: %d": [
+				"پیشنهادها: %d"
+			],
+			"The server did not answer. Reload the page and try again.": [
+				"سرور پاسخ نداد. صفحه را دوباره باز کنید و باز امتحان کنید."
+			]
+		}
+	}
+}

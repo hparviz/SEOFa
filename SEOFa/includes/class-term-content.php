@@ -156,6 +156,28 @@ final class Term_Content {
 	}
 
 	/**
+	 * All focus keyphrases of a term.
+	 *
+	 * @param \WP_Term $term Term.
+	 * @return string[]|null Null when the term is kept out of Google (noindex).
+	 */
+	public static function phrases( $term ) {
+		$phrases = array();
+		if ( defined( 'RANK_MATH_VERSION' ) ) {
+			$robots = get_term_meta( $term->term_id, 'rank_math_robots', true );
+			if ( is_array( $robots ) && in_array( 'noindex', $robots, true ) ) {
+				return null;
+			}
+			$phrases = Site_Content::phrases( get_term_meta( $term->term_id, 'rank_math_focus_keyword', true ) );
+		}
+		$yoast = self::yoast( $term );
+		if ( 'noindex' === ( $yoast['wpseo_noindex'] ?? '' ) ) {
+			return null;
+		}
+		return array_merge( $phrases, Site_Content::phrases( $yoast['wpseo_focuskw'] ?? '' ) );
+	}
+
+	/**
 	 * What is stored for a term, exactly as it is in the database: the unit of a backup.
 	 *
 	 * @param \WP_Term $term Term.

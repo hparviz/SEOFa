@@ -101,12 +101,13 @@ class Admin {
 			return;
 		}
 		wp_enqueue_style( 'seofa-admin', SEOFA_URL . 'assets/css/seofa-admin.css', array(), Editor_Analysis::asset_version( 'assets/css/seofa-admin.css' ) );
-		if ( ! in_array( self::tab(), array( 'check', 'backups' ), true ) ) {
+		if ( ! in_array( self::tab(), array( 'check', 'links', 'backups' ), true ) ) {
 			return;
 		}
 		Writing::enqueue_engine();
+		Links::enqueue_engine();
 		wp_enqueue_script( 'seofa-bulk', SEOFA_URL . 'assets/js/seofa-bulk.js', array( 'seofa-writing' ), Editor_Analysis::asset_version( 'assets/js/seofa-bulk.js' ), true );
-		wp_enqueue_script( 'seofa-admin', SEOFA_URL . 'assets/js/seofa-admin.js', array( 'seofa-bulk', 'wp-i18n' ), Editor_Analysis::asset_version( 'assets/js/seofa-admin.js' ), true );
+		wp_enqueue_script( 'seofa-admin', SEOFA_URL . 'assets/js/seofa-admin.js', array( 'seofa-bulk', 'seofa-links', 'wp-i18n' ), Editor_Analysis::asset_version( 'assets/js/seofa-admin.js' ), true );
 		wp_set_script_translations( 'seofa-admin', 'seofa', SEOFA_DIR . 'languages' );
 		wp_add_inline_script(
 			'seofa-admin',
@@ -117,6 +118,7 @@ class Admin {
 					'batch'   => Rest::BATCH,
 					'locale'  => str_replace( '_', '-', determine_locale() ),
 					'backups' => self::url( 'backups' ),
+					'home'    => home_url( '/' ),
 				),
 				JSON_HEX_TAG | JSON_HEX_AMP
 			) . ';',
@@ -132,13 +134,18 @@ class Admin {
 	 * @return array
 	 */
 	private static function tabs() {
-		return array(
+		$tabs = array(
 			'check'    => __( 'Check and fix the site', 'seofa' ),
+			'links'    => __( 'Internal links', 'seofa' ),
 			'backups'  => __( 'Backups and restore', 'seofa' ),
 			'searches' => __( 'Site searches', 'seofa' ),
 			'settings' => __( 'Settings', 'seofa' ),
 			'guide'    => __( 'Guide', 'seofa' ),
 		);
+		if ( ! Settings::is_on( 'links' ) ) {
+			unset( $tabs['links'] );
+		}
+		return $tabs;
 	}
 
 	/**
@@ -241,6 +248,7 @@ class Admin {
 			'analysis' => array( __( 'Persian keyphrases in Rank Math and Yoast SEO', 'seofa' ), __( 'The score counts «ي/ی», ZWNJ, plurals and ezafe as the same keyphrase.', 'seofa' ) ),
 			'writing'  => array( __( 'Persian writing checker in the editors', 'seofa' ), __( 'Shows suggestions in the block editor, the classic editor, Elementor and the edit page of categories and tags.', 'seofa' ) ),
 			'autofix'  => array( __( 'Correct the sure mistakes when a post is saved', 'seofa' ), __( 'In the block editor, the classic editor and Elementor. Only corrections that are right in every sentence, such as «كتاب» and «می شود»; phrases to leave alone stay as they are. Needs the writing checker above.', 'seofa' ) ),
+			'links'    => array( __( 'Suggestions for internal links', 'seofa' ), __( 'The «Internal links» tab, and a section in the block editor and the classic editor. A link is only added when you click.', 'seofa' ) ),
 			'slugs'    => array( __( 'Clean Persian slugs for new posts and categories', 'seofa' ), __( 'Addresses that are already saved never change.', 'seofa' ) ),
 			'search'   => array( __( 'Persian site search', 'seofa' ), __( 'Finds words in every spelling, also WooCommerce products.', 'seofa' ) ),
 			'keyboard' => array( __( 'Searches typed with the wrong keyboard', 'seofa' ), __( 'When a search finds nothing, it is tried in the other keyboard layout: «jvhc,» finds «ترازو». Works with the Persian site search.', 'seofa' ) ),
@@ -453,6 +461,17 @@ class Admin {
 					__( 'Elementor: the button in the bottom corner of the editor.', 'seofa' ),
 					__( 'If you turn on «Correct the sure mistakes when a post is saved» in the settings, you do not have to click for those.', 'seofa' ),
 					__( 'Save the post afterwards. These corrections are undone with the editor\'s own Undo or the post\'s revisions, not from «Backups and restore».', 'seofa' ),
+				),
+			),
+			array(
+				'dashicons-admin-links',
+				__( 'Internal links', 'seofa' ),
+				array(
+					__( 'Open «Internal links» and click «Find places for links». SEOfa looks for the focus keyphrases and titles of your pages, in every Persian spelling, in the texts of the others.', 'seofa' ),
+					__( 'Read each sentence, choose the ones where a link helps the reader, and click «Add the chosen links». Links that you do not choose are not added.', 'seofa' ),
+					__( 'Better keyphrases give better suggestions: a page without a focus keyphrase is only found by its title.', 'seofa' ),
+					__( 'The new links are undone from «Backups and restore», like the corrections.', 'seofa' ),
+					__( 'While you write: the «Internal links (SEOfa)» section of the block editor and the classic editor.', 'seofa' ),
 				),
 			),
 			array(

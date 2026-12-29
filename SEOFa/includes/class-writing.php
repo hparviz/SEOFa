@@ -74,7 +74,7 @@ final class Writing {
 	 * @param \WP_Post|null $post Post.
 	 * @return bool
 	 */
-	private function is_classic( $post ) {
+	public static function is_classic( $post ) {
 		return $post instanceof \WP_Post && post_type_supports( $post->post_type, 'editor' ) && ! use_block_editor_for_post( $post );
 	}
 
@@ -85,7 +85,7 @@ final class Writing {
 	 * @param \WP_Post $post      Post.
 	 */
 	public function add_classic_box( $post_type, $post = null ) {
-		if ( ! $this->is_classic( $post ) ) {
+		if ( ! self::is_classic( $post ) ) {
 			return;
 		}
 		add_meta_box(
@@ -111,7 +111,7 @@ final class Writing {
 	public function enqueue_classic() {
 		$screen  = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		$is_term = $screen && 'term' === $screen->base && isset( Settings::available_taxonomies()[ $screen->taxonomy ] );
-		if ( ! $is_term && ( ! $screen || 'post' !== $screen->base || ! $this->is_classic( get_post() ) ) ) {
+		if ( ! $is_term && ( ! $screen || 'post' !== $screen->base || ! self::is_classic( get_post() ) ) ) {
 			return;
 		}
 		self::enqueue_engine();

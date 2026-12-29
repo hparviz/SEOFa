@@ -141,7 +141,7 @@ final class Site_Content {
 	 * @param \WP_Post $post Post.
 	 * @return string
 	 */
-	private static function title( $post ) {
+	public static function title( $post ) {
 		return '' !== $post->post_title ? wp_specialchars_decode( wp_strip_all_tags( $post->post_title ), ENT_QUOTES ) : '#' . $post->ID;
 	}
 
@@ -251,12 +251,57 @@ final class Site_Content {
 	}
 
 	/**
+	 * All focus keyphrases of some posts, and whether they are kept out of Google (noindex).
+	 *
+	 * @param int[] $ids Post IDs, in order.
+	 * @return array ID => phrases, noindex.
+	 */
+	public static function seo_of( $ids ) {
+		global $wpdb;
+		$out = array_fill_keys(
+			$ids,
+			array(
+				'phrases' => array(),
+				'noindex' => false,
+			)
+		);
+		foreach ( $ids ? self::seo_plugins() : array() as $keys ) {
+			// Only these two fields: other fields of a post can be very large.
+			$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT post_id, meta_key, meta_value FROM %i WHERE post_id BETWEEN %d AND %d AND meta_key IN ( %s, %s )', $wpdb->postmeta, min( $ids ), max( $ids ), $keys[0], $keys[3] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the check reads the fields as they are now.
+			foreach ( $rows as $row ) {
+				if ( ! isset( $out[ $row->post_id ] ) ) {
+					continue;
+				}
+				if ( $keys[0] === $row->meta_key ) {
+					$out[ $row->post_id ]['phrases'] = array_merge( $out[ $row->post_id ]['phrases'], self::phrases( $row->meta_value ) );
+				} else {
+					$robots = maybe_unserialize( $row->meta_value );
+					if ( '1' === $robots || ( is_array( $robots ) && in_array( 'noindex', $robots, true ) ) ) {
+						$out[ $row->post_id ]['noindex'] = true;
+					}
+				}
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The keyphrases in a field of an SEO plugin.
+	 *
+	 * @param string $value Keyphrases with commas between them.
+	 * @return string[]
+	 */
+	public static function phrases( $value ) {
+		return array_values( array_filter( array_map( 'trim', explode( ',', wp_check_invalid_utf8( (string) $value ) ) ) ) );
+	}
+
+	/**
 	 * Whether the page is built with Elementor.
 	 *
 	 * @param int $id Post ID.
 	 * @return bool
 	 */
-	private static function is_elementor( $id ) {
+	public static function is_elementor( $id ) {
 		return 'builder' === get_post_meta( $id, '_elementor_edit_mode', true );
 	}
 
@@ -302,15 +347,16 @@ final class Site_Content {
 	 * The texts to check. The same keys as stores(), but an Elementor page is split into its text
 	 * controls: «el:0.elements.1.settings.editor».
 	 *
-	 * @param \WP_Post $post Post.
+	 * @param \WP_Post $post  Post.
+	 * @param string[] $kinds Elementor controls to read.
 	 * @return array Key => text.
 	 */
-	private static function texts( $post ) {
+	public static function texts( $post, $kinds = self::TEXT_CONTROLS ) {
 		$out  = self::stores( $post );
 		$data = isset( $out[ 'meta:' . self::ELEMENTOR ] ) ? json_decode( $out[ 'meta:' . self::ELEMENTOR ], true ) : null;
 		unset( $out[ 'meta:' . self::ELEMENTOR ] );
 		if ( is_array( $data ) ) {
-			self::walk_elements( $data, '', $out );
+			self::walk_elements( $data, '', $kinds, $out );
 		}
 		return $out;
 	}
@@ -320,19 +366,20 @@ final class Site_Content {
 	 *
 	 * @param array  $elements Elements.
 	 * @param string $path     Path of $elements in the page data, with a dot at its end.
+	 * @param array  $kinds    Elementor controls to read.
 	 * @param array  $out      Found texts, by reference.
 	 */
-	private static function walk_elements( $elements, $path, &$out ) {
+	private static function walk_elements( $elements, $path, $kinds, &$out ) {
 		foreach ( $elements as $i => $element ) {
 			if ( ! is_array( $element ) ) {
 				continue;
 			}
 			$here = $path . $i . '.';
 			if ( ! empty( $element['settings'] ) && is_array( $element['settings'] ) && ! empty( $element['widgetType'] ) ) {
-				self::walk_settings( $element['settings'], self::controls( (string) $element['widgetType'] ), 'el:' . $here . 'settings.', $out );
+				self::walk_settings( $element['settings'], self::controls( (string) $element['widgetType'] ), 'el:' . $here . 'settings.', $kinds, $out );
 			}
 			if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
-				self::walk_elements( $element['elements'], $here . 'elements.', $out );
+				self::walk_elements( $element['elements'], $here . 'elements.', $kinds, $out );
 			}
 		}
 	}
@@ -343,21 +390,22 @@ final class Site_Content {
 	 * @param array  $settings Settings.
 	 * @param array  $controls Controls of the widget.
 	 * @param string $prefix   Key prefix.
+	 * @param array  $kinds    Elementor controls to read.
 	 * @param array  $out      Found texts, by reference.
 	 */
-	private static function walk_settings( $settings, $controls, $prefix, &$out ) {
+	private static function walk_settings( $settings, $controls, $prefix, $kinds, &$out ) {
 		foreach ( $settings as $key => $value ) {
 			$type = $controls[ $key ]['type'] ?? '';
 			// Settings that start with «_» are for the editor and the design, not text.
 			if ( '_' === substr( (string) $key, 0, 1 ) || false !== strpos( (string) $key, '.' ) ) {
 				continue;
 			}
-			if ( is_string( $value ) && in_array( $type, self::TEXT_CONTROLS, true ) ) {
+			if ( is_string( $value ) && in_array( $type, $kinds, true ) ) {
 				$out[ $prefix . $key ] = $value;
 			} elseif ( is_array( $value ) && 'repeater' === $type && ! empty( $controls[ $key ]['fields'] ) ) {
 				foreach ( $value as $i => $row ) {
 					if ( is_array( $row ) ) {
-						self::walk_settings( $row, (array) $controls[ $key ]['fields'], $prefix . $key . '.' . $i . '.', $out );
+						self::walk_settings( $row, (array) $controls[ $key ]['fields'], $prefix . $key . '.' . $i . '.', $kinds, $out );
 					}
 				}
 			}
@@ -402,10 +450,19 @@ final class Site_Content {
 			return 'locked';
 		}
 		$now = self::edited( self::texts( $post ), $fields );
-		if ( ! is_array( $now ) ) {
-			return $now;
-		}
+		return is_array( $now ) ? self::store( $post, $now, $run, $count ) : $now;
+	}
 
+	/**
+	 * Store new versions of some texts of a post, with a backup.
+	 *
+	 * @param \WP_Post $post  Post.
+	 * @param array    $now   Key of texts() => new text.
+	 * @param string   $run   Name of the run, for the backup.
+	 * @param int      $count Number of changes, for the list of backups.
+	 * @return string done | same | failed
+	 */
+	public static function store( $post, $now, $run, $count ) {
 		$stores = self::stores( $post );
 		$data   = null;
 		$write  = array();
