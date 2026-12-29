@@ -137,8 +137,8 @@ final class Links {
 	 * @return array items, more; and in the first part linked: the addresses in the menus.
 	 */
 	public static function targets( $page ) {
-		$types = Site_Content::types();
-		$posts = $types ? get_posts(
+		$types  = Site_Content::types();
+		$posts  = $types ? get_posts(
 			array(
 				'post_type'              => $types,
 				'post_status'            => 'publish',

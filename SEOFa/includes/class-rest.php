@@ -139,9 +139,9 @@ class Rest {
 									'required' => true,
 									'minItems' => 1,
 									'items'    => array(
-										'type'                 => 'object',
+										'type'       => 'object',
 										'additionalProperties' => false,
-										'properties'           => array(
+										'properties' => array(
 											'start'  => array(
 												'type'     => 'integer',
 												'minimum'  => 0,
