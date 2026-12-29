@@ -2,7 +2,7 @@ name: Publish on WordPress.org
 
 # Started by hand only: Actions > Publish on WordPress.org > Run workflow.
 # Sends the seofa-wordpress-org.zip of a GitHub release (built and tested there) to the WordPress.org plugin
-# directory, with the icon and banners of .wordpress-org/.
+# directory, with the icon, banners and screenshots of .wordpress-org/.
 on:
   workflow_dispatch:
     inputs:

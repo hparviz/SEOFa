@@ -15,6 +15,6 @@ shot "file://$TMP/icon.html" icon-128x128.png 128 128 1
 shot "file://$TMP/icon.html" icon-256x256.png 128 128 2
 shot "file://$PWD/banner.html" banner-772x250.png 772 250 1
 shot "file://$PWD/banner.html" banner-1544x500.png 772 250 2
-shot "file://$PWD/banner.html#fa" banner-772x250-rtl.png 772 250 1
-shot "file://$PWD/banner.html#fa" banner-1544x500-rtl.png 772 250 2
+shot "file://$PWD/banner.html#fa" banner-772x250-fa_IR.png 772 250 1
+shot "file://$PWD/banner.html#fa" banner-1544x500-fa_IR.png 772 250 2
 sips -g pixelWidth -g pixelHeight "$OUT"/*.png
