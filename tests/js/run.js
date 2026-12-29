@@ -1,4 +1,4 @@
-/* Run: node tests/js/run.js — unit tests for SEOFa/assets/js/seofa-matcher.js. */
+/* Run: node tests/js/run.js — unit tests for SEOFa/assets/js. */
 'use strict';
 
 const path = require( 'path' );
@@ -178,6 +178,80 @@ const bulkFix = ( t ) => Wr.apply( t, Bulk.check( t ).edits );
 		at = to;
 	}
 	check( Buffer.concat( [ out, raw.subarray( at ) ] ).toString() === Wr.fixAll( text ), 'edits in bytes give the same text' );
+}
+
+// Internal links: where a text can link to another page.
+{
+	const L = require( path.join( __dirname, '../../SEOFa/assets/js/seofa-links.js' ) );
+	const z = '\u200c';
+	const home = 'https://example.com/';
+	const T = ( id, title, phrases = [], more = {} ) => Object.assign( { id, title, phrases, url: `${ home }p${ id }/` }, more );
+	const scale = T( 1, 'خرید ترازوی دیجیتال', [ 'ترازو دیجیتال' ] );
+	const place = ( html, targets = [ scale ], own ) => L.find( html, targets, own ).map( ( f ) => f.text ).join( '|' );
+	for ( const [ name, html, want ] of [
+		[ 'plain text', 'یک ترازو دیجیتال خوب', 'ترازو دیجیتال' ],
+		[ 'another form of the words', `انواع ترازو${ z }های ديجيتال را ببینید`, `ترازو${ z }های ديجيتال` ],
+		[ 'only whole words', 'ترازوسازی دیجیتال', '' ],
+		[ 'not in a link', '<p><a href="/x">ترازو دیجیتال</a></p>', '' ],
+		[ 'after a link', '<p><a href="/x">این</a> ترازو دیجیتال</p>', 'ترازو دیجیتال' ],
+		[ 'not in a heading, but in the text after it', '<h2>ترازو دیجیتال</h2><p>این ترازو دیجیتالی است</p>', 'ترازو دیجیتالی' ],
+		[ 'not in an attribute', '<img alt="ترازو دیجیتال > خوب" src="a.png">', '' ],
+		[ 'not over a tag', 'ترازو <b>دیجیتال</b>', '' ],
+		[ 'not in a comment', '<!-- ترازو دیجیتال -->', '' ],
+		[ 'not in the settings of a shortcode', '[box title="ترازو دیجیتال"]', '' ],
+		[ 'not in an unknown shortcode', '[button]ترازو دیجیتال[/button] متن', '' ],
+		[ 'in the text of a page builder', '[vc_row][vc_column_text css="a]b"]ترازو دیجیتال[/vc_column_text][/vc_row]', 'ترازو دیجیتال' ],
+		[ 'in a paragraph block', '<!-- wp:group {"tagName":"div"} -->\n<div><!-- wp:paragraph -->\n<p>ترازو دیجیتال</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->', 'ترازو دیجیتال' ],
+		[ 'not in a block that may not hold links', '<!-- wp:rank-math/faq-block {"questions":[{"content":"ترازو دیجیتال"}]} -->\n<div>ترازو دیجیتال</div>\n<!-- /wp:rank-math/faq-block -->', '' ],
+		[ 'after a block without content', '<!-- wp:latest-posts /-->\n<!-- wp:paragraph -->\n<p>ترازو دیجیتال</p>\n<!-- /wp:paragraph -->', 'ترازو دیجیتال' ],
+	] ) {
+		const got = place( html );
+		check( got === want, `links, ${ name }: ${ got }` );
+	}
+	const text = 'کفش ورزشی مردانه بخرید';
+	check( place( text, [ T( 2, 'x', [ 'کفش ورزشی' ] ), T( 3, 'x', [ 'کفش ورزشی مردانه' ] ) ] ) === 'کفش ورزشی مردانه', 'links, the longest phrase wins' );
+	check( place( text, [ T( 2, 'x', [ 'کفش ورزشی' ] ) ], T( 9, 'x', [ 'كفش ورزشي' ] ) ) === '', 'links, a page does not link its own subject to another page' );
+	check( place( text, [ T( 2, 'کفش' ) ] ) === '' && place( text, [ T( 't2', 'کفش' ) ] ) === 'کفش', 'links, one word is enough for a category, not for a title' );
+	check( place( text, [ T( 2, 'x', [ 'کفش ورزشی' ], { skip: true } ) ] ) === '', 'links, not to a page kept out of Google' );
+	check( place( 'مدل ۱۴۳ رسید', [ T( 2, 'x', [ '143' ] ) ] ) === '', 'links, a number alone is not a phrase' );
+	check( place( 'فرش عرض ۱۴۳ سانت', [ T( 2, 'x', [ 'عرض 143' ] ) ] ) === 'عرض ۱۴۳', 'links, digits of any kind' );
+	const f = L.find( '<p>برای خانه یک ترازو دیجیتال خوب &amp; ارزان</p>', [ T( 2, 'x', [ 'ترازو دیجیتال' ], { url: home + '?a=1&b=2' } ) ] )[ 0 ];
+	check( f.before.trim() === 'برای خانه یک' && f.after.trim() === 'خوب & ارزان', `links, text around: ${ f.before }/${ f.after }` );
+	const g = L.find( '<h2>تیتر</h2><p>یک <b>عدد</b> ترازو دیجیتال بخر</p><p>بعدی</p>', [ T( 2, 'x', [ 'ترازو دیجیتال' ] ) ] )[ 0 ];
+	check( g.before.trim().replace( /\s+/g, ' ' ) === 'یک عدد' && g.after.trim() === 'بخر', `links, only the paragraph around: ${ g.before }/${ g.after }` );
+	const h = L.find( 'الف '.repeat( 40 ) + 'ترازو دیجیتال' + ' ب'.repeat( 60 ), [ T( 2, 'x', [ 'ترازو دیجیتال' ] ) ] )[ 0 ];
+	check( h.before.length < 60 && h.after.length < 60 && /^الف/.test( h.before ) && /…$/.test( h.after ), `links, short text around: ${ h.before }/${ h.after }` );
+	check( L.add( 'یک ترازو دیجیتال', { target: { url: home + '?a=1&b="' }, start: 3, end: 16 } ) === `یک <a href="${ home }?a=1&amp;b=&quot;">ترازو دیجیتال</a>`, 'links, added' );
+
+	const persian = L.key( home + '%DA%A9%D8%AA%D8%A7%D8%A8/', home );
+	for ( const url of [ '/کتاب', 'http://www.example.com/کتاب/#a', home + 'کتاب/?utm_source=x', '//example.com/%da%a9%d8%aa%d8%a7%d8%a8' ] ) {
+		check( L.key( url, home ) === persian, `links, same page: ${ url }` );
+	}
+	check( [ '#a', '', 'mailto:a@b.c', 'tel:021', 'http://' ].every( ( u ) => L.key( u, home ) === '' ), 'links, not a page' );
+	check( L.key( home + '?p=1', home ) !== L.key( home + '?p=2', home ) && L.key( 'https://example.com/b/?p=1', 'https://example.com/b' ) !== L.key( 'https://example.com/b/?p=2', 'https://example.com/b' ), 'links, plain permalinks differ' );
+	check( L.hrefs( `<a class="x" href='/a'>x</a><a href="/b">y</a><!-- wp:navigation-link {"url":"https:\\/\\/example.com\\/c?a=1\\u0026b=2"} /--><p data-href="/d">` ).join() === '/a,/b,https://example.com/c?a=1&b=2', 'links, addresses in a text' );
+	const map = L.index( [ T( 1, 'a' ), T( 't1', 'b', [], { url: home + 'cat/' } ) ], home );
+	check( Object.keys( L.linked( [ '/p1', '/cat/', '/zzz' ], map, home ) ).sort().join() === '1,t1' && L.linked( [ '/?p=1' ], map, home )[ 1 ], 'links, targets of addresses' );
+
+	const many = Array.from( { length: 9 }, ( _, i ) => T( 100 + i, 'x', [ `عبارت شماره ${ i }` ] ) );
+	const pages = Array.from( { length: 8 }, ( _, i ) => ( { id: i, links: i ? { 100: true } : { 0: true }, found: many.map( ( target ) => ( { target } ) ) } ) );
+	const plan = L.plan( pages );
+	const per = ( of ) => Math.max( ...Object.values( plan.list.reduce( ( n, s ) => ( n[ of( s ) ] = ( n[ of( s ) ] || 0 ) + 1, n ), {} ) ) );
+	check( plan.inbound[ 100 ] === 7 && ! plan.inbound[ 0 ], 'links, a link to itself does not count' );
+	check( per( ( s ) => s.page.id ) === 3 && per( ( s ) => s.place.target.id ) <= 5 && plan.list.length === 24, 'links, only a few for a page and a target' );
+	check( plan.list[ 0 ].place.target.id === 101, 'links, a target without links first' );
+
+	// A large site must not freeze the browser: 100 long pages, 3000 targets.
+	const words = 'کتاب خانه ترازو دیجیتال گل باغ شهر خرید فروش بهترین قیمت کفش ورزشی مردانه زنانه ساعت دیوار میز چوب آهن'.split( ' ' );
+	const big = Array.from( { length: 3000 }, ( _, i ) => T( 1000 + i, 'x', [ [ words[ i % 20 ], words[ ( i * 7 + 3 ) % 20 ], words[ ( i * 13 + 5 ) % 20 ] + i ].join( ' ' ) ] ) );
+	const long = Array.from( { length: 1500 }, ( _, i ) => words[ ( i * i + 3 ) % 20 ] ).join( ' ' );
+	const began = Date.now();
+	for ( let i = 0; i < 100; i++ ) {
+		L.find( long + i, big );
+	}
+	const took = Date.now() - began;
+	check( took < 5000, `links, 100 pages and 3000 targets took ${ took } ms` );
+	console.log( `links: 100 pages, 3000 targets: ${ took } ms` );
 }
 
 console.log( `${ total - failed }/${ total } passed` );

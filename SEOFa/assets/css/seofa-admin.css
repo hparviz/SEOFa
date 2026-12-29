@@ -73,3 +73,5 @@
 .seofa-image a{overflow-wrap:anywhere}
 .seofa-table .seofa-row{margin:0}
 .seofa-wrap [hidden]{display:none!important}
+.seofa-pick{width:24px}
+.seofa-sticky{position:sticky;bottom:0;padding:10px 0;margin:0;background:#fff;border-top:1px solid var(--line)}

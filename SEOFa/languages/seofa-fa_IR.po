@@ -12,15 +12,15 @@ msgstr ""
 msgid "Teaches Rank Math and Yoast SEO to understand Persian: Arabic/Persian letters, ZWNJ, plurals and ezafe in focus keyphrases, Persian-friendly slugs, a site search that finds Persian words in every spelling, and a Persian writing checker for one post or the whole site, with backups."
 msgstr "به رنک‌مث و یوست سئو فارسی یاد می‌دهد: «ي/ی» و «ك/ک»، نیم‌فاصله، جمع‌ها و کسره‌ی اضافه در عبارت کلیدی؛ نامک (آدرس) فارسیِ تمیز؛ جستجوی سایت که کلمه‌های فارسی را با هر املایی پیدا می‌کند؛ و بررسی نگارش فارسی برای یک نوشته یا کل سایت، همراه با نسخه‌ی پشتیبان."
 
-#: seofa.php includes/class-admin.php:505 includes/class-updater.php:231
+#: seofa.php includes/class-admin.php:524 includes/class-updater.php:231
 msgid "Hamid Parviz"
 msgstr "حمید پرویز"
 
-#: includes/class-admin.php:39 includes/class-admin.php:493
+#: includes/class-admin.php:39 includes/class-admin.php:512
 msgid "Telegram channel"
 msgstr "کانال تلگرام"
 
-#: includes/class-admin.php:40 includes/class-admin.php:140 includes/class-admin.php:169
+#: includes/class-admin.php:40 includes/class-admin.php:143 includes/class-admin.php:176
 msgid "Guide"
 msgstr "راهنما"
 
@@ -28,392 +28,428 @@ msgstr "راهنما"
 msgid "Check the site"
 msgstr "بررسی سایت"
 
-#: includes/class-admin.php:55 includes/class-admin.php:139
+#: includes/class-admin.php:55 includes/class-admin.php:142
 msgid "Settings"
 msgstr "تنظیمات"
 
-#: includes/class-admin.php:79 includes/class-admin.php:79 includes/class-admin.php:159 includes/class-admin.php:165 includes/class-search-report.php:274
+#: includes/class-admin.php:79 includes/class-admin.php:79 includes/class-admin.php:166 includes/class-admin.php:172 includes/class-search-report.php:274
 msgid "SEOfa"
 msgstr "سئوفا"
 
-#: includes/class-admin.php:136
+#: includes/class-admin.php:138
 msgid "Check and fix the site"
 msgstr "بررسی و اصلاح سایت"
 
-#: includes/class-admin.php:137 assets/js/seofa-admin.js:367 assets/js/seofa-admin.js:671
+#: includes/class-admin.php:139 includes/class-admin.php:468 assets/js/seofa-admin.js:674
+msgid "Internal links"
+msgstr "لینک‌های داخلی"
+
+#: includes/class-admin.php:140 assets/js/seofa-admin.js:367 assets/js/seofa-admin.js:850 assets/js/seofa-admin.js:956
 msgid "Backups and restore"
 msgstr "پشتیبان و بازگردانی"
 
-#: includes/class-admin.php:138
+#: includes/class-admin.php:141
 msgid "Site searches"
 msgstr "جستجوهای سایت"
 
-#: includes/class-admin.php:166
+#: includes/class-admin.php:173
 msgid "Persian for Rank Math and Yoast SEO, clean Persian slugs, a site search that finds every spelling, and correct Persian writing."
 msgstr "فارسی برای رنک‌مث و یوست سئو، نامک فارسی تمیز، جستجویی که هر املایی را پیدا می‌کند، و نگارش درست فارسی."
 
-#: includes/class-admin.php:189
+#: includes/class-admin.php:196
 msgid "Loading…"
 msgstr "در حال بارگذاری…"
 
-#: includes/class-admin.php:190
+#: includes/class-admin.php:197
 msgid "This page needs JavaScript."
 msgstr "این صفحه به جاوااسکریپت نیاز دارد."
 
-#: includes/class-admin.php:241
+#: includes/class-admin.php:248
 msgid "Persian keyphrases in Rank Math and Yoast SEO"
 msgstr "عبارت کلیدی فارسی در رنک‌مث و یوست سئو"
 
-#: includes/class-admin.php:241
+#: includes/class-admin.php:248
 msgid "The score counts «ي/ی», ZWNJ, plurals and ezafe as the same keyphrase."
 msgstr "امتیاز سئو «ي/ی»، نیم‌فاصله، جمع و کسره‌ی اضافه را همان عبارت کلیدی حساب می‌کند."
 
-#: includes/class-admin.php:242
+#: includes/class-admin.php:249
 msgid "Persian writing checker in the editors"
 msgstr "بررسی نگارش فارسی در ویرایشگرها"
 
-#: includes/class-admin.php:242
+#: includes/class-admin.php:249
 msgid "Shows suggestions in the block editor, the classic editor, Elementor and the edit page of categories and tags."
 msgstr "پیشنهادها را در ویرایشگر بلوکی، ویرایشگر کلاسیک، المنتور و صفحه‌ی ویرایش دسته‌ها و برچسب‌ها نشان می‌دهد."
 
-#: includes/class-admin.php:243
+#: includes/class-admin.php:250
 msgid "Correct the sure mistakes when a post is saved"
 msgstr "اصلاح خودکار موارد مطمئن هنگام ذخیره"
 
-#: includes/class-admin.php:243
+#: includes/class-admin.php:250
 msgid "In the block editor, the classic editor and Elementor. Only corrections that are right in every sentence, such as «كتاب» and «می شود»; phrases to leave alone stay as they are. Needs the writing checker above."
 msgstr "در گوتنبرگ، ویرایشگر کلاسیک و المنتور. فقط اصلاح‌هایی که در هر جمله‌ای درست‌اند، مثل «كتاب» و «می شود»؛ به عبارت‌های نادیده‌گرفته‌شده دست نمی‌زند. به بررسی نگارش (گزینه‌ی بالا) نیاز دارد."
 
-#: includes/class-admin.php:244
+#: includes/class-admin.php:251
+msgid "Suggestions for internal links"
+msgstr "پیشنهاد لینک داخلی"
+
+#: includes/class-admin.php:251
+msgid "The «Internal links» tab, and a section in the block editor and the classic editor. A link is only added when you click."
+msgstr "زبانه‌ی «لینک‌های داخلی» و یک بخش در ویرایشگر بلوکی و ویرایشگر کلاسیک. لینک فقط وقتی اضافه می‌شود که شما کلیک کنید."
+
+#: includes/class-admin.php:252
 msgid "Clean Persian slugs for new posts and categories"
 msgstr "نامک فارسی تمیز برای نوشته‌ها و دسته‌های جدید"
 
-#: includes/class-admin.php:244
+#: includes/class-admin.php:252
 msgid "Addresses that are already saved never change."
 msgstr "آدرس‌هایی که قبلاً ذخیره شده‌اند هیچ‌وقت عوض نمی‌شوند."
 
-#: includes/class-admin.php:245
+#: includes/class-admin.php:253
 msgid "Persian site search"
 msgstr "جستجوی فارسی سایت"
 
-#: includes/class-admin.php:245
+#: includes/class-admin.php:253
 msgid "Finds words in every spelling, also WooCommerce products."
 msgstr "کلمه‌ها را با هر املایی پیدا می‌کند، در محصولات ووکامرس هم."
 
-#: includes/class-admin.php:246
+#: includes/class-admin.php:254
 msgid "Searches typed with the wrong keyboard"
 msgstr "جستجو با کیبورد اشتباه"
 
-#: includes/class-admin.php:246
+#: includes/class-admin.php:254
 msgid "When a search finds nothing, it is tried in the other keyboard layout: «jvhc,» finds «ترازو». Works with the Persian site search."
 msgstr "وقتی جستجویی نتیجه ندارد، با زبان دیگر کیبورد هم امتحان می‌شود: «jvhc,» همان «ترازو» را پیدا می‌کند. وقتی جستجوی فارسی سایت روشن باشد کار می‌کند."
 
-#: includes/class-admin.php:247
+#: includes/class-admin.php:255
 msgid "Report of site searches"
 msgstr "گزارش جستجوهای سایت"
 
-#: includes/class-admin.php:247
+#: includes/class-admin.php:255
 msgid "Counts what visitors search for, for 90 days. Nothing about the visitor is stored, and searches with an email address or a long number are left out."
 msgstr "عبارت‌هایی را که بازدیدکننده‌ها جستجو می‌کنند می‌شمارد و ۹۰ روز نگه می‌دارد. هیچ چیزی از خود بازدیدکننده ذخیره نمی‌شود و جستجوهایی که ایمیل یا شماره‌ی بلند دارند ثبت نمی‌شوند."
 
-#: includes/class-admin.php:250 assets/js/seofa-admin.js:21 assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
+#: includes/class-admin.php:258 assets/js/seofa-admin.js:21 assets/js/seofa-writing-classic.js:28 assets/js/seofa-writing-elementor.js:27 assets/js/seofa-writing-panel.js:39
 msgid "Zero-width non-joiner after «می»"
 msgstr "نیم‌فاصله بعد از «می»"
 
-#: includes/class-admin.php:251 assets/js/seofa-admin.js:22 assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
+#: includes/class-admin.php:259 assets/js/seofa-admin.js:22 assets/js/seofa-writing-classic.js:29 assets/js/seofa-writing-elementor.js:28 assets/js/seofa-writing-panel.js:40
 msgid "Zero-width non-joiner before «ها» or «ترین»"
 msgstr "نیم‌فاصله قبل از «ها» یا «ترین»"
 
-#: includes/class-admin.php:252 assets/js/seofa-admin.js:23 assets/js/seofa-writing-classic.js:30 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
+#: includes/class-admin.php:260 assets/js/seofa-admin.js:23 assets/js/seofa-writing-classic.js:30 assets/js/seofa-writing-elementor.js:29 assets/js/seofa-writing-panel.js:41
 msgid "Zero-width non-joiner before «ای», «اند» or «تر»"
 msgstr "نیم‌فاصله قبل از «ای»، «اند» یا «تر»"
 
-#: includes/class-admin.php:253 assets/js/seofa-admin.js:24 assets/js/seofa-writing-classic.js:31 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
+#: includes/class-admin.php:261 assets/js/seofa-admin.js:24 assets/js/seofa-writing-classic.js:31 assets/js/seofa-writing-elementor.js:30 assets/js/seofa-writing-panel.js:42
 msgid "Arabic letters «ي» or «ك»"
 msgstr "حرف عربی «ي» یا «ك»"
 
-#: includes/class-admin.php:254 assets/js/seofa-admin.js:25 assets/js/seofa-writing-classic.js:32 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
+#: includes/class-admin.php:262 assets/js/seofa-admin.js:25 assets/js/seofa-writing-classic.js:32 assets/js/seofa-writing-elementor.js:31 assets/js/seofa-writing-panel.js:43
 msgid "Spacing around punctuation"
 msgstr "فاصله کنار نشانه‌های نگارشی"
 
-#: includes/class-admin.php:255 assets/js/seofa-admin.js:26 assets/js/seofa-writing-classic.js:33 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
+#: includes/class-admin.php:263 assets/js/seofa-admin.js:26 assets/js/seofa-writing-classic.js:33 assets/js/seofa-writing-elementor.js:32 assets/js/seofa-writing-panel.js:44
 msgid "Persian quotation marks «»"
 msgstr "گیومه‌ی فارسی «»"
 
-#: includes/class-admin.php:261
+#: includes/class-admin.php:269
 msgid "Parts of SEOfa"
 msgstr "بخش‌های سئوفا"
 
-#: includes/class-admin.php:261
+#: includes/class-admin.php:269
 msgid "Turn off what you do not need."
 msgstr "هر بخشی را که لازم ندارید خاموش کنید."
 
-#: includes/class-admin.php:269
+#: includes/class-admin.php:277
 msgid "Writing rules"
 msgstr "قاعده‌های نگارش"
 
-#: includes/class-admin.php:269
+#: includes/class-admin.php:277
 msgid "For the editors and the site check."
 msgstr "برای ویرایشگرها و بررسی سایت."
 
-#: includes/class-admin.php:277 includes/class-admin.php:278
+#: includes/class-admin.php:285 includes/class-admin.php:286
 msgid "Phrases to leave alone"
 msgstr "عبارت‌هایی که نباید تغییر کنند"
 
-#: includes/class-admin.php:277
+#: includes/class-admin.php:285
 msgid "One phrase on each line, as it is written on your site. The «Ignore» button of the site check adds to this list."
 msgstr "در هر خط یک عبارت، همان‌طور که در سایت نوشته شده است. دکمه‌ی «نادیده بگیر» در بررسی سایت هم به همین فهرست اضافه می‌کند."
 
-#: includes/class-admin.php:282 includes/class-admin.php:283
+#: includes/class-admin.php:290 includes/class-admin.php:291
 msgid "Synonyms for the site search"
 msgstr "مترادف‌ها برای جستجوی سایت"
 
-#: includes/class-admin.php:282
+#: includes/class-admin.php:290
 msgid "On each line, words that mean the same, with a comma between them. A search for one also finds the others, for example: موبایل، گوشی، تلفن همراه"
 msgstr "در هر خط کلمه‌های هم‌معنی را با ویرگول بنویسید. جستجوی یکی، بقیه را هم پیدا می‌کند؛ مثلاً: موبایل، گوشی، تلفن همراه"
 
-#: includes/class-admin.php:287
+#: includes/class-admin.php:295
 msgid "What the site check covers"
 msgstr "بررسی سایت شامل چه چیزهایی باشد"
 
-#: includes/class-admin.php:292
+#: includes/class-admin.php:300
 msgid "Images in the media library"
 msgstr "تصاویر کتابخانه‌ی رسانه"
 
-#: includes/class-admin.php:292
+#: includes/class-admin.php:300
 msgid "Alternative text, caption and description, and a list of images without an alternative text."
 msgstr "متن جایگزین، زیرنویس و توضیح تصاویر، و فهرست تصاویری که متن جایگزین ندارند."
 
-#: includes/class-admin.php:293
+#: includes/class-admin.php:301
 msgid "Categories and tags"
 msgstr "دسته‌ها و برچسب‌ها"
 
-#: includes/class-admin.php:300
+#: includes/class-admin.php:308
 msgid "When the plugin is deleted"
 msgstr "هنگام حذف افزونه"
 
-#: includes/class-admin.php:301
+#: includes/class-admin.php:309
 msgid "Also delete the settings, all backups and the report of searches"
 msgstr "تنظیمات، همه‌ی پشتیبان‌ها و گزارش جستجوها هم پاک شود"
 
-#: includes/class-admin.php:301
+#: includes/class-admin.php:309
 msgid "Leave this off if you may install SEOfa again: without the backups a correction can no longer be undone."
 msgstr "اگر ممکن است سئوفا را دوباره نصب کنید، این را خاموش بگذارید: بدون نسخه‌ی پشتیبان، اصلاح‌ها دیگر قابل بازگردانی نیستند."
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:321
 msgid "The report of searches was deleted."
 msgstr "گزارش جستجوها پاک شد."
 
-#: includes/class-admin.php:317
+#: includes/class-admin.php:325
 msgid "Searches"
 msgstr "جستجو"
 
-#: includes/class-admin.php:318
+#: includes/class-admin.php:326
 msgid "Different searches"
 msgstr "عبارت متفاوت"
 
-#: includes/class-admin.php:319
+#: includes/class-admin.php:327
 msgid "Searches that found nothing"
 msgstr "جستجوی بی‌نتیجه"
 
-#: includes/class-admin.php:320
+#: includes/class-admin.php:328
 msgid "Corrected from the wrong keyboard"
 msgstr "اصلاح کیبورد اشتباه"
 
-#: includes/class-admin.php:324
+#: includes/class-admin.php:332
 msgid "What visitors search for"
 msgstr "بازدیدکننده‌ها دنبال چه هستند"
 
-#: includes/class-admin.php:324
+#: includes/class-admin.php:332
 msgid "Your own searches while you are logged in as a writer or manager, and those of search engines, are not counted."
 msgstr "جستجوهای خودتان وقتی با حساب نویسنده یا مدیر وارد شده‌اید و جستجوی ربات‌ها شمرده نمی‌شود."
 
-#: includes/class-admin.php:326
+#: includes/class-admin.php:334
 msgid "The report is turned off in the settings, so new searches are not counted."
 msgstr "گزارش در تنظیمات خاموش است و جستجوهای جدید شمرده نمی‌شوند."
 
-#: includes/class-admin.php:333
+#: includes/class-admin.php:341
 #, php-format
 msgid "Last %s days"
 msgstr "%s روز گذشته"
 
-#: includes/class-admin.php:344
+#: includes/class-admin.php:352
 msgid "No searches yet. They appear here as soon as visitors use the search box of your site."
 msgstr "هنوز جستجویی ثبت نشده است. همین که بازدیدکننده‌ها از جستجوی سایت استفاده کنند اینجا دیده می‌شود."
 
-#: includes/class-admin.php:349
+#: includes/class-admin.php:357
 msgid "Found nothing"
 msgstr "بدون نتیجه"
 
-#: includes/class-admin.php:349
+#: includes/class-admin.php:357
 msgid "Visitors want this and do not find it. If you have it under another name, add both names to the synonyms; otherwise it is an idea for a new page or product."
 msgstr "بازدیدکننده‌ها این‌ها را می‌خواهند و پیدا نمی‌کنند. اگر با نام دیگری در سایت هست، هر دو نام را به مترادف‌ها اضافه کنید؛ اگر نیست، ایده‌ای برای یک صفحه یا محصول جدید است."
 
-#: includes/class-admin.php:351
+#: includes/class-admin.php:359
 msgid "Edit the synonyms"
 msgstr "ویرایش مترادف‌ها"
 
-#: includes/class-admin.php:356
+#: includes/class-admin.php:364
 msgid "Most searched"
 msgstr "بیشترین جستجوها"
 
-#: includes/class-admin.php:360
+#: includes/class-admin.php:368
 msgid "Delete the report"
 msgstr "پاک کردن گزارش"
 
-#: includes/class-admin.php:360
+#: includes/class-admin.php:368
 msgid "Searches older than 90 days are deleted on their own."
 msgstr "جستجوهای قدیمی‌تر از ۹۰ روز خودکار پاک می‌شوند."
 
-#: includes/class-admin.php:364
+#: includes/class-admin.php:372
 msgid "Delete all recorded searches? This cannot be undone."
 msgstr "همه‌ی جستجوهای ثبت‌شده پاک شود؟ این کار برگشت ندارد."
 
-#: includes/class-admin.php:364
+#: includes/class-admin.php:372
 msgid "Delete all recorded searches"
 msgstr "پاک کردن همه‌ی جستجوها"
 
-#: includes/class-admin.php:381
+#: includes/class-admin.php:389
 msgid "Search"
 msgstr "عبارت"
 
-#: includes/class-admin.php:382 includes/class-admin.php:410 assets/js/seofa-admin.js:476
+#: includes/class-admin.php:390 includes/class-admin.php:418 assets/js/seofa-admin.js:476
 msgid "Times"
 msgstr "تعداد"
 
-#: includes/class-admin.php:384 includes/class-admin.php:412
+#: includes/class-admin.php:392 includes/class-admin.php:420
 msgid "Results"
 msgstr "نتیجه"
 
-#: includes/class-admin.php:386 includes/class-admin.php:414
+#: includes/class-admin.php:394 includes/class-admin.php:422
 msgid "Last time"
 msgstr "آخرین بار"
 
-#: includes/class-admin.php:398
+#: includes/class-admin.php:406
 #, php-format
 msgid "Typed with the wrong keyboard: %s times"
 msgstr "%s بار با کیبورد اشتباه نوشته شده"
 
-#: includes/class-admin.php:405
+#: includes/class-admin.php:413
 #, php-format
 msgid "On the Persian keyboard: %s"
 msgstr "با کیبورد فارسی: %s"
 
-#: includes/class-admin.php:412
+#: includes/class-admin.php:420
 msgid "Nothing"
 msgstr "هیچ"
 
-#: includes/class-admin.php:415
+#: includes/class-admin.php:423
 msgid "See it on the site"
 msgstr "دیدن در سایت"
 
-#: includes/class-admin.php:428
+#: includes/class-admin.php:436
 msgid "Fix the writing of the whole site"
 msgstr "اصلاح نگارش کل سایت"
 
-#: includes/class-admin.php:430
+#: includes/class-admin.php:438
 msgid "Open «Check and fix the site» and click «Check the whole site». Nothing changes in this step."
 msgstr "«بررسی و اصلاح سایت» را باز کنید و «بررسی کل سایت» را بزنید. در این مرحله چیزی تغییر نمی‌کند."
 
-#: includes/class-admin.php:431
+#: includes/class-admin.php:439
 msgid "Look through «Need a look». If a correction is wrong for your site, click «Ignore»; it is left alone from then on, everywhere."
 msgstr "فهرست «نیاز به نگاه» را مرور کنید. اگر اصلاحی برای سایت شما درست نیست، «نادیده بگیر» را بزنید؛ از آن به بعد همه‌جا دست‌نخورده می‌ماند."
 
-#: includes/class-admin.php:432
+#: includes/class-admin.php:440
 msgid "Try one post first with its own «Fix» button and look at it on the site. Then click «Fix the sure ones», and after your look also «Fix all»."
 msgstr "اول یک نوشته را با دکمه‌ی «اصلاح» خودش امتحان کنید و در سایت ببینید. بعد «اصلاح موارد مطمئن» و پس از مرور فهرست، «اصلاح همه» را بزنید."
 
-#: includes/class-admin.php:433
+#: includes/class-admin.php:441
 msgid "Keep the page open until it is done. If you use a cache plugin, clear the cache at the end."
 msgstr "تا پایان کار صفحه را باز نگه دارید. اگر افزونه‌ی کش دارید، در پایان کش را پاک کنید."
 
-#: includes/class-admin.php:438
+#: includes/class-admin.php:446
 msgid "Undo a correction"
 msgstr "برگرداندن یک اصلاح"
 
-#: includes/class-admin.php:440
+#: includes/class-admin.php:448
 msgid "Before each correction the old text is stored. Open «Backups and restore» and click «Restore» for a whole run, or for one post or category."
 msgstr "پیش از هر اصلاح، متن قبلی ذخیره می‌شود. «پشتیبان و بازگردانی» را باز کنید و برای کل یک نوبت، یا برای یک نوشته یا دسته، «بازگردانی» را بزنید."
 
-#: includes/class-admin.php:441
+#: includes/class-admin.php:449
 msgid "A post that you edited after the correction is not overwritten; you can restore it on its own if you want the old text back."
 msgstr "نوشته‌ای که بعد از اصلاح ویرایش کرده‌اید خودکار برنمی‌گردد؛ اگر متن قدیمی را می‌خواهید، همان یک نوشته را جداگانه بازگردانید."
 
-#: includes/class-admin.php:442
+#: includes/class-admin.php:450
 msgid "After several runs, restore the newest one first."
 msgstr "اگر چند نوبت اصلاح کرده‌اید، اول تازه‌ترین نوبت را بازگردانید."
 
-#: includes/class-admin.php:443
+#: includes/class-admin.php:451
 msgid "Backups are kept until you delete them. They hold only the name or title, text, short description, SEO title and meta description, so keep the normal backup of your site too."
 msgstr "پشتیبان‌ها تا وقتی خودتان حذفشان نکنید می‌مانند. فقط نام یا عنوان، متن، توضیح کوتاه، عنوان سئو و توضیحات متا را نگه می‌دارند؛ پس پشتیبان معمول سایت را هم داشته باشید."
 
-#: includes/class-admin.php:448
+#: includes/class-admin.php:456
 msgid "Fix one post while you write"
 msgstr "اصلاح یک نوشته هنگام نوشتن"
 
-#: includes/class-admin.php:450
+#: includes/class-admin.php:458
 msgid "Block editor: the «Persian writing (SEOfa)» section in the sidebar of the post."
 msgstr "ویرایشگر بلوکی: بخش «نگارش فارسی (سئوفا)» در نوار کناری نوشته."
 
-#: includes/class-admin.php:451
+#: includes/class-admin.php:459
 msgid "Categories and tags: the «Persian writing (SEOfa)» part of the edit page, under the description."
 msgstr "دسته‌ها و برچسب‌ها: بخش «نگارش فارسی (سئوفا)» در صفحه‌ی ویرایش، زیر توضیح."
 
-#: includes/class-admin.php:452
+#: includes/class-admin.php:460
 msgid "Classic editor and WooCommerce products: the «Persian writing (SEOfa)» box in the side column."
 msgstr "ویرایشگر کلاسیک و محصولات ووکامرس: کادر «نگارش فارسی (سئوفا)» در ستون کناری."
 
-#: includes/class-admin.php:453
+#: includes/class-admin.php:461
 msgid "Elementor: the button in the bottom corner of the editor."
 msgstr "المنتور: دکمه‌ی گوشه‌ی پایین ویرایشگر."
 
-#: includes/class-admin.php:454
+#: includes/class-admin.php:462
 msgid "If you turn on «Correct the sure mistakes when a post is saved» in the settings, you do not have to click for those."
 msgstr "اگر «اصلاح خودکار موارد مطمئن هنگام ذخیره» را در تنظیمات روشن کنید، برای آن‌ها نیازی به کلیک نیست."
 
-#: includes/class-admin.php:455
+#: includes/class-admin.php:463
 msgid "Save the post afterwards. These corrections are undone with the editor's own Undo or the post's revisions, not from «Backups and restore»."
 msgstr "بعد از آن نوشته را ذخیره کنید. این اصلاح‌ها با «واگرد» خود ویرایشگر یا رونوشت‌های نوشته برمی‌گردند، نه از «پشتیبان و بازگردانی»."
 
-#: includes/class-admin.php:460
+#: includes/class-admin.php:470
+msgid "Open «Internal links» and click «Find places for links». SEOfa looks for the focus keyphrases and titles of your pages, in every Persian spelling, in the texts of the others."
+msgstr "«لینک‌های داخلی» را باز کنید و «پیدا کردن جای لینک» را بزنید. سئوفا عبارت‌های کلیدی و عنوان صفحه‌های شما را با هر املای فارسی در متن صفحه‌های دیگر پیدا می‌کند."
+
+#: includes/class-admin.php:471
+msgid "Read each sentence, choose the ones where a link helps the reader, and click «Add the chosen links». Links that you do not choose are not added."
+msgstr "هر جمله را بخوانید، آن‌هایی را که لینک در آن‌ها به خواننده کمک می‌کند انتخاب کنید و «افزودن لینک‌های انتخاب‌شده» را بزنید. لینکی که انتخاب نکنید اضافه نمی‌شود."
+
+#: includes/class-admin.php:472
+msgid "Better keyphrases give better suggestions: a page without a focus keyphrase is only found by its title."
+msgstr "عبارت کلیدی بهتر، پیشنهاد بهتر می‌دهد: صفحه‌ای که عبارت کلیدی ندارد فقط با عنوانش پیدا می‌شود."
+
+#: includes/class-admin.php:473
+msgid "The new links are undone from «Backups and restore», like the corrections."
+msgstr "لینک‌های تازه هم مثل اصلاح‌ها از «پشتیبان و بازگردانی» برمی‌گردند."
+
+#: includes/class-admin.php:474
+msgid "While you write: the «Internal links (SEOfa)» section of the block editor and the classic editor."
+msgstr "هنگام نوشتن: بخش «لینک‌های داخلی (سئوفا)» در ویرایشگر بلوکی و ویرایشگر کلاسیک."
+
+#: includes/class-admin.php:479
 msgid "Site search"
 msgstr "جستجوی سایت"
 
-#: includes/class-admin.php:462
+#: includes/class-admin.php:481
 msgid "«Site searches» shows what visitors look for and what they do not find. The numbers start from the day this version was installed."
 msgstr "«جستجوهای سایت» نشان می‌دهد بازدیدکننده‌ها دنبال چه هستند و چه چیزی را پیدا نمی‌کنند. آمار از روز نصب این نسخه شروع می‌شود."
 
-#: includes/class-admin.php:463
+#: includes/class-admin.php:482
 msgid "When visitors use another name for something you have, add both names to the synonyms in the settings."
 msgstr "اگر بازدیدکننده‌ها چیزی را با نام دیگری جستجو می‌کنند، هر دو نام را در تنظیمات به مترادف‌ها اضافه کنید."
 
-#: includes/class-admin.php:464
+#: includes/class-admin.php:483
 msgid "A search typed with the wrong keyboard is corrected when it finds nothing, or when it has signs that English words do not have, such as «;jhf» for «کتاب»."
 msgstr "جستجو با کیبورد اشتباه وقتی اصلاح می‌شود که نتیجه‌ای نداشته باشد، یا نشانه‌هایی داشته باشد که در کلمه‌های انگلیسی نیست؛ مثل «;jhf» به جای «کتاب»."
 
-#: includes/class-admin.php:465
+#: includes/class-admin.php:484
 msgid "If your theme shows results while the visitor types, those are not in the report: only searches that open the results page are counted."
 msgstr "اگر قالب شما هنگام تایپ نتیجه نشان می‌دهد، آن‌ها در گزارش نیستند؛ فقط جستجوهایی شمرده می‌شوند که صفحه‌ی نتایج را باز کنند."
 
-#: includes/class-admin.php:470
+#: includes/class-admin.php:489
 msgid "Rank Math and Yoast SEO"
 msgstr "رنک‌مث و یوست سئو"
 
-#: includes/class-admin.php:472
+#: includes/class-admin.php:491
 msgid "There is nothing to click: the score understands Persian spellings as soon as SEOfa is active. The score changes only where the keyphrase was written in another form."
 msgstr "لازم نیست دکمه‌ای بزنید: از لحظه‌ی فعال شدن سئوفا، امتیاز سئو املاهای فارسی را می‌فهمد. امتیاز فقط جایی تغییر می‌کند که عبارت کلیدی به شکل دیگری نوشته شده باشد."
 
-#: includes/class-admin.php:473
+#: includes/class-admin.php:492
 msgid "The site check also lists posts without a focus keyphrase, without a meta description, or with the keyphrase of another post. SEOfa does not fill these in; that choice is yours."
 msgstr "بررسی سایت، نوشته‌های بدون عبارت کلیدی، بدون توضیحات متا یا با عبارت کلیدی تکراری را هم فهرست می‌کند. سئوفا این‌ها را پر نمی‌کند؛ انتخابش با شماست."
 
-#: includes/class-admin.php:486
+#: includes/class-admin.php:505
 msgid "Full guide on GitHub"
 msgstr "راهنمای کامل در گیت‌هاب"
 
-#: includes/class-admin.php:506
+#: includes/class-admin.php:525
 msgid "Creator of SEOfa. Follow the channel for tutorials, release news and support."
 msgstr "سازنده‌ی سئوفا. برای آموزش، خبر نسخه‌های تازه و پشتیبانی کانال را دنبال کنید."
+
+#: includes/class-links.php:64 assets/js/seofa-links-editor.js:269
+msgid "Internal links (SEOfa)"
+msgstr "لینک‌های داخلی (سئوفا)"
 
 #: includes/class-search-report.php:263
 msgid "You are not allowed to do this."
@@ -536,7 +572,7 @@ msgstr "نمایش بیشتر"
 msgid "You were logged out. Reload the page and log in again."
 msgstr "از سایت خارج شده‌اید. صفحه را دوباره باز کنید و وارد شوید."
 
-#: assets/js/seofa-admin.js:141
+#: assets/js/seofa-admin.js:141 assets/js/seofa-links-editor.js:153
 msgid "The server did not answer. Reload the page and try again."
 msgstr "سرور پاسخ نداد. صفحه را دوباره باز کنید و باز امتحان کنید."
 
@@ -582,7 +618,7 @@ msgstr "در حال اصلاح… این صفحه را باز نگه دارید.
 msgid "%1$s corrections in %2$s items were saved"
 msgstr "%1$s اصلاح در %2$s مورد ذخیره شد"
 
-#: assets/js/seofa-admin.js:365
+#: assets/js/seofa-admin.js:365 assets/js/seofa-admin.js:848
 msgid "The old texts are in the backups. If you use a cache plugin, clear the cache now."
 msgstr "متن‌های قبلی در بخش پشتیبان هستند. اگر افزونه‌ی کش دارید، حالا کش را پاک کنید."
 
@@ -590,11 +626,11 @@ msgstr "متن‌های قبلی در بخش پشتیبان هستند. اگر �
 msgid "Not corrected"
 msgstr "اصلاح نشد"
 
-#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:530 assets/js/seofa-admin.js:546 assets/js/seofa-admin.js:599 assets/js/seofa-admin.js:759 assets/js/seofa-writing-elementor.js:65
+#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:530 assets/js/seofa-admin.js:546 assets/js/seofa-admin.js:599 assets/js/seofa-admin.js:832 assets/js/seofa-admin.js:854 assets/js/seofa-admin.js:1044 assets/js/seofa-writing-elementor.js:65
 msgid "Title"
 msgstr "عنوان"
 
-#: assets/js/seofa-admin.js:371
+#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:854
 msgid "Reason"
 msgstr "دلیل"
 
@@ -645,7 +681,7 @@ msgstr "اصلاح موارد مطمئن (%s)"
 msgid "Fix all, also those that need a look (%s)"
 msgstr "اصلاح همه، حتی موارد نیازمند نگاه (%s)"
 
-#: assets/js/seofa-admin.js:463
+#: assets/js/seofa-admin.js:463 assets/js/seofa-admin.js:818
 msgid "Check again"
 msgstr "بررسی دوباره"
 
@@ -657,11 +693,11 @@ msgstr "الان"
 msgid "Corrected"
 msgstr "بعد از اصلاح"
 
-#: assets/js/seofa-admin.js:477 assets/js/seofa-admin.js:500 assets/js/seofa-writing-classic.js:190 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:257
+#: assets/js/seofa-admin.js:477 assets/js/seofa-admin.js:500 assets/js/seofa-links-editor.js:136 assets/js/seofa-writing-classic.js:190 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:257
 msgid "Ignore"
 msgstr "نادیده بگیر"
 
-#: assets/js/seofa-admin.js:505 assets/js/seofa-admin.js:690
+#: assets/js/seofa-admin.js:505 assets/js/seofa-admin.js:975
 #, php-format
 msgid "%1$s in %2$s items"
 msgstr "%1$s بار در %2$s مورد"
@@ -689,7 +725,7 @@ msgstr "این‌ها با هر معنایی از جمله درست‌اند: ح
 msgid "Posts and categories with corrections (%s)"
 msgstr "نوشته‌ها و دسته‌های دارای اصلاح (%s)"
 
-#: assets/js/seofa-admin.js:530 assets/js/seofa-admin.js:546 assets/js/seofa-admin.js:677 assets/js/seofa-admin.js:759
+#: assets/js/seofa-admin.js:530 assets/js/seofa-admin.js:546 assets/js/seofa-admin.js:962 assets/js/seofa-admin.js:1044
 msgid "Corrections"
 msgstr "اصلاح‌ها"
 
@@ -767,71 +803,203 @@ msgstr "ذخیره"
 msgid "This image already has an alternative text"
 msgstr "این تصویر متن جایگزین دارد"
 
-#: assets/js/seofa-admin.js:671
-msgid "Each time you correct texts from the site check, the old ones are stored here."
-msgstr "هر بار که از بررسی سایت متنی را اصلاح می‌کنید، متن قبلی اینجا ذخیره می‌شود."
+#: assets/js/seofa-admin.js:674
+msgid "Links between your own pages help visitors and Google find them. SEOfa finds sentences that mention another page of your site, and pages that no text links to. This step changes nothing."
+msgstr "لینک بین صفحه‌های خودتان کمک می‌کند بازدیدکننده و گوگل آن‌ها را پیدا کنند. سئوفا جمله‌هایی را پیدا می‌کند که به صفحه‌ی دیگری از سایت شما اشاره دارند، و صفحه‌هایی را که هیچ متنی به آن‌ها لینک نداده است. در این مرحله چیزی تغییر نمی‌کند."
 
-#: assets/js/seofa-admin.js:675
+#: assets/js/seofa-admin.js:676
+msgid "Find places for links"
+msgstr "پیدا کردن جای لینک"
+
+#: assets/js/seofa-admin.js:681
+msgid "Reading the pages…"
+msgstr "در حال خواندن صفحه‌ها…"
+
+#: assets/js/seofa-admin.js:773
+#, php-format
+msgid "Add %s links to your pages? The old texts are stored first, and you can restore them."
+msgstr "%s لینک به صفحه‌های شما اضافه شود؟ اول از متن‌های قبلی پشتیبان گرفته می‌شود و می‌توانید برشان گردانید."
+
+#: assets/js/seofa-admin.js:785
+#, php-format
+msgid "Add the chosen links (%s)"
+msgstr "افزودن لینک‌های انتخاب‌شده (%s)"
+
+#: assets/js/seofa-admin.js:791
+msgid "Suggestions for links"
+msgstr "پیشنهادهای لینک"
+
+#: assets/js/seofa-admin.js:791
+msgid "Choose the sentences where a link helps the reader. Pages with the fewest links come first, and only a few links are suggested on each page."
+msgstr "جمله‌هایی را انتخاب کنید که لینک در آن‌ها به خواننده کمک می‌کند. صفحه‌هایی که کمترین لینک را گرفته‌اند اول می‌آیند و برای هر صفحه فقط چند لینک پیشنهاد می‌شود."
+
+#: assets/js/seofa-admin.js:793
+msgid "pages read"
+msgstr "صفحه خوانده شد"
+
+#: assets/js/seofa-admin.js:794
+msgid "suggested links"
+msgstr "لینک پیشنهادی"
+
+#: assets/js/seofa-admin.js:795
+msgid "pages that no text links to"
+msgstr "صفحه بدون لینک از متن‌ها"
+
+#: assets/js/seofa-admin.js:797
+msgid "Sentence"
+msgstr "جمله"
+
+#: assets/js/seofa-admin.js:797
+msgid "Link to"
+msgstr "لینک به"
+
+#: assets/js/seofa-admin.js:802
+#, php-format
+msgid "Link «%1$s» to «%2$s»"
+msgstr "لینک «%1$s» به «%2$s»"
+
+#: assets/js/seofa-admin.js:808
+msgid "In:"
+msgstr "در:"
+
+#: assets/js/seofa-admin.js:814
+#, php-format
+msgid "linked from %s pages"
+msgstr "از %s صفحه لینک دارد"
+
+#: assets/js/seofa-admin.js:814
+msgid "no links yet"
+msgstr "هنوز لینکی ندارد"
+
+#: assets/js/seofa-admin.js:817
+msgid "No places for new links were found. SEOfa looks for the focus keyphrases and titles of your pages in the texts of the others; more focus keyphrases give more suggestions."
+msgstr "جایی برای لینک تازه پیدا نشد. سئوفا عبارت‌های کلیدی و عنوان صفحه‌های شما را در متن صفحه‌های دیگر جستجو می‌کند؛ هر چه عبارت کلیدی بیشتری وارد کرده باشید، پیشنهاد بیشتری می‌گیرید."
+
+#: assets/js/seofa-admin.js:824
+#, php-format
+msgid "Pages that no text links to (%s)"
+msgstr "صفحه‌هایی که هیچ متنی به آن‌ها لینک نداده (%s)"
+
+#: assets/js/seofa-admin.js:824
+msgid "These pages are not linked from the text of any page that was read, nor from a menu. Lists such as the blog, categories and related posts are not counted."
+msgstr "به این صفحه‌ها نه از متن صفحه‌های خوانده‌شده لینکی هست و نه از منوها. فهرست‌هایی مثل وبلاگ، دسته‌ها و نوشته‌های مرتبط حساب نشده‌اند."
+
+#: assets/js/seofa-admin.js:826
+#, php-format
+msgid "Pages that link to no other page (%s)"
+msgstr "صفحه‌هایی که به هیچ صفحه‌ی دیگری لینک ندارند (%s)"
+
+#: assets/js/seofa-admin.js:826
+msgid "A visitor who has read one of these has nowhere to go next. Add a link to a related page where it fits."
+msgstr "کسی که یکی از این‌ها را خوانده راهی به صفحه‌ی بعدی ندارد. هر جا مناسب است به یک صفحه‌ی مرتبط لینک بدهید."
+
+#: assets/js/seofa-admin.js:847
+#, php-format
+msgid "%1$s links were added in %2$s pages"
+msgstr "%1$s لینک در %2$s صفحه اضافه شد"
+
+#: assets/js/seofa-admin.js:853
+msgid "Not added"
+msgstr "اضافه نشد"
+
+#: assets/js/seofa-admin.js:863
+msgid "Adding the links… Keep this page open."
+msgstr "در حال افزودن لینک‌ها… این صفحه را باز نگه دارید."
+
+#: assets/js/seofa-admin.js:911
+msgid "The sentence has changed"
+msgstr "جمله تغییر کرده است"
+
+#: assets/js/seofa-admin.js:956
+msgid "Each time you correct texts from the site check or add internal links, the old texts are stored here."
+msgstr "هر بار که از بررسی سایت متنی را اصلاح کنید یا لینک داخلی اضافه کنید، متن‌های قبلی اینجا نگه داشته می‌شوند."
+
+#: assets/js/seofa-admin.js:960
 msgid "There are no backups yet."
 msgstr "هنوز نسخه‌ی پشتیبانی نیست."
 
-#: assets/js/seofa-admin.js:677
+#: assets/js/seofa-admin.js:962
 msgid "Date"
 msgstr "تاریخ"
 
-#: assets/js/seofa-admin.js:677
+#: assets/js/seofa-admin.js:962
 msgid "Size"
 msgstr "حجم"
 
-#: assets/js/seofa-admin.js:692
+#: assets/js/seofa-admin.js:977
 #, php-format
 msgid "%s restored"
 msgstr "%s مورد بازگردانی شده"
 
-#: assets/js/seofa-admin.js:695 assets/js/seofa-admin.js:777
+#: assets/js/seofa-admin.js:980 assets/js/seofa-admin.js:1062
 msgid "Restore"
 msgstr "بازگردانی"
 
-#: assets/js/seofa-admin.js:696
+#: assets/js/seofa-admin.js:981
 msgid "Put the old texts of this run back? Those that were edited after the correction are left as they are."
 msgstr "متن‌های قبلی این نوبت برگردند؟ مواردی که بعد از اصلاح ویرایش شده‌اند دست‌نخورده می‌مانند."
 
-#: assets/js/seofa-admin.js:700
+#: assets/js/seofa-admin.js:985
 msgid "List"
 msgstr "فهرست"
 
-#: assets/js/seofa-admin.js:703
+#: assets/js/seofa-admin.js:988
 msgid "Delete"
 msgstr "حذف"
 
-#: assets/js/seofa-admin.js:704
+#: assets/js/seofa-admin.js:989
 msgid "Delete this backup for good? The site stays as it is, but this run can no longer be undone."
 msgstr "این پشتیبان برای همیشه حذف شود؟ سایت همین‌طور که هست می‌ماند، ولی این نوبت دیگر قابل بازگردانی نیست."
 
-#: assets/js/seofa-admin.js:706
+#: assets/js/seofa-admin.js:991
 msgid "The backup was deleted."
 msgstr "نسخه‌ی پشتیبان حذف شد."
 
-#: assets/js/seofa-admin.js:717
+#: assets/js/seofa-admin.js:1002
 msgid "Restoring… Keep this page open."
 msgstr "در حال بازگردانی… این صفحه را باز نگه دارید."
 
-#: assets/js/seofa-admin.js:755
+#: assets/js/seofa-admin.js:1040
 #, php-format
 msgid "%1$s of %2$s items were restored."
 msgstr "%1$s از %2$s مورد بازگردانی شد."
 
-#: assets/js/seofa-admin.js:756
+#: assets/js/seofa-admin.js:1041
 msgid "Back to the list"
 msgstr "برگشت به فهرست"
 
-#: assets/js/seofa-admin.js:760 assets/js/seofa-admin.js:770
+#: assets/js/seofa-admin.js:1045 assets/js/seofa-admin.js:1055
 msgid "Restored"
 msgstr "بازگردانی شد"
 
-#: assets/js/seofa-admin.js:766
+#: assets/js/seofa-admin.js:1051
 msgid "It was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first."
 msgstr "بعد از اصلاح ویرایش شده است. باز هم متن قبلی برگردد؟ متن فعلی اول به‌عنوان پشتیبان جدید ذخیره می‌شود."
+
+#: assets/js/seofa-links-editor.js:111
+msgid "Finds places in this text that can link to other pages of your site."
+msgstr "جاهایی از این متن را پیدا می‌کند که می‌توانند به صفحه‌های دیگر سایت شما لینک بدهند."
+
+#: assets/js/seofa-links-editor.js:112
+msgid "Suggest links"
+msgstr "پیشنهاد لینک"
+
+#: assets/js/seofa-links-editor.js:118 assets/js/seofa-writing-classic.js:165 assets/js/seofa-writing-panel.js:295
+#, php-format
+msgid "Suggestions: %d"
+msgstr "پیشنهادها: %d"
+
+#: assets/js/seofa-links-editor.js:119
+msgid "No places for a new link. SEOfa looks for the focus keyphrase and the title of your other pages in this text."
+msgstr "جایی برای لینک تازه نیست. سئوفا عبارت کلیدی و عنوان صفحه‌های دیگر شما را در این متن جستجو می‌کند."
+
+#: assets/js/seofa-links-editor.js:132
+msgid "Add link"
+msgstr "افزودن لینک"
+
+#: assets/js/seofa-links-editor.js:147
+msgid "Reading the pages of your site…"
+msgstr "در حال خواندن صفحه‌های سایت شما…"
 
 #: assets/js/seofa-writing-classic.js:38 assets/js/seofa-writing-panel.js:49
 msgid "Short description"
@@ -848,11 +1016,6 @@ msgstr "توضیحات متا"
 #: assets/js/seofa-writing-classic.js:160 assets/js/seofa-writing-elementor.js:169 assets/js/seofa-writing-panel.js:288
 msgid "No suggestions. The Persian text looks fine."
 msgstr "پیشنهادی نیست؛ متن فارسی درست به نظر می‌رسد."
-
-#: assets/js/seofa-writing-classic.js:165 assets/js/seofa-writing-panel.js:295
-#, php-format
-msgid "Suggestions: %d"
-msgstr "پیشنهادها: %d"
 
 #: assets/js/seofa-writing-classic.js:167 assets/js/seofa-writing-elementor.js:173 assets/js/seofa-writing-panel.js:310
 msgid "Fix all"

@@ -5,7 +5,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.9.0
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,7 @@ Source code: [github.com/hparviz/SEOFa](https://github.com/hparviz/SEOFa)
 * A report of what visitors search for and what they do not find.
 * A Persian writing checker in the block editor, the classic editor and Elementor.
 * One check for the whole site, with corrections you see first and a backup you can restore.
+* Suggestions for internal links that recognise every Persian spelling, and a list of pages that no text links to.
 * A list of pages without a keyphrase or meta description, and of images without an alternative text.
 * English and Persian interface.
 
@@ -102,9 +103,17 @@ The check also lists published pages without a focus keyphrase, without a meta d
 
 **Images:** alternative texts, captions and descriptions of the media library are checked too, and images without an alternative text are listed with a field to write one.
 
+= Internal links =
+
+SEOfa > Internal links reads your published pages and finds sentences that mention the focus keyphrase or title of another page, in every Persian spelling: «ترازوهای ديجيتال» can link to the page about «ترازو دیجیتال». Choose the links you want and add them with one click; the old text is stored first and can be put back.
+
+Pages with the fewest links come first, a page gets only a few suggestions, and headings, existing links, code and special blocks are left alone. You also see which pages no text links to, and which pages link to no other page.
+
+The block editor and the classic editor have the same suggestions for the text you are writing.
+
 = Privacy =
 
-SEOfa sends nothing about your site or its visitors anywhere. The settings are one option, and the backups of corrected texts are in one table of your own database (`seofa_backups`) until you delete them.
+SEOfa sends nothing about your site or its visitors anywhere. The settings are one option, and the backups of changed texts are in one table of your own database (`seofa_backups`) until you delete them.
 
 The report of site searches is in the table `seofa_searches` of your own database for 90 days. It has no IP address, account, browser or time of the visitor, and searches that contain an email address, a web address or a number of 7 digits or more are not stored. You can turn the report off in the settings and delete it with one click. SEOfa suggests a text for your privacy policy under Settings > Privacy.
 
@@ -146,6 +155,12 @@ Publish a new post with a Persian title such as «لپ‌تاپ استوک». Th
 3. Fix one post first and look at it. Then click "Fix the sure ones" or "Fix all", and clear the cache if you use a cache plugin.
 4. To undo, open "Backups and restore" and click "Restore".
 
+= Internal links =
+
+1. Open SEOfa > Internal links and click "Find places for links". This changes nothing.
+2. Choose the sentences where a link helps the reader and click "Add the chosen links". Clear the cache if you use a cache plugin.
+3. To undo, open "Backups and restore" and click "Restore".
+
 = Site search =
 
 Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ» or «كتاب»: posts and products written «لپ‌تاپ» or «کتاب» are found.
@@ -156,11 +171,11 @@ After a few days open SEOfa > Site searches. When visitors use another name for 
 
 = Does SEOfa change my content? =
 
-Not on its own, unless you turn on «Correct the sure mistakes when a post is saved» in the settings. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all". In an editor nothing is saved until you save the post. On the "Check and fix the site" page the corrections are saved at once, after the old text is stored as a backup.
+Not on its own, unless you turn on «Correct the sure mistakes when a post is saved» in the settings. The keyphrase matching only changes the in-memory copy of the text that Rank Math or Yoast SEO analyse, and the search only changes the database query. The writing checker changes your text only when you click "Fix" or "Fix all". In an editor nothing is saved until you save the post. Internal links are only added when you choose them. On the "Check and fix the site" and "Internal links" pages your changes are saved at once, after the old text is stored as a backup.
 
 = Can I undo a correction? =
 
-Yes. Corrections made on the "Check and fix the site" page are undone under "Backups and restore". Corrections made in an editor are undone with the editor's Undo or the post's revisions. The backups hold only the texts that SEOfa changes, so keep a normal backup of your site too.
+Yes. Corrections made on the "Check and fix the site" page and links added on the "Internal links" page are undone under "Backups and restore". Corrections made in an editor are undone with the editor's Undo or the post's revisions. The backups hold only the texts that SEOfa changes, so keep a normal backup of your site too.
 
 = Will my existing URLs change? =
 
@@ -191,8 +206,14 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 5. Backups: put back a whole run or one post.
 6. Images without an alternative text, with a field to write one.
 7. Settings: turn off what you do not need.
+8. Internal links: sentences that can link to another page of your site.
 
 == Changelog ==
+
+= 0.10.0 =
+* New: internal links. SEOfa finds sentences that mention another page of your site, in every Persian spelling, and adds the links you choose, with a backup.
+* New: a list of pages that no text links to, and of pages that link to no other page.
+* New: suggestions for links in the block editor and the classic editor.
 
 = 0.9.0 =
 * Faster: the Persian site search is 2 to 15 times faster on MySQL 8 and MariaDB, and a very long post no longer slows it down.

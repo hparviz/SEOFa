@@ -5,11 +5,11 @@
  * correction reads the post again, sends only the small edits, and the server stores the old text first
  * (class-site-content.php, class-backups.php). The DOM is built with textContent only.
  */
-( function ( W, B, config ) {
+( function ( W, B, L, config ) {
 	'use strict';
 
 	var app = document.getElementById( 'seofa-app' );
-	if ( ! app || ! W || ! B || ! config || ! window.wp || ! wp.i18n ) {
+	if ( ! app || ! W || ! B || ! L || ! config || ! window.wp || ! wp.i18n ) {
 		return;
 	}
 
@@ -663,12 +663,297 @@
 		);
 	}
 
+	/* ------------------------------------------------------------------ Internal links */
+
+	// targets: pages that can be linked to; map: address => target; menus: { id: true };
+	// pages: { id, target, links: { id: true }, found: [ place ], text } for each page that was read.
+	var site = null;
+
+	function linksStart( message ) {
+		show( app, el( 'section', { className: 'seofa-card' },
+			head( 'dashicons-admin-links', __( 'Internal links', 'seofa' ), __( 'Links between your own pages help visitors and Google find them. SEOfa finds sentences that mention another page of your site, and pages that no text links to. This step changes nothing.', 'seofa' ) ),
+			message && el( 'p', { className: 'seofa-bad', role: 'alert' }, message ),
+			button( __( 'Find places for links', 'seofa' ), linksScan, true )
+		) );
+	}
+
+	function linksScan() {
+		var bar = progressBar( __( 'Reading the pages…', 'seofa' ) );
+		var stopped = false;
+		show( app, el( 'section', { className: 'seofa-card' }, bar.node ) );
+		bar.onStop( function () {
+			stopped = true;
+		} );
+		site = { targets: [], menus: {}, pages: [] };
+		var linked = [];
+		( function next( page ) {
+			return request( 'targets', { page: page } ).then( function ( answer ) {
+				site.targets = site.targets.concat( answer.items );
+				linked = linked.concat( answer.linked || [] );
+				return answer.more && ! stopped ? next( page + 1 ) : null;
+			} );
+		} )( 1 ).then( function () {
+			site.map = L.index( site.targets, config.home );
+			site.menus = L.linked( linked, site.map, config.home );
+			if ( stopped ) {
+				return null;
+			}
+			var ids = site.targets.filter( function ( t ) {
+				return typeof t.id === 'number';
+			} ).map( function ( t ) {
+				return t.id;
+			} );
+			var job = inGroups( ids, config.batch, function ( group ) {
+				return request( 'link_items', { ids: group } ).then( function ( list ) {
+					list.forEach( function ( data ) {
+						site.pages.push( examineLinks( data ) );
+					} );
+				} );
+			}, bar.update, 2 );
+			bar.onStop( job.stop );
+			return job.promise;
+		} ).then( function () {
+			if ( stopped ) {
+				linksStart();
+				return;
+			}
+			linksResults();
+		} ).catch( function ( e ) {
+			linksStart( errorText( e ) );
+		} );
+	}
+
+	function targetOf( id ) {
+		return site.targets.filter( function ( t ) {
+			return t.id === id;
+		} )[ 0 ];
+	}
+
+	/** What a page links to, and what more it could link to. */
+	function examineLinks( data ) {
+		var target = targetOf( data.id );
+		var urls = data.hrefs;
+		var found = [];
+		var seen = {};
+		data.fields.forEach( function ( field ) {
+			urls = urls.concat( L.hrefs( field.text ) );
+		} );
+		var links = L.linked( urls, site.map, config.home );
+		var free = site.targets.filter( function ( t ) {
+			return ! links[ t.id ];
+		} );
+		data.fields.forEach( function ( field ) {
+			L.find( field.text, free, target ).forEach( function ( place ) {
+				if ( ! seen[ place.target.id ] ) {
+					seen[ place.target.id ] = true;
+					found.push( place );
+				}
+			} );
+		} );
+		return { id: data.id, target: target, links: links, found: found, text: data.fields.length > 0 };
+	}
+
+	function linkCell( target ) {
+		return el( 'td', {}, target.edit ? el( 'a', { href: target.edit, target: '_blank', rel: 'noopener' }, target.title ) : target.title, el( 'small', {}, target.type ) );
+	}
+
+	function linksResults( log ) {
+		var plan = L.plan( site.pages );
+		var chosenLinks = [];
+		var alone = site.targets.filter( function ( t ) {
+			return typeof t.id === 'number' && ! t.skip && ! plan.inbound[ t.id ] && ! site.menus[ t.id ];
+		} );
+		var silent = site.pages.filter( function ( page ) {
+			return page.text && ! Object.keys( page.links ).some( function ( id ) {
+				return id !== String( page.id );
+			} );
+		} );
+		var add = button( '', function () {
+			/* translators: %s: number of links */
+			if ( window.confirm( sprintf( __( 'Add %s links to your pages? The old texts are stored first, and you can restore them.', 'seofa' ), number( chosenLinks.length ) ) ) ) {
+				addLinks( chosenLinks );
+			}
+		}, true );
+		function choose( s, on ) {
+			chosenLinks = chosenLinks.filter( function ( other ) {
+				return other !== s;
+			} );
+			if ( on ) {
+				chosenLinks.push( s );
+			}
+			/* translators: %s: number of links */
+			add.textContent = sprintf( __( 'Add the chosen links (%s)', 'seofa' ), number( chosenLinks.length ) );
+			add.disabled = ! chosenLinks.length;
+		}
+		choose( null, false );
+
+		var card = el( 'section', { className: 'seofa-card' },
+			head( 'dashicons-admin-links', __( 'Suggestions for links', 'seofa' ), __( 'Choose the sentences where a link helps the reader. Pages with the fewest links come first, and only a few links are suggested on each page.', 'seofa' ) ),
+			el( 'div', { className: 'seofa-stats' },
+				el( 'div', {}, el( 'strong', {}, number( site.pages.length ) ), __( 'pages read', 'seofa' ) ),
+				el( 'div', {}, el( 'strong', {}, number( plan.list.length ) ), __( 'suggested links', 'seofa' ) ),
+				el( 'div', {}, el( 'strong', {}, number( alone.length ) ), __( 'pages that no text links to', 'seofa' ) )
+			),
+			plan.list.length ? table( [ '', __( 'Sentence', 'seofa' ), __( 'Link to', 'seofa' ) ], plan.list, function ( s ) {
+				var box = el( 'input', { type: 'checkbox', onchange: function () {
+					choose( s, this.checked );
+				} } );
+				/* translators: 1: words that become a link, 2: title of a page */
+				box.setAttribute( 'aria-label', sprintf( __( 'Link «%1$s» to «%2$s»', 'seofa' ), s.place.text, s.place.target.title ) );
+				var inbound = plan.inbound[ s.place.target.id ] || 0;
+				return el( 'tr', {},
+					el( 'td', { className: 'seofa-pick' }, box ),
+					el( 'td', {},
+						el( 'div', { dir: 'auto' }, s.place.before, el( 'ins', {}, s.place.text ), s.place.after ),
+						el( 'small', {}, __( 'In:', 'seofa' ), ' ', el( 'a', { href: s.page.target.edit, target: '_blank', rel: 'noopener' }, s.page.target.title ) )
+					),
+					el( 'td', {},
+						el( 'a', { href: s.place.target.url, target: '_blank', rel: 'noopener' }, s.place.target.title ),
+						el( 'small', {}, s.place.target.type, ' · ',
+							/* translators: %s: number of pages */
+							inbound ? sprintf( __( 'linked from %s pages', 'seofa' ), number( inbound ) ) : __( 'no links yet', 'seofa' ) )
+					)
+				);
+			} ) : el( 'p', {}, __( 'No places for new links were found. SEOfa looks for the focus keyphrases and titles of your pages in the texts of the others; more focus keyphrases give more suggestions.', 'seofa' ) ),
+			el( 'div', { className: 'seofa-row' + ( plan.list.length ? ' seofa-sticky' : '' ) }, plan.list.length ? add : null, button( __( 'Check again', 'seofa' ), linksScan ) )
+		);
+
+		var lists = el( 'section', { className: 'seofa-card' } );
+		[
+			/* translators: %s: number of pages */
+			[ __( 'Pages that no text links to (%s)', 'seofa' ), __( 'These pages are not linked from the text of any page that was read, nor from a menu. Lists such as the blog, categories and related posts are not counted.', 'seofa' ), alone ],
+			/* translators: %s: number of pages */
+			[ __( 'Pages that link to no other page (%s)', 'seofa' ), __( 'A visitor who has read one of these has nowhere to go next. Add a link to a related page where it fits.', 'seofa' ), silent.map( function ( page ) {
+				return page.target;
+			} ) ],
+		].forEach( function ( l ) {
+			if ( l[ 2 ].length ) {
+				lists.appendChild( el( 'details', {}, el( 'summary', {}, sprintf( l[ 0 ], number( l[ 2 ].length ) ) ), el( 'p', {}, l[ 1 ] ),
+					table( [ __( 'Title', 'seofa' ) ], l[ 2 ], function ( t ) {
+						return el( 'tr', {}, linkCell( t ) );
+					} ) ) );
+			}
+		} );
+		show( app, linksReport( log ), card, lists.firstChild ? lists : null );
+	}
+
+	function linksReport( log ) {
+		if ( ! log ) {
+			return null;
+		}
+		var node = el( 'section', { className: 'seofa-card', role: 'status' },
+			head( 'dashicons-yes-alt',
+				/* translators: 1: number of links, 2: number of pages */
+				sprintf( __( '%1$s links were added in %2$s pages', 'seofa' ), number( log.links ), number( log.pages ) ),
+				__( 'The old texts are in the backups. If you use a cache plugin, clear the cache now.', 'seofa' ) ),
+			log.error && el( 'p', { className: 'seofa-bad' }, log.error ),
+			log.pages ? el( 'p', {}, el( 'a', { className: 'button', href: config.backups }, __( 'Backups and restore', 'seofa' ) ) ) : null
+		);
+		if ( log.problems.length ) {
+			node.appendChild( el( 'h3', {}, __( 'Not added', 'seofa' ) ) );
+			node.appendChild( table( [ __( 'Title', 'seofa' ), __( 'Reason', 'seofa' ) ], log.problems, function ( p ) {
+				return el( 'tr', {}, linkCell( p[ 0 ] ), el( 'td', {}, p[ 1 ] ) );
+			} ) );
+		}
+		return node;
+	}
+
+	/** Add the chosen links, page by page. */
+	function addLinks( list ) {
+		var bar = progressBar( __( 'Adding the links… Keep this page open.', 'seofa' ) );
+		var log = { links: 0, pages: 0, problems: [] };
+		var run = '';
+		var wanted = {};
+		var queue = [];
+		list.forEach( function ( s ) {
+			if ( ! wanted[ s.page.id ] ) {
+				wanted[ s.page.id ] = [];
+				queue.push( s.page );
+			}
+			wanted[ s.page.id ].push( s.place.target );
+		} );
+		show( app, el( 'section', { className: 'seofa-card' }, bar.node ) );
+		window.scrollTo( 0, 0 );
+		var job = inGroups( queue, config.batch, function ( group ) {
+			// Read the pages again: they may have been edited since the check.
+			return request( 'link_items', { ids: group.map( function ( page ) {
+				return page.id;
+			} ) } ).then( function ( fresh ) {
+				var posts = [];
+				var counts = {};
+				group.forEach( function ( page ) {
+					var data = fresh.filter( function ( d ) {
+						return d.id === page.id;
+					} )[ 0 ];
+					var left = wanted[ page.id ];
+					var fields = [];
+					( data ? data.fields : [] ).forEach( function ( field ) {
+						var places = L.find( field.text, left, page.target ).sort( function ( a, b ) {
+							return a.start - b.start;
+						} );
+						if ( places.length ) {
+							left = left.filter( function ( t ) {
+								return ! places.some( function ( p ) {
+									return p.target === t;
+								} );
+							} );
+							var at = B.toBytes( field.text, places );
+							fields.push( { key: field.key, md5: field.md5, links: places.map( function ( p, i ) {
+								return { start: at[ i ][ 0 ], end: at[ i ][ 1 ], target: p.target.id };
+							} ) } );
+						}
+					} );
+					counts[ page.id ] = wanted[ page.id ].length - left.length;
+					if ( fields.length ) {
+						posts.push( { id: page.id, fields: fields } );
+					}
+					if ( left.length ) {
+						log.problems.push( [ page.target, data ? __( 'The sentence has changed', 'seofa' ) : RESULTS.denied ] );
+					}
+				} );
+				// Not tried again: when the answer is lost, the links may have been added.
+				return posts.length ? request( 'add_links', { run: run, posts: posts }, true ).then( function ( answer ) {
+					run = answer.run;
+					var good = [];
+					posts.forEach( function ( post ) {
+						var page = group.filter( function ( p ) {
+							return p.id === post.id;
+						} )[ 0 ];
+						var result = answer.results[ post.id ] || 'failed';
+						if ( result === 'later' ) {
+							queue.push( page );
+						} else if ( result === 'done' ) {
+							log.pages++;
+							log.links += counts[ post.id ];
+							good.push( post.id );
+						} else {
+							log.problems.push( [ page.target, RESULTS[ result === 'changed' ? 'failed' : result ] || RESULTS.failed ] );
+						}
+					} );
+					return good.length ? request( 'link_items', { ids: good } ).then( function ( after ) {
+						after.forEach( function ( data ) {
+							site.pages = site.pages.map( function ( page ) {
+								return page.id === data.id ? examineLinks( data ) : page;
+							} );
+						} );
+					} ) : null;
+				} ) : null;
+			} );
+		}, bar.update );
+		bar.onStop( job.stop );
+		job.promise.catch( function ( e ) {
+			log.error = errorText( e );
+		} ).then( function () {
+			linksResults( log );
+		} );
+	}
+
 	/* ------------------------------------------------------------------ Backups */
 
 	function backups( message ) {
 		request( 'runs' ).then( function ( runs ) {
 			var card = el( 'section', { className: 'seofa-card' },
-				head( 'dashicons-backup', __( 'Backups and restore', 'seofa' ), __( 'Each time you correct texts from the site check, the old ones are stored here.', 'seofa' ) ),
+				head( 'dashicons-backup', __( 'Backups and restore', 'seofa' ), __( 'Each time you correct texts from the site check or add internal links, the old texts are stored here.', 'seofa' ) ),
 				message && el( 'p', { role: 'status' }, el( 'strong', {}, message ) )
 			);
 			if ( ! runs.length ) {
@@ -792,7 +1077,9 @@
 
 	if ( app.getAttribute( 'data-tab' ) === 'backups' ) {
 		backups();
+	} else if ( app.getAttribute( 'data-tab' ) === 'links' ) {
+		linksStart();
 	} else {
 		start();
 	}
-} )( window.SEOfaWriting, window.SEOfaBulk, window.seofaAdmin );
+} )( window.SEOfaWriting, window.SEOfaBulk, window.SEOfaLinks, window.seofaAdmin );
