@@ -9,9 +9,11 @@
  *   mi       «می شود» → «می‌شود»          ZWNJ after the verb prefix می/نمی
  *            «می‌ شود», «میشود» → «می‌شود»
  *   plural   «کتاب ها» → «کتاب‌ها»        ZWNJ before ها/های/… and ترین
+ *            «راهها», «کتابهای»           the same where it is joined
  *   suffix   «حرفه ای» → «حرفه‌ای»        ZWNJ before ای/ی after ه, and before تر
  *            «کرده اند» → «کرده‌اند»      and before ام/ایم/اید/اند after ه
  *   letters  «كتاب» → «کتاب»               Arabic ي/ى/ك → Persian ی/ک
+ *            «ﮐﺘﺎﺏ» → «کتاب»               shapes of letters, from a text copied out of a PDF
  *   punct    «سلام ،» → «سلام،»            no space before Persian punctuation; a space after it
  *   quotes   "سلام" → «سلام»               Persian quotation marks
  *
@@ -30,8 +32,11 @@
 
 	var ZWNJ = '\u200c';
 	// Letters of a Persian/Arabic word, and the marks that may sit on them.
-	var L = '\\u0621-\\u063A\\u0641-\\u064A\\u066E-\\u06D3\\u06D5\\u06FA-\\u06FC\\u06FF';
+	var L = '\\u0621-\\u063A\\u0641-\\u064A\\u066E-\\u06D3\\u06D5\\u06FA-\\u06FC\\u06FF\\uFEF5-\\uFEFC';
 	var W = L + '\\u064B-\\u0652\\u0670\\u0640';
+	// The shapes of the letters, one character for each: Unicode has them for old files, and a text copied
+	// out of a PDF is often made of them. It looks right, but no search finds it.
+	var SHAPES = '\uFB56-\uFB59\uFB7A-\uFB7D\uFB8A\uFB8B\uFB8E-\uFB95\uFBFC-\uFBFF\uFE80-\uFEFC';
 	// Not «هات», which is usually «hot» («هات داگ», «هات ۱۰۰»), nor «هاش», which is the letter H («تیرآهن هاش»).
 	var PLURAL = 'ها(?:یی|ی|یم|یت|یش|یمان|یتان|یشان|م|مان|تان|شان)?|ترین(?:ها|ی)?';
 
@@ -39,12 +44,18 @@
 	var GAP = ZWNJ + '* ' + ZWNJ + '*';
 	var WORD_END = '(?![' + W + ZWNJ + '])';
 
+	// Letters that join the next one: after the others «کارهای» looks the same with and without a ZWNJ.
+	var JOINING = 'بپتثجچحخسشصضطظعغفقکگلمنی';
+	// Joined «ها» after ه («راهها»), and «های» after another letter («روشهای»), which some writers prefer.
+	// Without «هایت» and «هایم»: «درنهایت», «فارنهایت».
+	var JOINED = 'ها(?:یی|ی|یش|یمان|یتان|یشان)';
+
 	// Verbs that are often written joined to «می». A list, because «میدان» and «میوه» are words too.
 	var MI_VERBS = 'باشد|باشند|باشیم|باشید|شود|شوند|شویم|شوید|کند|کنند|کنیم|کنید|کنم|کرد|کردند|' +
 		'توان|تواند|توانند|توانیم|توانید|توانم|گردد|گردند|گیرد|گیرند|دهد|دهند|دهیم|دهید|گوید|گویند|' +
 		'آید|آیند|خواهد|خواهند|خواهید|خواهم|خواهیم|بایست|شوم|شد|شدند|دهم|گویم|گوییم|روم|رود|روند|رویم|روید|' +
 		'رسد|رسند|زند|زنند|زنید|زنیم|ماند|مانند|سازد|سازند|سازیم|دانم|دانیم|دانید|دانند|داند|بینید|بینیم|بینند|' +
-		'توانست|توانستند|خواست|خواستند|گردید|نماید|نمایند|نماییم|نمایید|یابد|یابند|پردازیم|پردازد';
+		'توانست|توانستند|خواست|خواستند|گردید|برد|برند|برید|بریم|رساند|رسانند|رسانید|گیرید|گیریم|گذارد|گذارند|آورد|آورند|خورد|خورند|خورید|خوریم|کشد|کشند|افتد|افتند|نماید|نمایند|نماییم|نمایید|یابد|یابند|پردازیم|پردازد';
 
 	// «19 می» and «ماه می» are the month of May, unless a verb follows («ماه می شود»).
 	var MAY = '(?<![0-9\u06F0-\u06F9\u0660-\u0669][ \\u00a0]می' + GAP + '|(?<![' + W + '])ماه[ \\u00a0]می' + GAP + ')';
@@ -55,7 +66,7 @@
 		'گسترده|وسیع|لوکس|روان|اقتصادی|سالم|تازه|شیک|محبوب|معتبر|مدرن|پیشرفته|متنوع|خلوت|شلوغ|خوشمزه|شیرین|' +
 		'بلند|گرم|سرد|نرم|محکم|نازک|ضخیم|باریک|پهن|تیره|طبیعی|خاص|آرام|قدرتمند|مؤثر|موثر|مفید|هوشمند|ارزشمند|رسمی|' +
 		'روشن|منظم|پایین|بالا|موفق|امن|ایمن|خوب|جذاب|حرفه‌ای|کاربردی|واضح|مقاوم|بادوام|پرکاربرد|مطلوب|متفاوت|' +
-		'مرغوب|دلنشین|آگاهانه|صرفه|کیفیت';
+		'مرغوب|دلنشین|آگاهانه|صرفه|کیفیت|شدید|وخیم|خطرناک|رایج|شایع|جدی|جزئی|سفت|شکننده|حساس|زود|دیر|غلیظ|پررنگ|کمرنگ|فعال|دشوار|دسترس|پایدار';
 
 	// Names of Latin letters. Two of them after «ای» spell an abbreviation: «ویژه ای سی یو» is «ویژه ICU».
 	// One is not enough: «وسیله ای بی نظیر», «دوره ای سی روزه».
@@ -96,12 +107,22 @@
 			// Not «لوله 2"», where the mark means inches, and not a very long quotation, which may be two halves.
 			return phrase.length < 80 && PERSIAN_START.test( phrase.slice( 1 ) ) && ! /[0-9\u06f0-\u06f9]\s*$/.test( text.slice( Math.max( 0, at - 3 ), at ) );
 		}
-		return true; // Arabic letters, «ها», «ترین».
+		return true; // Letters, «ها», «ترین».
 	}
 
-	// Same length as the text, so positions stay the same.
+	var IS_SHAPE = new RegExp( '[' + SHAPES + ']', 'g' );
+
+	function letter( c ) {
+		c = c.normalize( 'NFKC' );
+		return /[يى]/.test( c ) ? 'ی' : c.replace( 'ك', 'ک' );
+	}
+
+	// Same length as the text, so positions stay the same: «ﻻ», two letters in one, is left alone.
 	function persianLetters( text ) {
-		return text.replace( /[يى]/g, 'ی' ).replace( /ك/g, 'ک' );
+		return text.replace( IS_SHAPE, function ( c ) {
+			var one = letter( c );
+			return one.length === 1 ? one : c;
+		} ).replace( /[يى]/g, 'ی' ).replace( /ك/g, 'ک' );
 	}
 
 	var RULES = [
@@ -131,6 +152,23 @@
 			},
 		},
 		{
+			rule: 'plural',
+			// «راهها», «گروههای». Not «جبههای», where a ه is missing, nor laughter.
+			re: new RegExp( '(?<=[' + W + ']ه)(?<!هه)(?<!(?<![' + W + '])(?:جبه|اله|مواجه|شبه|وجه|بدیه|قهقه|بره))(?<!(?<![' + W + '])ده(?=های))(?=(?:ها|' + JOINED + ')' + WORD_END + ')', 'g' ),
+			edit: function ( m, at ) {
+				return [ { start: at, end: at, text: ZWNJ } ];
+			},
+		},
+		{
+			rule: 'plural',
+			look: true,
+			// «روشهای». Not «تنهایی», «انتهای», «اشتهای», «منهای», «گرانبهای», «فقهای».
+			re: new RegExp( '(?<=[' + W + '][' + JOINING + '])(?<!(?<![' + W + '])(?:تن|انت|بیانت|منت|اشت|من|ال|فق|سف|[' + L + ']{1,4}(?<=گران|خون|کم|بی|نیم|پیش)ب))(?=' + JOINED + WORD_END + ')', 'g' ),
+			edit: function ( m, at ) {
+				return [ { start: at, end: at, text: ZWNJ } ];
+			},
+		},
+		{
 			rule: 'suffix',
 			// «حرفه ای», «خانه ی»: a word of three letters or more that ends in ه («که ای» is left alone).
 			// Not «ویژه ای سی یو», where «ای» is the letter I.
@@ -157,15 +195,16 @@
 		},
 		{
 			rule: 'letters',
-			re: new RegExp( '[' + W + ZWNJ + ']*[يىك][' + W + ZWNJ + ']*', 'g' ),
+			re: new RegExp( '[' + W + SHAPES + ZWNJ + ']*[يىك' + SHAPES + '][' + W + SHAPES + ZWNJ + ']*', 'g' ),
 			raw: true,
 			// One edit per letter, so another rule can work inside the same word («مي شود»).
 			edit: function ( m, at ) {
 				var edits = [];
 				for ( var i = 0; i < m[ 0 ].length; i++ ) {
-					var letter = persianLetters( m[ 0 ].charAt( i ) );
-					if ( letter !== m[ 0 ].charAt( i ) ) {
-						edits.push( { start: at + i, end: at + i + 1, text: letter } );
+					var c = m[ 0 ].charAt( i );
+					var persian = /[يىك]/.test( c ) || c > '\uFB00' ? letter( c ) : c;
+					if ( persian !== c ) {
+						edits.push( { start: at + i, end: at + i + 1, text: persian } );
 					}
 				}
 				return edits;
@@ -189,6 +228,14 @@
 		},
 		{
 			rule: 'punct',
+			// «روز ۳ ، ۷ و ۱۴». Not a dot or a colon, which may belong to the next number.
+			re: /(?<=[0-9\u06F0-\u06F9])[ \u00a0]+(?=[،؛؟](?![^\s\u00a0<&]))/g,
+			edit: function ( m, at ) {
+				return [ { start: at, end: at + m[ 0 ].length, text: '' } ];
+			},
+		},
+		{
+			rule: 'punct',
 			// A missing space after «،», «؛», «؟», «!» or «.» between two Persian words. A dot after a
 			// single letter is an abbreviation («ق.م.م»), and so is one before a short word with its own dot
 			// («ای.وی.»). «دیجی‌کالا.کام» is an address.
@@ -204,8 +251,8 @@
 	var IN_FORMULA = /(?:[,=<>&]|&[lg]t;|&amp;|[A-Z]\()(?:\s|&nbsp;)*$/;
 	// Arabic text keeps its own letters: «احمد عسیری (عربی: أحمد عسيري؛ زادهٔ …)».
 	var IN_ARABIC = /عربی:[^()؛\n]*$/;
-	var IN_WORD = new RegExp( '[' + W + ZWNJ + ']' );
-	var IN_PHRASE = new RegExp( '[' + W + ZWNJ + ':.،؛؟!]' );
+	var IN_WORD = new RegExp( '[' + W + SHAPES + ZWNJ + ']' );
+	var IN_PHRASE = new RegExp( '[' + W + SHAPES + ZWNJ + '0-9\u06F0-\u06F9:.،؛؟!]' );
 	var HAS_LETTER = new RegExp( '[' + L + ']' );
 	var SKIP_TAGS = /^<(\/?)(code|pre|kbd|samp|script|style)\b/i;
 
@@ -329,7 +376,7 @@
 			var m;
 			while ( ( m = r.re.exec( r.raw ? text : persian ) ) ) {
 				if ( r.rule !== 'letters' || ! IN_ARABIC.test( text.slice( Math.max( 0, m.index - 120 ), m.index ) ) ) {
-					found.push( { rule: r.rule, edits: r.edit( m, m.index ) } );
+					found.push( { rule: r.rule, look: r.look, edits: r.edit( m, m.index ) } );
 				}
 				if ( m[ 0 ] === '' ) {
 					r.re.lastIndex++;
@@ -410,7 +457,7 @@
 			return {
 				id: s.rule + ':' + ( run.start + first ),
 				rule: s.rule,
-				sure: isSure( s.rule, text, first, s.rule === 'quotes' ? text.slice( first, last ) : words[ 0 ] ),
+				sure: ! s.look && isSure( s.rule, text, first, s.rule === 'quotes' ? text.slice( first, last ) : words[ 0 ] ),
 				edits: s.edits.map( function ( e ) {
 					return { start: run.start + e.start, end: run.start + e.end, text: e.text };
 				} ),

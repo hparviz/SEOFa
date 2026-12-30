@@ -42,7 +42,7 @@ msgstr ""
 msgid "Internal links"
 msgstr ""
 
-#: includes/class-admin.php:140 assets/js/seofa-admin.js:367 assets/js/seofa-admin.js:850 assets/js/seofa-admin.js:956
+#: includes/class-admin.php:140 assets/js/seofa-admin.js:367 assets/js/seofa-admin.js:847 assets/js/seofa-admin.js:956
 msgid "Backups and restore"
 msgstr ""
 
@@ -445,7 +445,7 @@ msgstr ""
 msgid "Creator of SEOfa. Follow the channel for tutorials, release news and support."
 msgstr ""
 
-#: includes/class-links.php:64 assets/js/seofa-links-editor.js:269
+#: includes/class-links.php:64 assets/js/seofa-links-editor.js:267
 msgid "Internal links (SEOfa)"
 msgstr ""
 
@@ -570,7 +570,7 @@ msgstr ""
 msgid "You were logged out. Reload the page and log in again."
 msgstr ""
 
-#: assets/js/seofa-admin.js:141 assets/js/seofa-links-editor.js:153
+#: assets/js/seofa-admin.js:141 assets/js/seofa-links-editor.js:151
 msgid "The server did not answer. Reload the page and try again."
 msgstr ""
 
@@ -616,7 +616,7 @@ msgstr ""
 msgid "%1$s corrections in %2$s items were saved"
 msgstr ""
 
-#: assets/js/seofa-admin.js:365 assets/js/seofa-admin.js:848
+#: assets/js/seofa-admin.js:365 assets/js/seofa-admin.js:845
 msgid "The old texts are in the backups. If you use a cache plugin, clear the cache now."
 msgstr ""
 
@@ -624,11 +624,11 @@ msgstr ""
 msgid "Not corrected"
 msgstr ""
 
-#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:530 assets/js/seofa-admin.js:546 assets/js/seofa-admin.js:599 assets/js/seofa-admin.js:832 assets/js/seofa-admin.js:854 assets/js/seofa-admin.js:1044 assets/js/seofa-writing-elementor.js:65
+#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:530 assets/js/seofa-admin.js:546 assets/js/seofa-admin.js:599 assets/js/seofa-admin.js:829 assets/js/seofa-admin.js:851 assets/js/seofa-admin.js:1044 assets/js/seofa-writing-elementor.js:65
 msgid "Title"
 msgstr ""
 
-#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:854
+#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:851
 msgid "Reason"
 msgstr ""
 
@@ -679,7 +679,7 @@ msgstr ""
 msgid "Fix all, also those that need a look (%s)"
 msgstr ""
 
-#: assets/js/seofa-admin.js:463 assets/js/seofa-admin.js:818
+#: assets/js/seofa-admin.js:463 assets/js/seofa-admin.js:815
 msgid "Check again"
 msgstr ""
 
@@ -691,7 +691,7 @@ msgstr ""
 msgid "Corrected"
 msgstr ""
 
-#: assets/js/seofa-admin.js:477 assets/js/seofa-admin.js:500 assets/js/seofa-links-editor.js:136 assets/js/seofa-writing-classic.js:190 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:257
+#: assets/js/seofa-admin.js:477 assets/js/seofa-admin.js:500 assets/js/seofa-links-editor.js:134 assets/js/seofa-writing-classic.js:190 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:257
 msgid "Ignore"
 msgstr ""
 
@@ -813,94 +813,94 @@ msgstr ""
 msgid "Reading the pages…"
 msgstr ""
 
-#: assets/js/seofa-admin.js:773
+#: assets/js/seofa-admin.js:770
 #, php-format
 msgid "Add %s links to your pages? The old texts are stored first, and you can restore them."
 msgstr ""
 
-#: assets/js/seofa-admin.js:785
+#: assets/js/seofa-admin.js:782
 #, php-format
 msgid "Add the chosen links (%s)"
 msgstr ""
 
-#: assets/js/seofa-admin.js:791
+#: assets/js/seofa-admin.js:788
 msgid "Suggestions for links"
 msgstr ""
 
-#: assets/js/seofa-admin.js:791
+#: assets/js/seofa-admin.js:788
 msgid "Choose the sentences where a link helps the reader. Pages with the fewest links come first, and only a few links are suggested on each page."
 msgstr ""
 
-#: assets/js/seofa-admin.js:793
+#: assets/js/seofa-admin.js:790
 msgid "pages read"
 msgstr ""
 
-#: assets/js/seofa-admin.js:794
+#: assets/js/seofa-admin.js:791
 msgid "suggested links"
 msgstr ""
 
-#: assets/js/seofa-admin.js:795
+#: assets/js/seofa-admin.js:792
 msgid "pages that no text links to"
 msgstr ""
 
-#: assets/js/seofa-admin.js:797
+#: assets/js/seofa-admin.js:794
 msgid "Sentence"
 msgstr ""
 
-#: assets/js/seofa-admin.js:797
+#: assets/js/seofa-admin.js:794
 msgid "Link to"
 msgstr ""
 
-#: assets/js/seofa-admin.js:802
+#: assets/js/seofa-admin.js:799
 #, php-format
 msgid "Link «%1$s» to «%2$s»"
 msgstr ""
 
-#: assets/js/seofa-admin.js:808
+#: assets/js/seofa-admin.js:805
 msgid "In:"
 msgstr ""
 
-#: assets/js/seofa-admin.js:814
+#: assets/js/seofa-admin.js:811
 #, php-format
 msgid "linked from %s pages"
 msgstr ""
 
-#: assets/js/seofa-admin.js:814
+#: assets/js/seofa-admin.js:811
 msgid "no links yet"
 msgstr ""
 
-#: assets/js/seofa-admin.js:817
+#: assets/js/seofa-admin.js:814
 msgid "No places for new links were found. SEOfa looks for the focus keyphrases and titles of your pages in the texts of the others; more focus keyphrases give more suggestions."
 msgstr ""
 
-#: assets/js/seofa-admin.js:824
+#: assets/js/seofa-admin.js:821
 #, php-format
 msgid "Pages that no text links to (%s)"
 msgstr ""
 
-#: assets/js/seofa-admin.js:824
+#: assets/js/seofa-admin.js:821
 msgid "These pages are not linked from the text of any page that was read, nor from a menu. Lists such as the blog, categories and related posts are not counted."
 msgstr ""
 
-#: assets/js/seofa-admin.js:826
+#: assets/js/seofa-admin.js:823
 #, php-format
 msgid "Pages that link to no other page (%s)"
 msgstr ""
 
-#: assets/js/seofa-admin.js:826
+#: assets/js/seofa-admin.js:823
 msgid "A visitor who has read one of these has nowhere to go next. Add a link to a related page where it fits."
 msgstr ""
 
-#: assets/js/seofa-admin.js:847
+#: assets/js/seofa-admin.js:844
 #, php-format
 msgid "%1$s links were added in %2$s pages"
 msgstr ""
 
-#: assets/js/seofa-admin.js:853
+#: assets/js/seofa-admin.js:850
 msgid "Not added"
 msgstr ""
 
-#: assets/js/seofa-admin.js:863
+#: assets/js/seofa-admin.js:860
 msgid "Adding the links… Keep this page open."
 msgstr ""
 
@@ -974,28 +974,28 @@ msgstr ""
 msgid "It was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first."
 msgstr ""
 
-#: assets/js/seofa-links-editor.js:111
+#: assets/js/seofa-links-editor.js:109
 msgid "Finds places in this text that can link to other pages of your site."
 msgstr ""
 
-#: assets/js/seofa-links-editor.js:112
+#: assets/js/seofa-links-editor.js:110
 msgid "Suggest links"
 msgstr ""
 
-#: assets/js/seofa-links-editor.js:118 assets/js/seofa-writing-classic.js:165 assets/js/seofa-writing-panel.js:295
+#: assets/js/seofa-links-editor.js:116 assets/js/seofa-writing-classic.js:165 assets/js/seofa-writing-panel.js:295
 #, php-format
 msgid "Suggestions: %d"
 msgstr ""
 
-#: assets/js/seofa-links-editor.js:119
+#: assets/js/seofa-links-editor.js:117
 msgid "No places for a new link. SEOfa looks for the focus keyphrase and the title of your other pages in this text."
 msgstr ""
 
-#: assets/js/seofa-links-editor.js:132
+#: assets/js/seofa-links-editor.js:130
 msgid "Add link"
 msgstr ""
 
-#: assets/js/seofa-links-editor.js:147
+#: assets/js/seofa-links-editor.js:145
 msgid "Reading the pages of your site…"
 msgstr ""
 

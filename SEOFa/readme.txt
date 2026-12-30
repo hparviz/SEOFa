@@ -214,6 +214,8 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 * New: internal links. SEOfa finds sentences that mention another page of your site, in every Persian spelling, and adds the links you choose, with a backup.
 * New: a list of pages that no text links to, and of pages that link to no other page.
 * New: suggestions for links in the block editor and the classic editor.
+* New: letters copied out of a PDF («ﮐﺘﺎﺏ») become normal letters, so that search engines find the word.
+* New: the writing check also finds «راهها», «روشهای», «شدید تر», «میبرد» and «۳ ، ۷».
 
 = 0.9.0 =
 * Faster: the Persian site search is 2 to 15 times faster on MySQL 8 and MariaDB, and a very long post no longer slows it down.

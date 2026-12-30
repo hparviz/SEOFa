@@ -34,13 +34,58 @@ final class Normalizer {
 	const MARKS_REGEX = '/[\x{064B}-\x{0652}\x{0670}\x{0640}]/u';
 
 	/**
+	 * The shapes of the letters, which Unicode has for old files: a text copied out of a PDF is often made
+	 * of them. First code point => the letters from there, each in this number of shapes.
+	 */
+	const SHAPES = array(
+		array( 0xFB56, 4, 'پ' ),
+		array( 0xFB7A, 4, 'چ' ),
+		array( 0xFB8A, 2, 'ژ' ),
+		array( 0xFB8E, 4, 'ک گ' ),
+		array( 0xFBFC, 4, 'ی' ),
+		array( 0xFE80, 1, 'ء' ),
+		array( 0xFE81, 2, 'آ أ ؤ إ' ),
+		array( 0xFE89, 4, 'ئ' ),
+		array( 0xFE8D, 2, 'ا' ),
+		array( 0xFE8F, 4, 'ب' ),
+		array( 0xFE93, 2, 'ة' ),
+		array( 0xFE95, 4, 'ت ث ج ح خ' ),
+		array( 0xFEA9, 2, 'د ذ ر ز' ),
+		array( 0xFEB1, 4, 'س ش ص ض ط ظ ع غ ف ق ک ل م ن ه' ),
+		array( 0xFEED, 2, 'و ی' ),
+		array( 0xFEF1, 4, 'ی' ),
+		array( 0xFEF5, 2, 'لآ لأ لإ لا' ),
+	);
+
+	/**
+	 * Letters in place of their shapes: «ﮐﺘﺎﺏ» → «کتاب».
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	public static function plain_letters( $text ) {
+		static $map = array();
+		if ( ! $map ) {
+			foreach ( self::SHAPES as list( $code, $count, $letters ) ) {
+				foreach ( explode( ' ', $letters ) as $letter ) {
+					for ( $i = 0; $i < $count; $i++, $code++ ) {
+						// All of them are three bytes in UTF-8.
+						$map[ chr( 0xE0 | $code >> 12 ) . chr( 0x80 | $code >> 6 & 0x3F ) . chr( 0x80 | $code & 0x3F ) ] = $letter;
+					}
+				}
+			}
+		}
+		return strtr( $text, $map );
+	}
+
+	/**
 	 * Arabic → Persian letters, remove diacritics and tatweel. Everything else is kept.
 	 *
 	 * @param string $text Text.
 	 * @return string
 	 */
 	public static function normalize( $text ) {
-		$text = strtr( (string) $text, self::LETTERS );
+		$text = strtr( self::plain_letters( (string) $text ), self::LETTERS );
 		return (string) preg_replace( self::MARKS_REGEX, '', $text );
 	}
 

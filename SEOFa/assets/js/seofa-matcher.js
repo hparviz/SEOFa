@@ -49,6 +49,10 @@
 
 	function normalize( text ) {
 		return String( text == null ? '' : text )
+			// Shapes of letters, from a text copied out of a PDF.
+			.replace( /[\uFB56-\uFB59\uFB7A-\uFB7D\uFB8A\uFB8B\uFB8E-\uFB95\uFBFC-\uFBFF\uFE80-\uFEFC]/g, function ( c ) {
+				return c.normalize( 'NFKC' );
+			} )
 			.replace( /[يىك]/g, function ( c ) {
 				return LETTERS[ c ];
 			} )

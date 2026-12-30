@@ -739,11 +739,8 @@
 			urls = urls.concat( L.hrefs( field.text ) );
 		} );
 		var links = L.linked( urls, site.map, config.home );
-		var free = site.targets.filter( function ( t ) {
-			return ! links[ t.id ];
-		} );
 		data.fields.forEach( function ( field ) {
-			L.find( field.text, free, target ).forEach( function ( place ) {
+			L.find( field.text, site.targets, target, links ).forEach( function ( place ) {
 				if ( ! seen[ place.target.id ] ) {
 					seen[ place.target.id ] = true;
 					found.push( place );
@@ -888,7 +885,10 @@
 					var left = wanted[ page.id ];
 					var fields = [];
 					( data ? data.fields : [] ).forEach( function ( field ) {
-						var places = L.find( field.text, left, page.target ).sort( function ( a, b ) {
+						// The same search as before, so the place is the one that was shown.
+						var places = L.find( field.text, site.targets, page.target, page.links ).filter( function ( p ) {
+							return left.indexOf( p.target ) !== -1;
+						} ).sort( function ( a, b ) {
 							return a.start - b.start;
 						} );
 						if ( places.length ) {
