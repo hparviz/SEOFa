@@ -261,11 +261,35 @@
 		return map;
 	}
 
+	/** «example» of «www.example.com», «example.ir» and «example.co.ir»; '' for an address without a name. */
+	function siteName( host ) {
+		var m = /^(?:www\.)?([^.]{3,})(?:\.(?:co|com|org|net|ac))?\.[a-z]{2,}$/i.exec( host );
+		return m ? m[ 1 ].toLowerCase() : '';
+	}
+
+	/**
+	 * The page an address leads to. A site that moved from example.ir to example.com often has links to the old
+	 * address, which redirects: the same path under the same name is the same page.
+	 */
+	function lead( url, map, home ) {
+		var target = map[ key( url, home ) ];
+		if ( ! target ) {
+			try {
+				var base = new URL( home );
+				var u = new URL( String( url ).trim(), base );
+				if ( /^https?:$/.test( u.protocol ) && u.host !== base.host && siteName( base.host ) && siteName( u.host ) === siteName( base.host ) ) {
+					target = map[ key( base.origin + u.pathname + u.search, home ) ];
+				}
+			} catch ( e ) {}
+		}
+		return target;
+	}
+
 	/** IDs of the targets that some addresses lead to: { id: true }. */
 	function linked( urls, map, home ) {
 		var ids = {};
 		urls.forEach( function ( url ) {
-			var target = map[ key( url, home ) ];
+			var target = lead( url, map, home );
 			if ( target ) {
 				ids[ target.id ] = true;
 			}

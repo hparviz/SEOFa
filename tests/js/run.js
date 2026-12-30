@@ -239,6 +239,10 @@ const bulkFix = ( t ) => Wr.apply( t, Bulk.check( t ).edits );
 	check( L.hrefs( `<a class="x" href='/a'>x</a><a href="/b">y</a><!-- wp:navigation-link {"url":"https:\\/\\/example.com\\/c?a=1\\u0026b=2"} /--><p data-href="/d">` ).join() === '/a,/b,https://example.com/c?a=1&b=2', 'links, addresses in a text' );
 	const map = L.index( [ T( 1, 'a' ), T( 't1', 'b', [], { url: home + 'cat/' } ) ], home );
 	check( Object.keys( L.linked( [ '/p1', '/cat/', '/zzz' ], map, home ) ).sort().join() === '1,t1' && L.linked( [ '/?p=1' ], map, home )[ 1 ], 'links, targets of addresses' );
+	const moved = L.index( [ T( 1, 'a', [] ) ], 'https://example.com/' );
+	const old = Object.keys( moved )[ 0 ].replace( 'example.com', '' );
+	check( [ 'https://example.ir', 'http://www.example.ir', 'https://example.co.ir' ].every( ( h ) => L.linked( [ h + old ], moved, 'https://example.com/' )[ 1 ] ), 'links, the old address of the site' );
+	check( [ 'https://other.ir' + old, 'https://blog.example.com' + old, 'https://example.ir/zzz' ].every( ( u ) => ! L.linked( [ u ], moved, 'https://example.com/' )[ 1 ] ), 'links, not another site' );
 
 	const many = Array.from( { length: 9 }, ( _, i ) => T( 100 + i, 'x', [ `عبارت شماره ${ i }` ] ) );
 	const pages = Array.from( { length: 8 }, ( _, i ) => ( { id: i, links: i ? { 100: true } : { 0: true }, found: many.map( ( target ) => ( { target } ) ) } ) );
