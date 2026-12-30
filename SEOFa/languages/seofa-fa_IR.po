@@ -44,7 +44,7 @@ msgstr "بررسی و اصلاح سایت"
 msgid "Internal links"
 msgstr "لینک‌های داخلی"
 
-#: includes/class-admin.php:140 assets/js/seofa-admin.js:367 assets/js/seofa-admin.js:850 assets/js/seofa-admin.js:956
+#: includes/class-admin.php:140 assets/js/seofa-admin.js:367 assets/js/seofa-admin.js:847 assets/js/seofa-admin.js:956
 msgid "Backups and restore"
 msgstr "پشتیبان و بازگردانی"
 
@@ -447,7 +447,7 @@ msgstr "راهنمای کامل در گیت‌هاب"
 msgid "Creator of SEOfa. Follow the channel for tutorials, release news and support."
 msgstr "سازنده‌ی سئوفا. برای آموزش، خبر نسخه‌های تازه و پشتیبانی کانال را دنبال کنید."
 
-#: includes/class-links.php:64 assets/js/seofa-links-editor.js:269
+#: includes/class-links.php:64 assets/js/seofa-links-editor.js:267
 msgid "Internal links (SEOfa)"
 msgstr "لینک‌های داخلی (سئوفا)"
 
@@ -572,7 +572,7 @@ msgstr "نمایش بیشتر"
 msgid "You were logged out. Reload the page and log in again."
 msgstr "از سایت خارج شده‌اید. صفحه را دوباره باز کنید و وارد شوید."
 
-#: assets/js/seofa-admin.js:141 assets/js/seofa-links-editor.js:153
+#: assets/js/seofa-admin.js:141 assets/js/seofa-links-editor.js:151
 msgid "The server did not answer. Reload the page and try again."
 msgstr "سرور پاسخ نداد. صفحه را دوباره باز کنید و باز امتحان کنید."
 
@@ -618,7 +618,7 @@ msgstr "در حال اصلاح… این صفحه را باز نگه دارید.
 msgid "%1$s corrections in %2$s items were saved"
 msgstr "%1$s اصلاح در %2$s مورد ذخیره شد"
 
-#: assets/js/seofa-admin.js:365 assets/js/seofa-admin.js:848
+#: assets/js/seofa-admin.js:365 assets/js/seofa-admin.js:845
 msgid "The old texts are in the backups. If you use a cache plugin, clear the cache now."
 msgstr "متن‌های قبلی در بخش پشتیبان هستند. اگر افزونه‌ی کش دارید، حالا کش را پاک کنید."
 
@@ -626,11 +626,11 @@ msgstr "متن‌های قبلی در بخش پشتیبان هستند. اگر �
 msgid "Not corrected"
 msgstr "اصلاح نشد"
 
-#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:530 assets/js/seofa-admin.js:546 assets/js/seofa-admin.js:599 assets/js/seofa-admin.js:832 assets/js/seofa-admin.js:854 assets/js/seofa-admin.js:1044 assets/js/seofa-writing-elementor.js:65
+#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:530 assets/js/seofa-admin.js:546 assets/js/seofa-admin.js:599 assets/js/seofa-admin.js:829 assets/js/seofa-admin.js:851 assets/js/seofa-admin.js:1044 assets/js/seofa-writing-elementor.js:65
 msgid "Title"
 msgstr "عنوان"
 
-#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:854
+#: assets/js/seofa-admin.js:371 assets/js/seofa-admin.js:851
 msgid "Reason"
 msgstr "دلیل"
 
@@ -681,7 +681,7 @@ msgstr "اصلاح موارد مطمئن (%s)"
 msgid "Fix all, also those that need a look (%s)"
 msgstr "اصلاح همه، حتی موارد نیازمند نگاه (%s)"
 
-#: assets/js/seofa-admin.js:463 assets/js/seofa-admin.js:818
+#: assets/js/seofa-admin.js:463 assets/js/seofa-admin.js:815
 msgid "Check again"
 msgstr "بررسی دوباره"
 
@@ -693,7 +693,7 @@ msgstr "الان"
 msgid "Corrected"
 msgstr "بعد از اصلاح"
 
-#: assets/js/seofa-admin.js:477 assets/js/seofa-admin.js:500 assets/js/seofa-links-editor.js:136 assets/js/seofa-writing-classic.js:190 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:257
+#: assets/js/seofa-admin.js:477 assets/js/seofa-admin.js:500 assets/js/seofa-links-editor.js:134 assets/js/seofa-writing-classic.js:190 assets/js/seofa-writing-elementor.js:194 assets/js/seofa-writing-panel.js:257
 msgid "Ignore"
 msgstr "نادیده بگیر"
 
@@ -815,94 +815,94 @@ msgstr "پیدا کردن جای لینک"
 msgid "Reading the pages…"
 msgstr "در حال خواندن صفحه‌ها…"
 
-#: assets/js/seofa-admin.js:773
+#: assets/js/seofa-admin.js:770
 #, php-format
 msgid "Add %s links to your pages? The old texts are stored first, and you can restore them."
 msgstr "%s لینک به صفحه‌های شما اضافه شود؟ اول از متن‌های قبلی پشتیبان گرفته می‌شود و می‌توانید برشان گردانید."
 
-#: assets/js/seofa-admin.js:785
+#: assets/js/seofa-admin.js:782
 #, php-format
 msgid "Add the chosen links (%s)"
 msgstr "افزودن لینک‌های انتخاب‌شده (%s)"
 
-#: assets/js/seofa-admin.js:791
+#: assets/js/seofa-admin.js:788
 msgid "Suggestions for links"
 msgstr "پیشنهادهای لینک"
 
-#: assets/js/seofa-admin.js:791
+#: assets/js/seofa-admin.js:788
 msgid "Choose the sentences where a link helps the reader. Pages with the fewest links come first, and only a few links are suggested on each page."
 msgstr "جمله‌هایی را انتخاب کنید که لینک در آن‌ها به خواننده کمک می‌کند. صفحه‌هایی که کمترین لینک را گرفته‌اند اول می‌آیند و برای هر صفحه فقط چند لینک پیشنهاد می‌شود."
 
-#: assets/js/seofa-admin.js:793
+#: assets/js/seofa-admin.js:790
 msgid "pages read"
 msgstr "صفحه خوانده شد"
 
-#: assets/js/seofa-admin.js:794
+#: assets/js/seofa-admin.js:791
 msgid "suggested links"
 msgstr "لینک پیشنهادی"
 
-#: assets/js/seofa-admin.js:795
+#: assets/js/seofa-admin.js:792
 msgid "pages that no text links to"
 msgstr "صفحه بدون لینک از متن‌ها"
 
-#: assets/js/seofa-admin.js:797
+#: assets/js/seofa-admin.js:794
 msgid "Sentence"
 msgstr "جمله"
 
-#: assets/js/seofa-admin.js:797
+#: assets/js/seofa-admin.js:794
 msgid "Link to"
 msgstr "لینک به"
 
-#: assets/js/seofa-admin.js:802
+#: assets/js/seofa-admin.js:799
 #, php-format
 msgid "Link «%1$s» to «%2$s»"
 msgstr "لینک «%1$s» به «%2$s»"
 
-#: assets/js/seofa-admin.js:808
+#: assets/js/seofa-admin.js:805
 msgid "In:"
 msgstr "در:"
 
-#: assets/js/seofa-admin.js:814
+#: assets/js/seofa-admin.js:811
 #, php-format
 msgid "linked from %s pages"
 msgstr "از %s صفحه لینک دارد"
 
-#: assets/js/seofa-admin.js:814
+#: assets/js/seofa-admin.js:811
 msgid "no links yet"
 msgstr "هنوز لینکی ندارد"
 
-#: assets/js/seofa-admin.js:817
+#: assets/js/seofa-admin.js:814
 msgid "No places for new links were found. SEOfa looks for the focus keyphrases and titles of your pages in the texts of the others; more focus keyphrases give more suggestions."
 msgstr "جایی برای لینک تازه پیدا نشد. سئوفا عبارت‌های کلیدی و عنوان صفحه‌های شما را در متن صفحه‌های دیگر جستجو می‌کند؛ هر چه عبارت کلیدی بیشتری وارد کرده باشید، پیشنهاد بیشتری می‌گیرید."
 
-#: assets/js/seofa-admin.js:824
+#: assets/js/seofa-admin.js:821
 #, php-format
 msgid "Pages that no text links to (%s)"
 msgstr "صفحه‌هایی که هیچ متنی به آن‌ها لینک نداده (%s)"
 
-#: assets/js/seofa-admin.js:824
+#: assets/js/seofa-admin.js:821
 msgid "These pages are not linked from the text of any page that was read, nor from a menu. Lists such as the blog, categories and related posts are not counted."
 msgstr "به این صفحه‌ها نه از متن صفحه‌های خوانده‌شده لینکی هست و نه از منوها. فهرست‌هایی مثل وبلاگ، دسته‌ها و نوشته‌های مرتبط حساب نشده‌اند."
 
-#: assets/js/seofa-admin.js:826
+#: assets/js/seofa-admin.js:823
 #, php-format
 msgid "Pages that link to no other page (%s)"
 msgstr "صفحه‌هایی که به هیچ صفحه‌ی دیگری لینک ندارند (%s)"
 
-#: assets/js/seofa-admin.js:826
+#: assets/js/seofa-admin.js:823
 msgid "A visitor who has read one of these has nowhere to go next. Add a link to a related page where it fits."
 msgstr "کسی که یکی از این‌ها را خوانده راهی به صفحه‌ی بعدی ندارد. هر جا مناسب است به یک صفحه‌ی مرتبط لینک بدهید."
 
-#: assets/js/seofa-admin.js:847
+#: assets/js/seofa-admin.js:844
 #, php-format
 msgid "%1$s links were added in %2$s pages"
 msgstr "%1$s لینک در %2$s صفحه اضافه شد"
 
-#: assets/js/seofa-admin.js:853
+#: assets/js/seofa-admin.js:850
 msgid "Not added"
 msgstr "اضافه نشد"
 
-#: assets/js/seofa-admin.js:863
+#: assets/js/seofa-admin.js:860
 msgid "Adding the links… Keep this page open."
 msgstr "در حال افزودن لینک‌ها… این صفحه را باز نگه دارید."
 
@@ -976,28 +976,28 @@ msgstr "بازگردانی شد"
 msgid "It was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first."
 msgstr "بعد از اصلاح ویرایش شده است. باز هم متن قبلی برگردد؟ متن فعلی اول به‌عنوان پشتیبان جدید ذخیره می‌شود."
 
-#: assets/js/seofa-links-editor.js:111
+#: assets/js/seofa-links-editor.js:109
 msgid "Finds places in this text that can link to other pages of your site."
 msgstr "جاهایی از این متن را پیدا می‌کند که می‌توانند به صفحه‌های دیگر سایت شما لینک بدهند."
 
-#: assets/js/seofa-links-editor.js:112
+#: assets/js/seofa-links-editor.js:110
 msgid "Suggest links"
 msgstr "پیشنهاد لینک"
 
-#: assets/js/seofa-links-editor.js:118 assets/js/seofa-writing-classic.js:165 assets/js/seofa-writing-panel.js:295
+#: assets/js/seofa-links-editor.js:116 assets/js/seofa-writing-classic.js:165 assets/js/seofa-writing-panel.js:295
 #, php-format
 msgid "Suggestions: %d"
 msgstr "پیشنهادها: %d"
 
-#: assets/js/seofa-links-editor.js:119
+#: assets/js/seofa-links-editor.js:117
 msgid "No places for a new link. SEOfa looks for the focus keyphrase and the title of your other pages in this text."
 msgstr "جایی برای لینک تازه نیست. سئوفا عبارت کلیدی و عنوان صفحه‌های دیگر شما را در این متن جستجو می‌کند."
 
-#: assets/js/seofa-links-editor.js:132
+#: assets/js/seofa-links-editor.js:130
 msgid "Add link"
 msgstr "افزودن لینک"
 
-#: assets/js/seofa-links-editor.js:147
+#: assets/js/seofa-links-editor.js:145
 msgid "Reading the pages of your site…"
 msgstr "در حال خواندن صفحه‌های سایت شما…"
 

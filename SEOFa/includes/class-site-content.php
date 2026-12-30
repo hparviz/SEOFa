@@ -646,7 +646,7 @@ final class Site_Content {
 	 */
 	private static function skeleton( $text ) {
 		$text = strtr(
-			$text,
+			Normalizer::plain_letters( $text ),
 			array(
 				'\u0022' => '"', // A quotation mark in a block comment.
 				'«'      => '"',

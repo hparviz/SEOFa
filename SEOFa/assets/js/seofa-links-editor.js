@@ -76,14 +76,12 @@
 			var own = targets.filter( function ( t ) {
 				return t.id === config.post;
 			} )[ 0 ];
-			var free = targets.filter( function ( t ) {
-				return ! used[ t.id ] && ! hidden[ t.id ] && t.id !== config.post;
-			} );
+			var links = Object.assign( {}, used );
 			var out = [];
 			list.forEach( function ( src ) {
-				L.find( src.html, free, own ).forEach( function ( place ) {
+				L.find( src.html, targets, own, links ).forEach( function ( place ) {
 					// Once for a page, in the first text that has a place for it.
-					if ( ! used[ place.target.id ] ) {
+					if ( ! used[ place.target.id ] && ! hidden[ place.target.id ] && place.target.id !== config.post ) {
 						used[ place.target.id ] = true;
 						out.push( { place: place, source: src } );
 					}

@@ -4,7 +4,7 @@
  * A target is a published page or category: { id, title, url, phrases, skip }. Where the text of another
  * page has one of its phrases, in any Persian spelling (seofa-matcher.js), that place can link to it.
  *
- * find( html, targets, own ) → [ { target, start, end, text, before, after } ], at most one for a target,
+ * find( html, targets, own, links ) → [ { target, start, end, text, before, after } ], at most one for a target,
  *   never overlapping, and never in a link, a heading, code or a block that cannot hold a link.
  * hrefs( html ) → addresses the text links to; key( url, home ) → the same text for the same page.
  * plan( pages, targets, linked, home ) → which of the places found to suggest, for a whole site.
@@ -96,7 +96,12 @@
 			var words = String( target.title || '' ).trim().split( /\s+/ );
 			// The name of a category can be one word; the title of a page must say more than that.
 			var title = /^t/.test( target.id ) || ( words.length > 1 && words.length < 7 ) ? [ target.title ] : [];
-			target.found = ( target.phrases || [] ).concat( title ).map( function ( p ) {
+			// A keyphrase of one word must be in the title: «تست» or «خرید», typed only to fill the field, is in every text.
+			var name = compact( target.title );
+			var given = ( target.phrases || [] ).filter( function ( p ) {
+				return /\S\s+\S/.test( p ) || name.indexOf( compact( p ) ) !== -1;
+			} );
+			target.found = given.concat( title ).map( function ( p ) {
 				p = String( p ).trim();
 				return {
 					text: p,
@@ -124,10 +129,12 @@
 
 	/**
 	 * @param {string}   html    Text.
-	 * @param {Object[]} targets Targets, without the page itself and those it links to already.
+	 * @param {Object[]} targets All targets.
 	 * @param {Object}   own     The page itself: what it is about must not link to another page.
+	 * @param {Object}   links   Targets that the page links to already: { id: true }. They get no new link, but
+	 *                           «اجاره دستگاه نوار قلب» is still theirs, and not a place for «اجاره دستگاه».
 	 */
-	function find( html, targets, own ) {
+	function find( html, targets, own, links ) {
 		var free = ranges( html );
 		var small = compact( html );
 		var triples = {};
@@ -142,14 +149,11 @@
 		( own ? phrases( own ) : [] ).forEach( function ( p ) {
 			mine[ p.key ] = true;
 		} );
-		targets.forEach( function ( target ) {
-			if ( target.skip || ( own && own.id === target.id ) ) {
-				return;
-			}
-			phrases( target ).some( function ( p ) {
+		function search( target, isTaken ) {
+			phrases( target ).forEach( function ( p ) {
 				// Most phrases are not in the text: find that out before the slow search.
-				if ( mine[ p.key ] || ( p.word.length > 2 && ! triples[ p.word.substr( 0, 3 ) ] ) || small.indexOf( p.word ) === -1 ) {
-					return false;
+				if ( ( mine[ p.key ] && ! isTaken ) || ( p.word.length > 2 && ! triples[ p.word.substr( 0, 3 ) ] ) || small.indexOf( p.word ) === -1 ) {
+					return;
 				}
 				var re = M.buildRegex( p.text );
 				var m;
@@ -159,21 +163,38 @@
 					if ( free.some( function ( r ) {
 						return r[ 0 ] <= start && end <= r[ 1 ];
 					} ) ) {
-						found.push( { target: target, start: start, end: end, text: m[ 0 ], length: p.key.length } );
-						return true;
+						found.push( { target: target, start: start, end: end, text: m[ 0 ], length: p.key.length, isTaken: isTaken } );
 					}
 				}
-				return false;
 			} );
+		}
+		if ( own ) {
+			search( own, true );
+		}
+		targets.forEach( function ( target ) {
+			var isTaken = !! ( links && links[ target.id ] );
+			if ( ! ( own && own.id === target.id ) && ( isTaken || ! target.skip ) ) {
+				search( target, isTaken );
+			}
 		} );
-		// «کفش ورزشی مردانه» is a better place than the «کفش ورزشی» in it.
+		// «کفش ورزشی مردانه» is a better place than the «کفش ورزشی» in it, everywhere in the text.
 		found.sort( function ( a, b ) {
-			return b.length - a.length;
+			return b.length - a.length || b.isTaken - a.isTaken;
 		} );
-		return found.filter( function ( f, n ) {
-			return ! found.slice( 0, n ).some( function ( other ) {
-				return ! other.dropped && f.start < other.end && other.start < f.end && ( f.dropped = true );
-			} );
+		var kept = [];
+		var done = {};
+		return found.filter( function ( f ) {
+			if ( kept.some( function ( other ) {
+				return f.start < other.end && other.start < f.end;
+			} ) ) {
+				return false;
+			}
+			kept.push( f );
+			if ( f.isTaken || done[ f.target.id ] ) {
+				return false;
+			}
+			done[ f.target.id ] = true;
+			return true;
 		} ).map( function ( f ) {
 			return {
 				target: f.target,

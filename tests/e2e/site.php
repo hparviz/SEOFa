@@ -52,6 +52,7 @@ $field = static function ( $key, $text, $edits ) {
 };
 $run   = Backups::new_run();
 $check( 'site: other text is refused', 'unsafe', Site_Content::fix( $id, array( $field( 'post_content', $old, $edit( $old, 'كتاب', 'دفتر' ) ) ), $run, 1 ) );
+$check( 'site: letters in place of their shapes are safe', array( true, false ), array( Site_Content::is_safe( 'ﮐﺘﺎﺏ ﻻﻏﺮﻱ', 'کتاب لاغری' ), Site_Content::is_safe( 'ﮐﺘﺎﺏ', 'کتاپ' ) ) );
 $check( 'site: a changed tag is refused', 'unsafe', Site_Content::fix( $id, array( $field( 'post_content', $old, $edit( $old, 'src="https://x.test/"', 'src=«https://x.test/»' ) ) ), $run, 1 ) );
 $check( 'site: edits out of range are refused', 'unsafe', Site_Content::fix( $id, array( $field( 'post_content', $old, array( array( 5, 999999, '' ) ) ) ), $run, 1 ) );
 $check( 'site: an old text is refused', 'changed', Site_Content::fix( $id, array( $field( 'post_content', 'x', array() ) ), $run, 1 ) );
