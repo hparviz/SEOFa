@@ -5,7 +5,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -209,6 +209,10 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 8. Internal links: sentences that can link to another page of your site.
 
 == Changelog ==
+
+= 0.10.1 =
+* Internal links: a link to the old address of your site (example.ir, when the site is now example.com) counts as a link to the page, so it is not suggested again.
+* The writing check turns Arabic digits («٤٥٦») into Persian ones, and finds «میپردازند», «برجسته تر» and «درخشان تر».
 
 = 0.10.0 =
 * New: internal links. SEOfa finds sentences that mention another page of your site, in every Persian spelling, and adds the links you choose, with a backup.
