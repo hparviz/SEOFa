@@ -130,6 +130,23 @@ final class Links {
 	}
 
 	/**
+	 * Whether a page is only a tool of a plugin: «[login-form]», «[payment]». Its title («ورود») is in many
+	 * texts that are about something else. A page with a keyphrase is meant to be found, and does not count.
+	 *
+	 * @param string $content Content of the page. Empty for some page builders: then nothing is known.
+	 * @return bool
+	 */
+	public static function is_tool( $content ) {
+		if ( ! preg_match_all( '/\[([a-z][\w-]*)/i', $content, $names ) ) {
+			return false;
+		}
+		$text   = preg_replace( '/<!--.*?-->|<[^>]*>|\[[^\]]*\]|&nbsp;|\s+/s', ' ', $content );
+		$length = mb_strlen( trim( preg_replace( '/\s+/', ' ', (string) $text ) ) );
+		$form   = '/(?:^|[_-])(?:log-?in|register|registration|reset|password|account|dashboard|profile|cart|checkout|pay|payment)(?:$|[_-])/i';
+		return $length < 60 || ( $length < 400 && preg_grep( $form, $names[1] ) );
+	}
+
+	/**
 	 * Published pages and categories, a part at a time. All pages are in the list, also those that get no
 	 * new links («skip»), for the browser needs their addresses.
 	 *
@@ -165,7 +182,7 @@ final class Links {
 				'edit'    => current_user_can( 'edit_post', $post->ID ) ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
 				'url'     => (string) get_permalink( $post ),
 				'phrases' => $seo[ $post->ID ]['phrases'],
-				'skip'    => $seo[ $post->ID ]['noindex'] || in_array( $post->ID, $system, true ),
+				'skip'    => $seo[ $post->ID ]['noindex'] || in_array( $post->ID, $system, true ) || ( ! $seo[ $post->ID ]['phrases'] && self::is_tool( $post->post_content ) ),
 			);
 		}
 		if ( 1 === $page ) {

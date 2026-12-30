@@ -72,6 +72,10 @@
 	// One is not enough: «وسیله ای بی نظیر», «دوره ای سی روزه».
 	var LETTER_NAME = '(?:ای|بی|سی|دی|اف|جی|اچ|آی|کی|کیو|ال|ام|ان|او|پی|آر|اس|تی|یو|وی|ایکس|وای)';
 	var ABBREVIATION = '(?:[ \\u00a0' + ZWNJ + ']+' + LETTER_NAME + '){2}' + WORD_END;
+	// «ای پی» (IP) and «ای دی» (ID) are clear on their own: «به همراه ای پی ثابت». Not «حادثه ای پی در پی»,
+	// «به نکته ای پی بردیم», «جلسه ای دی ماه».
+	var IP = '[ \\u00a0' + ZWNJ + ']+(?:پی' + WORD_END + '(?![ \\u00a0]+(?:در[ \\u00a0]+پی|ن?(?:می[ ' + ZWNJ + ']*)?(?:برد|بر|گرفت|گیر|ریخت)(?:م|ی|د|یم|ید|ند|ه)?)' + WORD_END + ')|' +
+		'دی' + WORD_END + '(?![ \\u00a0]+(?:ماه|سال|[0-9\u06F0-\u06F9])))';
 
 	// Verbs after «می», without their endings: a correction before one of these is sure.
 	var VERB_STEMS = 'باش|شو|شد|کن|کرد|توان|توانست|گرد|گردید|گردان|گیر|گرفت|ده|داد|گو|گوی|گفت|آ|آی|آمد|آور|آورد|خواه|خواست|رو|رفت|رس|رسید|رسان|رساند|' +
@@ -172,7 +176,7 @@
 			rule: 'suffix',
 			// «حرفه ای», «خانه ی»: a word of three letters or more that ends in ه («که ای» is left alone).
 			// Not «ویژه ای سی یو», where «ای» is the letter I.
-			re: new RegExp( '(?<=[' + W + ']{2}ه)(?<!(?<![' + W + '])همه)' + GAP + '(?=ای' + WORD_END + ')(?!ای' + ABBREVIATION + ')|(?<=[' + W + ']{2}ه)' + GAP + '(?=ی' + WORD_END + ')', 'g' ),
+			re: new RegExp( '(?<=[' + W + ']{2}ه)(?<!(?<![' + W + '])همه)' + GAP + '(?=ای' + WORD_END + ')(?!ای(?:' + ABBREVIATION + '|' + IP + '))|(?<=[' + W + ']{2}ه)' + GAP + '(?=ی' + WORD_END + ')', 'g' ),
 			edit: function ( m, at ) {
 				return [ { start: at, end: at + m[ 0 ].length, text: ZWNJ } ];
 			},
@@ -401,7 +405,8 @@
 			var inner = q[ 1 ] !== undefined ? q[ 1 ] : q[ 2 ];
 			// Quotes inside «…» are a second level and stay as they are.
 			var nested = text.lastIndexOf( '«', q.index ) > text.lastIndexOf( '»', q.index );
-			if ( ! nested && HAS_LETTER.test( inner ) && inner.indexOf( '\n' ) === -1 && ! IN_FORMULA.test( text.slice( Math.max( 0, q.index - 20 ), q.index ) ) ) {
+			// Text that has its own «» inside the quotes would get them twice.
+			if ( ! nested && ! /^\s*«|»\s*$/.test( inner ) && HAS_LETTER.test( inner ) && inner.indexOf( '\n' ) === -1 && ! IN_FORMULA.test( text.slice( Math.max( 0, q.index - 20 ), q.index ) ) ) {
 				var close = q.index + q[ 0 ].length - 1;
 				found.push( {
 					rule: 'quotes',

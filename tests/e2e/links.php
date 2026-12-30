@@ -8,6 +8,7 @@
 use SEOfa\Backups;
 use SEOfa\Links;
 use SEOfa\Settings;
+use SEOfa\Site_Content;
 
 $seofa_user = get_current_user_id();
 wp_set_current_user( 1 );
@@ -46,6 +47,10 @@ wp_update_nav_menu_item(
 		'menu-item-status'    => 'publish',
 	)
 );
+$tool = $make( 'صفحه ورود', '[uap-login-form]' );
+$kept = $make( 'فرم سفارش', '[my-form]' );
+update_post_meta( $kept, 'rank_math_focus_keyword', 'فرم سفارش آنلاین' );
+update_post_meta( $kept, '_yoast_wpseo_focuskw', 'فرم سفارش آنلاین' );
 $nav = $make( 'nav', '<!-- wp:navigation-submenu {"url":"/s"} --><!-- wp:navigation-link {"url":"/deep"} /--><!-- /wp:navigation-submenu -->', array( 'post_type' => 'wp_navigation' ) );
 
 $all  = array();
@@ -65,6 +70,22 @@ $has = static function ( $id ) use ( $ids ) {
 $check( 'links: published pages and categories with posts are targets', array( true, true, false, false, true, false ), array( $has( $a ), $has( $b ), $has( $draft ), $has( $lock ), $has( 't' . $cat ), $has( 't' . $empty ) ) );
 $check( 'links: address of a target', array( get_permalink( $b ), get_term_link( $cat, 'category' ) ), array( wp_list_pluck( $all, 'url', 'id' )[ $b ], wp_list_pluck( $all, 'url', 'id' )[ 't' . $cat ] ) );
 $check( 'links: addresses in menus', array( true, true, true ), array( in_array( get_permalink( $b ), $linked, true ), in_array( '/s', $linked, true ), in_array( '/deep', $linked, true ) ) );
+
+// Without an SEO plugin there are no keyphrases.
+$skip = wp_list_pluck( $all, 'skip', 'id' );
+$check( 'links: not to a page that is only a tool, unless it has a keyphrase', array( true, ! Site_Content::seo_of( array( $kept ) )[ $kept ]['phrases'], false ), array( $skip[ $tool ], $skip[ $kept ], $skip[ $b ] ) );
+$check(
+	'links: what a tool is',
+	array( true, true, false, false, false, false ),
+	array(
+		Links::is_tool( "<!-- wp:shortcode -->\n[boxcoin-pay price=\"5\"]\n<!-- /wp:shortcode -->" ),
+		Links::is_tool( '<p>' . str_repeat( 'رمز تازه ', 20 ) . '</p>[uap-reset-password]' ),
+		Links::is_tool( '<p>' . str_repeat( 'رمز تازه ', 20 ) . '</p>[gallery ids="1"]' ),
+		Links::is_tool( '[vc_row][vc_column_text]' . str_repeat( 'متن بلند ', 20 ) . '[/vc_column_text][/vc_row]' ),
+		Links::is_tool( '<p>متن کوتاه</p>' ),
+		Links::is_tool( '' ),
+	)
+);
 
 $item = Links::item( $a );
 $check( 'links: text and links of a post', array( 'post_content', $text, array( '/x' ) ), array( $item['fields'][0]['key'], $item['fields'][0]['text'], $item['hrefs'] ) );
