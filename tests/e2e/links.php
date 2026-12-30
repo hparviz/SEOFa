@@ -8,6 +8,7 @@
 use SEOfa\Backups;
 use SEOfa\Links;
 use SEOfa\Settings;
+use SEOfa\Site_Content;
 
 $seofa_user = get_current_user_id();
 wp_set_current_user( 1 );
@@ -70,8 +71,9 @@ $check( 'links: published pages and categories with posts are targets', array( t
 $check( 'links: address of a target', array( get_permalink( $b ), get_term_link( $cat, 'category' ) ), array( wp_list_pluck( $all, 'url', 'id' )[ $b ], wp_list_pluck( $all, 'url', 'id' )[ 't' . $cat ] ) );
 $check( 'links: addresses in menus', array( true, true, true ), array( in_array( get_permalink( $b ), $linked, true ), in_array( '/s', $linked, true ), in_array( '/deep', $linked, true ) ) );
 
+// Without an SEO plugin there are no keyphrases.
 $skip = wp_list_pluck( $all, 'skip', 'id' );
-$check( 'links: not to a page that is only a tool, unless it has a keyphrase', array( true, false, false ), array( $skip[ $tool ], $skip[ $kept ], $skip[ $b ] ) );
+$check( 'links: not to a page that is only a tool, unless it has a keyphrase', array( true, ! Site_Content::seo_of( array( $kept ) )[ $kept ]['phrases'], false ), array( $skip[ $tool ], $skip[ $kept ], $skip[ $b ] ) );
 $check(
 	'links: what a tool is',
 	array( true, true, false, false, false, false ),
