@@ -81,7 +81,7 @@ final class Backups {
 	 * @param array  $old     Store key => old text.
 	 * @param array  $now     Store key => new text.
 	 * @param int    $changes Number of corrections.
-	 * @param string $kind    post or term.
+	 * @param string $kind    post, term or merge (see Duplicates).
 	 * @return int Row ID, 0 on failure.
 	 */
 	public static function add( $run, $post_id, $old, $now, $changes, $kind = 'post' ) {
@@ -168,6 +168,20 @@ final class Backups {
 	}
 
 	/**
+	 * ID of the backup of a post or a term in a run.
+	 *
+	 * @param string $run     Run.
+	 * @param int    $post_id Post ID or term ID.
+	 * @param string $kind    Kind.
+	 * @return int 0 when there is none.
+	 */
+	public static function find( $run, $post_id, $kind ) {
+		global $wpdb;
+		self::install();
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE run = %s AND post_id = %d AND kind = %s AND restored = 0', self::table(), $run, $post_id, $kind ) );
+	}
+
+	/**
 	 * Runs, newest first.
 	 *
 	 * @return array
@@ -175,7 +189,7 @@ final class Backups {
 	public static function runs() {
 		global $wpdb;
 		self::install();
-		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT run, MIN(created) AS created, MAX(user_id) AS user_id, COUNT(*) AS items, SUM(changes) AS changes, SUM(restored) AS restored, SUM(LENGTH(data)) AS bytes FROM %i GROUP BY run ORDER BY MAX(id) DESC LIMIT 200', self::table() ), ARRAY_A );
+		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT run, MIN(kind) AS kind, MIN(created) AS created, MAX(user_id) AS user_id, COUNT(*) AS items, SUM(changes) AS changes, SUM(restored) AS restored, SUM(LENGTH(data)) AS bytes FROM %i GROUP BY run ORDER BY MAX(id) DESC LIMIT 200', self::table() ), ARRAY_A );
 	}
 
 	/**
@@ -194,16 +208,22 @@ final class Backups {
 	 *
 	 * @param int  $id    Row ID.
 	 * @param bool $force Also when the post was edited after the correction. Its present text is backed up first.
-	 * @return string done | already | gone | denied | locked | changed | failed
+	 * @return string done | already | gone | denied | locked | changed | failed | later (a large tag: call again)
 	 */
 	public static function restore( $id, $force = false ) {
-		global $wpdb;
 		$row = self::row( $id );
 		if ( ! $row ) {
 			return 'gone';
 		}
 		if ( $row['restored'] ) {
 			return 'already';
+		}
+		if ( Duplicates::KIND === $row['kind'] ) {
+			$result = Duplicates::restore( $row );
+			if ( 'done' === $result ) {
+				self::set_restored( $id );
+			}
+			return $result;
 		}
 		$is_term = 'term' === $row['kind'];
 		$object  = $is_term ? get_term( $row['post_id'] ) : get_post( $row['post_id'] );
@@ -234,8 +254,18 @@ final class Backups {
 		if ( ! $ok ) {
 			return 'failed';
 		}
-		$wpdb->update( self::table(), array( 'restored' => 1 ), array( 'id' => $id ), array( '%d' ), array( '%d' ) );
+		self::set_restored( $id );
 		return 'done';
+	}
+
+	/**
+	 * Mark a backup as restored.
+	 *
+	 * @param int $id Row ID.
+	 */
+	private static function set_restored( $id ) {
+		global $wpdb;
+		$wpdb->update( self::table(), array( 'restored' => 1 ), array( 'id' => $id ), array( '%d' ), array( '%d' ) );
 	}
 
 	/**

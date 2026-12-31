@@ -5,7 +5,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.10.3
+Stable tag: 0.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,7 @@ Source code: [github.com/hparviz/SEOFa](https://github.com/hparviz/SEOFa)
 * A Persian writing checker in the block editor, the classic editor and Elementor.
 * One check for the whole site, with corrections you see first and a backup you can restore.
 * Suggestions for internal links that recognise every Persian spelling, and a list of pages that no text links to.
+* Duplicate tags that differ only in spelling: merge them, and the old addresses lead to the tag you keep.
 * A list of pages without a keyphrase or meta description, and of images without an alternative text.
 * English and Persian interface.
 
@@ -111,9 +112,15 @@ Pages with the fewest links come first, a page gets only a few suggestions, and 
 
 The block editor and the classic editor have the same suggestions for the text you are writing.
 
+= Duplicate tags =
+
+«دستبند نقره», «دست بند نقره» and «دستبند‌نقره» are three tags for WordPress, each with its own half-empty page. SEOfa > Duplicate tags lists such groups, also for WooCommerce product tags. Choose the tag to keep in each group; the posts, products and menu items of the others go to it, and their addresses lead there with a 301 redirect while SEOfa is active.
+
+Nothing is merged until you choose the groups and confirm. A backup is stored first, and a merge can be undone. Categories and product attributes are not merged.
+
 = Privacy =
 
-SEOfa sends nothing about your site or its visitors anywhere. The settings are one option, and the backups of changed texts are in one table of your own database (`seofa_backups`) until you delete them.
+SEOfa sends nothing about your site or its visitors anywhere. The settings are one option, the old addresses of merged tags are another, and the backups of changed texts are in one table of your own database (`seofa_backups`) until you delete them.
 
 The report of site searches is in the table `seofa_searches` of your own database for 90 days. It has no IP address, account, browser or time of the visitor, and searches that contain an email address, a web address or a number of 7 digits or more are not stored. You can turn the report off in the settings and delete it with one click. SEOfa suggests a text for your privacy policy under Settings > Privacy.
 
@@ -161,6 +168,13 @@ Publish a new post with a Persian title such as «لپ‌تاپ استوک». Th
 2. Choose the sentences where a link helps the reader and click "Add the chosen links". Clear the cache if you use a cache plugin.
 3. To undo, open "Backups and restore" and click "Restore".
 
+= Duplicate tags =
+
+1. Open SEOfa > Duplicate tags. This changes nothing.
+2. In each group choose the tag to keep, and tick the groups that really mean the same.
+3. Click "Merge the chosen groups", and clear the cache if you use a cache plugin.
+4. To undo, open "Backups and restore" and click "Restore".
+
 = Site search =
 
 Nothing to set up. Search your site, or your WooCommerce shop, for «لپتاپ» or «كتاب»: posts and products written «لپ‌تاپ» or «کتاب» are found.
@@ -175,11 +189,11 @@ Not on its own, unless you turn on «Correct the sure mistakes when a post is sa
 
 = Can I undo a correction? =
 
-Yes. Corrections made on the "Check and fix the site" page and links added on the "Internal links" page are undone under "Backups and restore". Corrections made in an editor are undone with the editor's Undo or the post's revisions. The backups hold only the texts that SEOfa changes, so keep a normal backup of your site too.
+Yes. Corrections made on the "Check and fix the site" page links added on the "Internal links" page and merged tags are undone under "Backups and restore". Corrections made in an editor are undone with the editor's Undo or the post's revisions. The backups hold only the texts that SEOfa changes, so keep a normal backup of your site too.
 
 = Will my existing URLs change? =
 
-No. SEOfa never touches a slug that is already saved.
+No. SEOfa never touches a slug that is already saved. Only when you merge duplicate tags does the address of a merged tag go away, and it then leads to the tag you kept.
 
 = Can I turn the features off? =
 
@@ -210,7 +224,8 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 
 == Changelog ==
 
-= 0.10.3 =
+= 0.11.0 =
+* New «Duplicate tags» tab: finds tags that differ only in spelling, such as «دستبند نقره» and «دست بند نقره», merges the groups you choose, and sends the old addresses to the tag you keep. You can undo a merge under «Backups and restore».
 * Internal links: no links to the HTML blocks and templates of a theme, when you check their texts too.
 * The writing check also removes the space in «“عشق” ،».
 

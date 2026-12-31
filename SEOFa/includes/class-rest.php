@@ -162,6 +162,27 @@ class Rest {
 				),
 			),
 		);
+		$pairs  = array(
+			'type'     => 'array',
+			'required' => true,
+			'maxItems' => self::BATCH,
+			'items'    => array(
+				'type'                 => 'object',
+				'additionalProperties' => false,
+				'properties'           => array(
+					'keep' => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+					'lose' => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+				),
+			),
+		);
 		$phrase = array(
 			'type'      => 'string',
 			'required'  => true,
@@ -199,6 +220,11 @@ class Rest {
 			'add_links'  => array(
 				'run'   => $run,
 				'posts' => $links,
+			),
+			'duplicates' => array(),
+			'merge'      => array(
+				'run'   => $run,
+				'pairs' => $pairs,
 			),
 			'ignore'     => array(
 				'phrase' => $phrase,
@@ -353,6 +379,33 @@ class Rest {
 	}
 
 	/**
+	 * Tags that differ only in spelling.
+	 *
+	 * @return array
+	 */
+	public function duplicates() {
+		return Duplicates::find();
+	}
+
+	/**
+	 * Merge some tags into others.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function merge( $request ) {
+		$run     = '' !== $request['run'] ? $request['run'] : Backups::new_run();
+		$results = array();
+		foreach ( $request['pairs'] as $pair ) {
+			$results[ $pair['lose'] ] = $this->is_late() ? 'later' : Duplicates::merge( $pair['keep'], $pair['lose'], $run );
+		}
+		return array(
+			'run'     => $run,
+			'results' => (object) $results,
+		);
+	}
+
+	/**
 	 * Leave a phrase alone, or stop doing so.
 	 *
 	 * @param \WP_REST_Request $request Request.
@@ -373,6 +426,7 @@ class Rest {
 			$user   = get_userdata( (int) $run['user_id'] );
 			$runs[] = array(
 				'run'      => $run['run'],
+				'merge'    => Duplicates::KIND === $run['kind'],
 				'date'     => get_date_from_gmt( $run['created'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ),
 				'user'     => $user ? $user->display_name : '',
 				'items'    => (int) $run['items'],
@@ -395,7 +449,13 @@ class Rest {
 		foreach ( Backups::rows( $request['run'] ) as $row ) {
 			$title = '';
 			$edit  = '';
-			if ( 'term' === $row['kind'] ) {
+			if ( Duplicates::KIND === $row['kind'] ) {
+				$old = Backups::row( (int) $row['id'] )['old'] ?? array();
+				if ( $old ) {
+					/* translators: 1: name of a tag, 2: name of the tag it was merged into */
+					$title = wp_specialchars_decode( wp_strip_all_tags( sprintf( __( '«%1$s» merged into «%2$s»', 'seofa' ), $old['name'], $old['into_name'] ) ), ENT_QUOTES );
+				}
+			} elseif ( 'term' === $row['kind'] ) {
 				$term = get_term( (int) $row['post_id'] );
 				if ( $term instanceof \WP_Term ) {
 					$title = Term_Content::title( $term );

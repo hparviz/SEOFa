@@ -32,7 +32,8 @@
 		already: __( 'Already restored', 'seofa' ),
 		gone: __( 'It no longer exists', 'seofa' ),
 		denied: __( 'You may not edit this', 'seofa' ),
-		twin: __( 'Another category or tag already has this name: merge them first', 'seofa' ),
+		twin: __( 'Another category or tag already has this name: merge them first (for tags, under «Duplicate tags»)', 'seofa' ),
+		differs: __( 'The names are no longer alike', 'seofa' ),
 		locked: __( 'Someone is editing this post now', 'seofa' ),
 		changed: __( 'Edited after the correction', 'seofa' ),
 		unsafe: __( 'Skipped for safety: open it in the editor', 'seofa' ),
@@ -948,12 +949,165 @@
 		} );
 	}
 
+	/* ------------------------------------------------------------------ Duplicate tags */
+
+	function duplicates( log ) {
+		request( 'duplicates' ).then( function ( found ) {
+			show( app, mergeReport( log ), duplicatesCard( found ) );
+		} ).catch( function ( e ) {
+			show( app, mergeReport( log ), el( 'section', { className: 'seofa-card' }, el( 'p', { className: 'seofa-bad', role: 'alert' }, errorText( e ) ) ) );
+		} );
+	}
+
+	function duplicatesCard( found ) {
+		var groups = found.groups;
+		var extra = 0;
+		groups.forEach( function ( group ) {
+			group.keep = group.terms[ 0 ].id;
+			group.on = false;
+			extra += group.terms.length - 1;
+		} );
+		function chosenGroups() {
+			return groups.filter( function ( group ) {
+				return group.on;
+			} );
+		}
+		var merge = button( '', function () {
+			var pairs = [];
+			chosenGroups().forEach( function ( group ) {
+				group.terms.forEach( function ( term ) {
+					if ( term.id !== group.keep ) {
+						pairs.push( { keep: group.keep, lose: term.id, term: term } );
+					}
+				} );
+			} );
+			/* translators: %s: number of tags */
+			if ( window.confirm( sprintf( __( 'Merge %s tags into the ones you keep, and delete them? Their posts and addresses go to the tag you keep. A backup is stored first, and you can undo this.', 'seofa' ), number( pairs.length ) ) ) ) {
+				mergeTags( pairs );
+			}
+		}, true );
+		var all = el( 'input', { type: 'checkbox', onchange: function () {
+			var on = this.checked;
+			groups.forEach( function ( group ) {
+				group.on = on;
+				if ( group.box ) {
+					group.box.checked = on;
+				}
+			} );
+			count();
+		} } );
+		function count() {
+			var n = chosenGroups().length;
+			/* translators: %s: number of groups */
+			merge.textContent = sprintf( __( 'Merge the chosen groups (%s)', 'seofa' ), number( n ) );
+			merge.disabled = ! n;
+			all.checked = n > 0 && n === groups.length;
+			all.indeterminate = n > 0 && n < groups.length;
+		}
+		count();
+		return el( 'section', { className: 'seofa-card' },
+			head( 'dashicons-tag', __( 'Duplicate tags', 'seofa' ), __( 'Tags that differ only in spelling have two half-empty pages in Google in place of one good page. Choose the tag to keep in each group; the posts and the addresses of the others go to it. Nothing changes until you click «Merge».', 'seofa' ) ),
+			el( 'div', { className: 'seofa-stats' },
+				el( 'div', {}, el( 'strong', {}, number( found.checked ) ), __( 'tags checked', 'seofa' ) ),
+				el( 'div', {}, el( 'strong', {}, number( groups.length ) ), __( 'groups of duplicates', 'seofa' ) ),
+				el( 'div', {}, el( 'strong', {}, number( extra ) ), __( 'tags that can go', 'seofa' ) )
+			),
+			groups.length ? el( 'div', {},
+				el( 'p', {}, el( 'label', {}, all, ' ', __( 'Choose all groups', 'seofa' ) ) ),
+				table( [ '', __( 'Tag to keep', 'seofa' ) ], groups, function ( group ) {
+					return duplicateRow( group, count );
+				} ),
+				el( 'div', { className: 'seofa-row seofa-sticky' }, merge )
+			) : el( 'p', {}, __( 'No tags that differ only in spelling were found.', 'seofa' ) )
+		);
+	}
+
+	function duplicateRow( group, changed ) {
+		group.box = el( 'input', { type: 'checkbox', checked: group.on, onchange: function () {
+			group.on = this.checked;
+			changed();
+		} } );
+		/* translators: %s: name of a tag */
+		group.box.setAttribute( 'aria-label', sprintf( __( 'Merge the group of «%s»', 'seofa' ), group.terms[ 0 ].name ) );
+		var cell = el( 'td', { role: 'radiogroup', 'aria-label': __( 'Tag to keep', 'seofa' ) } );
+		group.terms.forEach( function ( term ) {
+			cell.appendChild( el( 'div', { className: 'seofa-choice' },
+				el( 'label', {},
+					el( 'input', { type: 'radio', name: 'seofa-keep-' + group.terms[ 0 ].id, checked: term.id === group.keep, onchange: function () {
+						group.keep = term.id;
+					} } ), ' ', el( 'bdi', {}, term.name )
+				),
+				el( 'small', {},
+					/* translators: %s: number of posts or products */
+					sprintf( __( 'used: %s', 'seofa' ), number( term.count ) ),
+					term.text ? ' · ' + __( 'has a description', 'seofa' ) : null,
+					' · ', el( 'a', { href: term.url || term.edit, target: '_blank', rel: 'noopener' }, el( 'bdi', {}, term.slug ) )
+				)
+			) );
+		} );
+		cell.appendChild( el( 'small', {}, group.type ) );
+		return el( 'tr', {}, el( 'td', { className: 'seofa-pick' }, group.box ), cell );
+	}
+
+	function mergeReport( log ) {
+		if ( ! log ) {
+			return null;
+		}
+		var node = el( 'section', { className: 'seofa-card', role: 'status' },
+			head( 'dashicons-yes-alt',
+				/* translators: %s: number of tags */
+				sprintf( __( '%s tags were merged', 'seofa' ), number( log.done ) ),
+				__( 'The old addresses now lead to the tags you kept. If you use a cache plugin, clear the cache now.', 'seofa' ) ),
+			log.error && el( 'p', { className: 'seofa-bad' }, log.error ),
+			log.done ? el( 'p', {}, el( 'a', { className: 'button', href: config.backups }, __( 'Backups and restore', 'seofa' ) ) ) : null
+		);
+		if ( log.problems.length ) {
+			node.appendChild( el( 'h3', {}, __( 'Not merged', 'seofa' ) ) );
+			node.appendChild( table( [ __( 'Title', 'seofa' ), __( 'Reason', 'seofa' ) ], log.problems, function ( p ) {
+				return el( 'tr', {}, el( 'td', {}, p[ 0 ].name ), el( 'td', {}, p[ 1 ] ) );
+			} ) );
+		}
+		return node;
+	}
+
+	function mergeTags( pairs ) {
+		var bar = progressBar( __( 'Merging the tags… Keep this page open.', 'seofa' ) );
+		var log = { done: 0, problems: [] };
+		var run = '';
+		show( app, el( 'section', { className: 'seofa-card' }, bar.node ) );
+		window.scrollTo( 0, 0 );
+		var job = inGroups( pairs, config.batch, function ( group ) {
+			// Not tried again: when the answer is lost, the tags may have been merged.
+			return request( 'merge', { run: run, pairs: group.map( function ( pair ) {
+				return { keep: pair.keep, lose: pair.lose };
+			} ) }, true ).then( function ( answer ) {
+				run = answer.run;
+				group.forEach( function ( pair ) {
+					var result = answer.results[ pair.lose ];
+					if ( result === 'later' ) {
+						pairs.push( pair );
+					} else if ( result === 'done' ) {
+						log.done++;
+					} else {
+						log.problems.push( [ pair.term, RESULTS[ result ] || RESULTS.failed ] );
+					}
+				} );
+			} );
+		}, bar.update );
+		bar.onStop( job.stop );
+		job.promise.catch( function ( e ) {
+			log.error = errorText( e );
+		} ).then( function () {
+			duplicates( log );
+		} );
+	}
+
 	/* ------------------------------------------------------------------ Backups */
 
 	function backups( message ) {
 		request( 'runs' ).then( function ( runs ) {
 			var card = el( 'section', { className: 'seofa-card' },
-				head( 'dashicons-backup', __( 'Backups and restore', 'seofa' ), __( 'Each time you correct texts from the site check or add internal links, the old texts are stored here.', 'seofa' ) ),
+				head( 'dashicons-backup', __( 'Backups and restore', 'seofa' ), __( 'Each time you correct texts from the site check, add internal links or merge tags, the old state is stored here.', 'seofa' ) ),
 				message && el( 'p', { role: 'status' }, el( 'strong', {}, message ) )
 			);
 			if ( ! runs.length ) {
@@ -971,14 +1125,17 @@
 		return el( 'tr', {},
 			el( 'td', {}, run.date, el( 'small', {}, run.user ) ),
 			el( 'td', {},
-				/* translators: 1: number of times, 2: number of posts and categories */
-				sprintf( __( '%1$s in %2$s items', 'seofa' ), number( run.changes ), number( run.items ) ),
+				run.merge ?
+					/* translators: %s: number of tags */
+					sprintf( __( '%s tags merged', 'seofa' ), number( run.items ) ) :
+					/* translators: 1: number of times, 2: number of posts and categories */
+					sprintf( __( '%1$s in %2$s items', 'seofa' ), number( run.changes ), number( run.items ) ),
 				/* translators: %s: number of posts */
 				run.restored ? el( 'small', {}, sprintf( __( '%s restored', 'seofa' ), number( run.restored ) ) ) : null ),
 			el( 'td', {}, run.size ),
 			el( 'td', { className: 'seofa-end' },
 				run.restored < run.items ? button( __( 'Restore', 'seofa' ), function () {
-					if ( window.confirm( __( 'Put the old texts of this run back? Those that were edited after the correction are left as they are.', 'seofa' ) ) ) {
+					if ( window.confirm( run.merge ? __( 'Undo this merge? The tags come back with their addresses and their posts.', 'seofa' ) : __( 'Put the old texts of this run back? Those that were edited after the correction are left as they are.', 'seofa' ) ) ) {
 						restoreRun( run );
 					}
 				}, true ) : null, ' ',
@@ -1047,6 +1204,10 @@
 						action.disabled = true;
 						request( 'restore', { ids: [ row.id ], force: force } ).then( function ( answer ) {
 							var result = answer[ row.id ];
+							if ( result === 'later' ) {
+								again( force );
+								return;
+							}
 							action.disabled = false;
 							if ( result === 'changed' && window.confirm( __( 'It was edited after the correction. Put the old text back anyway? The present text is stored as a new backup first.', 'seofa' ) ) ) {
 								again( true );
@@ -1079,6 +1240,8 @@
 		backups();
 	} else if ( app.getAttribute( 'data-tab' ) === 'links' ) {
 		linksStart();
+	} else if ( app.getAttribute( 'data-tab' ) === 'duplicates' ) {
+		duplicates();
 	} else {
 		start();
 	}
