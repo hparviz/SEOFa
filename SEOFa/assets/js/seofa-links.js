@@ -22,8 +22,9 @@
 	var ENOUGH = 10;
 	// «گردنبند نقره» in the names of so many other products is a kind of product, not one of them.
 	var COMMON = 3;
-	// Names of categories that hold the rest, and are ordinary words in a text.
-	var REST = /^(?:سایر|سایر موارد|متفرقه|دیگر|موارد دیگر|عمومی|همه|جدید|ویژه|محصولات)$/;
+	// Names of categories that are ordinary words in a text: those that hold the rest, and adjectives, as in
+	// «خدمات درمانی» and «دوره‌های آموزشی».
+	var REST = /^(?:سایر|سایر موارد|متفرقه|دیگر|موارد دیگر|عمومی|همه|جدید|ویژه|محصولات|دسته[\s\u200c]?بندی نشده|خدماتی|آموزشی|درمانی|پزشکی|فرهنگی|اجتماعی|اقتصادی|سیاسی|علمی|صنعتی|تجاری|هنری|ورزشی|مذهبی|تاریخی|خبری|شخصی|اداری|مالی|حقوقی|کاربردی|تخصصی|فنی|تفریحی)$/;
 
 	var TOKEN = /<!--[\s\S]*?-->|<\/?([a-z][a-z0-9-]*)(?:"[^"]*"|'[^']*'|[^>"'])*>|\[(\/?)([a-z_][\w-]*)(?:"[^"]*"|'[^']*'|[^\]"'])*\]/gi;
 	var BLOCK = /^<!--\s+(\/)?wp:([a-z][a-z0-9_/-]*)[\s\S]*?(\/)?-->$/;
