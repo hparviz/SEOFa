@@ -194,6 +194,7 @@ final class Links {
 				'edit'    => current_user_can( 'edit_post', $post->ID ) ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
 				'url'     => (string) get_permalink( $post ),
 				'phrases' => $seo[ $post->ID ]['phrases'],
+				'product' => 'product' === $post->post_type,
 				'skip'    => $seo[ $post->ID ]['noindex'] || in_array( $post->ID, $system, true ) || self::is_template( $type ) || ( ! $seo[ $post->ID ]['phrases'] && self::is_tool( $post->post_content ) ),
 			);
 		}

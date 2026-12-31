@@ -66,7 +66,7 @@
 		'گسترده|وسیع|لوکس|روان|اقتصادی|سالم|تازه|شیک|محبوب|معتبر|مدرن|پیشرفته|متنوع|خلوت|شلوغ|خوشمزه|شیرین|' +
 		'بلند|گرم|سرد|نرم|محکم|نازک|ضخیم|باریک|پهن|تیره|طبیعی|خاص|آرام|قدرتمند|مؤثر|موثر|مفید|هوشمند|ارزشمند|رسمی|' +
 		'روشن|منظم|پایین|بالا|موفق|امن|ایمن|خوب|جذاب|حرفه‌ای|کاربردی|واضح|مقاوم|بادوام|پرکاربرد|مطلوب|متفاوت|' +
-		'مرغوب|دلنشین|آگاهانه|صرفه|کیفیت|شدید|وخیم|خطرناک|رایج|شایع|جدی|جزئی|سفت|شکننده|حساس|زود|دیر|غلیظ|پررنگ|کمرنگ|فعال|دشوار|دسترس|پایدار|برجسته|درخشان|نمایان|ملایم|پائین|پیشرو';
+		'مرغوب|دلنشین|آگاهانه|صرفه|کیفیت|شدید|وخیم|خطرناک|رایج|شایع|جدی|جزئی|سفت|شکننده|حساس|زود|دیر|غلیظ|پررنگ|کمرنگ|فعال|دشوار|دسترس|پایدار|برجسته|درخشان|نمایان|ملایم|پائین|پیشرو|ارزنده';
 
 	// Names of Latin letters. Two of them after «ای» spell an abbreviation: «ویژه ای سی یو» is «ویژه ICU».
 	// One is not enough: «وسیله ای بی نظیر», «دوره ای سی روزه».
@@ -259,6 +259,15 @@
 				return [ { start: at, end: at, text: ' ' } ];
 			},
 		},
+		{
+			rule: 'punct',
+			// «کریستال:سواروسکی». Shown, not sure: it may be written so on purpose.
+			look: true,
+			re: new RegExp( '(?<=[' + W + '][' + W + ']:)(?=[' + L + '][' + L + '])', 'g' ),
+			edit: function ( m, at ) {
+				return [ { start: at, end: at, text: ' ' } ];
+			},
+		},
 	];
 
 	var QUOTES = new RegExp( '"([^"]*)"|“([^“”]*)”', 'g' );
@@ -404,15 +413,18 @@
 		while ( ( q = QUOTES.exec( text ) ) ) {
 			var inner = q[ 1 ] !== undefined ? q[ 1 ] : q[ 2 ];
 			// Quotes inside «…» are a second level and stay as they are.
-			var nested = text.lastIndexOf( '«', q.index ) > text.lastIndexOf( '»', q.index );
+			var nested = text.lastIndexOf( '«', q.index ) > text.lastIndexOf( '»', q.index ) ||
+				// The same for “…” inside “…”.
+				( q[ 2 ] !== undefined && q.index > 0 && text.lastIndexOf( '“', q.index - 1 ) > text.lastIndexOf( '”', q.index - 1 ) );
 			// Text that has its own «» inside the quotes would get them twice.
 			if ( ! nested && ! /^\s*«|»\s*$/.test( inner ) && HAS_LETTER.test( inner ) && inner.indexOf( '\n' ) === -1 && ! IN_FORMULA.test( text.slice( Math.max( 0, q.index - 20 ), q.index ) ) ) {
 				var close = q.index + q[ 0 ].length - 1;
 				found.push( {
 					rule: 'quotes',
 					edits: [
-						{ start: q.index, end: q.index + 1, text: '«' },
-						{ start: close, end: close + 1, text: '»' },
+						// «کوبیک », with a space inside the quotes, is not right either.
+						{ start: q.index, end: q.index + 1 + /^[ \u00a0]*/.exec( inner )[ 0 ].length, text: '«' },
+						{ start: close - /[ \u00a0]*$/.exec( inner )[ 0 ].length, end: close + 1, text: '»' },
 					],
 				} );
 			}
