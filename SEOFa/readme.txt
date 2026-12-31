@@ -5,7 +5,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.10.2
+Stable tag: 0.10.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -209,6 +209,10 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 8. Internal links: sentences that can link to another page of your site.
 
 == Changelog ==
+
+= 0.10.3 =
+* Internal links: no links to the HTML blocks and templates of a theme, when you check their texts too.
+* The writing check also removes the space in «“عشق” ،».
 
 = 0.10.2 =
 * The writing check leaves «همراه ای پی» and «شماره ای دی» alone, where «ای» is a part of IP and ID.

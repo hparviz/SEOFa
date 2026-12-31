@@ -53,6 +53,17 @@ update_post_meta( $kept, 'rank_math_focus_keyword', 'فرم سفارش آنلا�
 update_post_meta( $kept, '_yoast_wpseo_focuskw', 'فرم سفارش آنلاین' );
 $nav = $make( 'nav', '<!-- wp:navigation-submenu {"url":"/s"} --><!-- wp:navigation-link {"url":"/deep"} /--><!-- /wp:navigation-submenu -->', array( 'post_type' => 'wp_navigation' ) );
 
+register_post_type(
+	'seofa_block',
+	array(
+		'public'              => true,
+		'exclude_from_search' => true,
+	)
+);
+$block = $make( 'بلوک دسته‌ی ترازو', 'متن', array( 'post_type' => 'seofa_block' ) );
+$old   = get_option( Settings::OPTION );
+update_option( Settings::OPTION, array_merge( Settings::all(), array( 'types' => array( 'post', 'page', 'product', 'seofa_block' ) ) ) );
+
 $all  = array();
 $page = 1;
 do {
@@ -63,6 +74,9 @@ do {
 	}
 	++$page;
 } while ( $part['more'] );
+$check( 'links: not to a block of a theme, but its text can hold links', array( true, true ), array( wp_list_pluck( $all, 'skip', 'id' )[ $block ] ?? null, null !== Links::item( $block ) ) );
+false === $old ? delete_option( Settings::OPTION ) : update_option( Settings::OPTION, $old );
+unregister_post_type( 'seofa_block' );
 $ids = wp_list_pluck( $all, 'id' );
 $has = static function ( $id ) use ( $ids ) {
 	return in_array( $id, $ids, true );
@@ -182,7 +196,7 @@ $check( 'links: on for a site that updates', array( 1, 0 ), array( Settings::def
 require_once ABSPATH . 'wp-admin/includes/user.php';
 wp_delete_user( $writer );
 wp_delete_nav_menu( $menu );
-foreach ( array( $a, $b, $draft, $lock, $nav ) as $id ) {
+foreach ( array( $a, $b, $draft, $lock, $nav, $tool, $kept, $block ) as $id ) {
 	wp_delete_post( $id, true );
 }
 wp_delete_term( $cat, 'category' );

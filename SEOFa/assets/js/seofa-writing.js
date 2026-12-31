@@ -228,7 +228,7 @@
 		{
 			rule: 'punct',
 			// «شرح :متن», «تمام شد .بعد»: the space is on the wrong side of the mark. Not «دات .نت».
-			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+([:.،؛؟!])(?=[' + L + '])(?!نت' + WORD_END + ')', 'g' ),
+			re: new RegExp( '(?<=[' + W + '»”)])[ \\u00a0]+([:.،؛؟!])(?=[' + L + '])(?!نت' + WORD_END + ')', 'g' ),
 			edit: function ( m, at ) {
 				return [ { start: at, end: at + m[ 0 ].length, text: m[ 1 ] + ' ' } ];
 			},
@@ -236,7 +236,7 @@
 		{
 			rule: 'punct',
 			// Spaces between a word and the punctuation mark that follows it.
-			re: new RegExp( '(?<=[' + W + '»)])[ \\u00a0]+(?=[:.،؛؟!](?![' + L + '.\\d]))', 'g' ),
+			re: new RegExp( '(?<=[' + W + '»”)])[ \\u00a0]+(?=[:.،؛؟!](?![' + L + '.\\d]))', 'g' ),
 			edit: function ( m, at ) {
 				return [ { start: at, end: at + m[ 0 ].length, text: '' } ];
 			},

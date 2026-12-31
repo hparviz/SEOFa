@@ -130,6 +130,18 @@ final class Links {
 	}
 
 	/**
+	 * Whether posts of a type are parts of other pages, such as the HTML blocks of a theme: their text can hold
+	 * links, but nobody should be sent to them. Posts, pages and products always are pages: some sites only
+	 * keep them out of the search.
+	 *
+	 * @param \WP_Post_Type|null $type Post type.
+	 * @return bool
+	 */
+	private static function is_template( $type ) {
+		return ! $type || ( ( $type->exclude_from_search || ! $type->publicly_queryable ) && ! in_array( $type->name, Settings::defaults()['types'], true ) );
+	}
+
+	/**
 	 * Whether a page is only a tool of a plugin: «[login-form]», «[payment]». Its title («ورود») is in many
 	 * texts that are about something else. A page with a keyphrase is meant to be found, and does not count.
 	 *
@@ -182,7 +194,7 @@ final class Links {
 				'edit'    => current_user_can( 'edit_post', $post->ID ) ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
 				'url'     => (string) get_permalink( $post ),
 				'phrases' => $seo[ $post->ID ]['phrases'],
-				'skip'    => $seo[ $post->ID ]['noindex'] || in_array( $post->ID, $system, true ) || ( ! $seo[ $post->ID ]['phrases'] && self::is_tool( $post->post_content ) ),
+				'skip'    => $seo[ $post->ID ]['noindex'] || in_array( $post->ID, $system, true ) || self::is_template( $type ) || ( ! $seo[ $post->ID ]['phrases'] && self::is_tool( $post->post_content ) ),
 			);
 		}
 		if ( 1 === $page ) {
