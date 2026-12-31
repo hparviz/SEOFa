@@ -5,7 +5,7 @@ Tags: persian, farsi, seo, search, slug
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.11.0
+Stable tag: 0.11.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -189,7 +189,7 @@ Not on its own, unless you turn on «Correct the sure mistakes when a post is sa
 
 = Can I undo a correction? =
 
-Yes. Corrections made on the "Check and fix the site" page links added on the "Internal links" page and merged tags are undone under "Backups and restore". Corrections made in an editor are undone with the editor's Undo or the post's revisions. The backups hold only the texts that SEOfa changes, so keep a normal backup of your site too.
+Yes. Corrections made on the "Check and fix the site" page, links added on the "Internal links" page and merged tags are undone under "Backups and restore". Corrections made in an editor are undone with the editor's Undo or the post's revisions. The backups hold only the texts that SEOfa changes, so keep a normal backup of your site too.
 
 = Will my existing URLs change? =
 
@@ -223,6 +223,10 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 8. Internal links: sentences that can link to another page of your site.
 
 == Changelog ==
+
+= 0.11.1 =
+* Internal links in shops: words that are in the names of many products, such as «گردنبند نقره», no longer lead to one of those products, only to their category. No links to a category named «سایر».
+* The writing check also finds «کریستال:سواروسکی» and «ارزنده تر», removes the space in “کوبیک ”, and leaves quotes inside other quotes alone.
 
 = 0.11.0 =
 * New «Duplicate tags» tab: finds tags that differ only in spelling, such as «دستبند نقره» and «دست بند نقره», merges the groups you choose, and sends the old addresses to the tag you keep. You can undo a merge under «Backups and restore».

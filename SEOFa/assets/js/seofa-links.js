@@ -1,7 +1,7 @@
 /**
  * SEOfa — finds places for internal links.
  *
- * A target is a published page or category: { id, title, url, phrases, skip }. Where the text of another
+ * A target is a published page or category: { id, title, url, phrases, skip, product }. Where the text of another
  * page has one of its phrases, in any Persian spelling (seofa-matcher.js), that place can link to it.
  *
  * find( html, targets, own, links ) → [ { target, start, end, text, before, after } ], at most one for a target,
@@ -20,6 +20,10 @@
 	var PER_PAGE = 3;
 	var PER_TARGET = 5;
 	var ENOUGH = 10;
+	// «گردنبند نقره» in the names of so many other products is a kind of product, not one of them.
+	var COMMON = 3;
+	// Names of categories that hold the rest, and are ordinary words in a text.
+	var REST = /^(?:سایر|سایر موارد|متفرقه|دیگر|موارد دیگر|عمومی|همه|جدید|ویژه|محصولات)$/;
 
 	var TOKEN = /<!--[\s\S]*?-->|<\/?([a-z][a-z0-9-]*)(?:"[^"]*"|'[^']*'|[^>"'])*>|\[(\/?)([a-z_][\w-]*)(?:"[^"]*"|'[^']*'|[^\]"'])*\]/gi;
 	var BLOCK = /^<!--\s+(\/)?wp:([a-z][a-z0-9_/-]*)[\s\S]*?(\/)?-->$/;
@@ -95,7 +99,7 @@
 			var seen = {};
 			var words = String( target.title || '' ).trim().split( /\s+/ );
 			// The name of a category can be one word; the title of a page must say more than that.
-			var title = /^t/.test( target.id ) || ( words.length > 1 && words.length < 7 ) ? [ target.title ] : [];
+			var title = /^t/.test( target.id ) ? ( REST.test( M.normalize( words.join( ' ' ) ) ) ? [] : [ target.title ] ) : words.length > 1 && words.length < 7 ? [ target.title ] : [];
 			// A keyphrase of one word must be in the title: «تست» or «خرید», typed only to fill the field, is in every text.
 			var name = compact( target.title );
 			var given = ( target.phrases || [] ).filter( function ( p ) {
@@ -119,6 +123,24 @@
 			} );
 		}
 		return target.found;
+	}
+
+	/** Whether a phrase of a product is in the names of several others: no reason to link to this one. */
+	function isCommon( p, target, targets ) {
+		if ( ! target.product ) {
+			return false;
+		}
+		if ( p.common === undefined ) {
+			var n = 0;
+			p.common = targets.some( function ( other ) {
+				if ( other.product && other.id !== target.id ) {
+					other.name = other.name || compact( other.title );
+					n += other.name.indexOf( p.key ) === -1 ? 0 : 1;
+				}
+				return n >= COMMON;
+			} );
+		}
+		return p.common;
 	}
 
 	var EDGE = /<\/?(?:p|h[1-6]|li|ul|ol|div|td|tr|table|blockquote|section|figure|br|hr)\b[^>]*>|\n\s*\n/i;
@@ -152,7 +174,7 @@
 		function search( target, isTaken ) {
 			phrases( target ).forEach( function ( p ) {
 				// Most phrases are not in the text: find that out before the slow search.
-				if ( ( mine[ p.key ] && ! isTaken ) || ( p.word.length > 2 && ! triples[ p.word.substr( 0, 3 ) ] ) || small.indexOf( p.word ) === -1 ) {
+				if ( ( ! isTaken && ( mine[ p.key ] || isCommon( p, target, targets ) ) ) || ( p.word.length > 2 && ! triples[ p.word.substr( 0, 3 ) ] ) || small.indexOf( p.word ) === -1 ) {
 					return;
 				}
 				var re = M.buildRegex( p.text );
