@@ -216,7 +216,7 @@ const bulkFix = ( t ) => Wr.apply( t, Bulk.check( t ).edits );
 	check( place( 'یک انگشتر نقره زیبا', rings ) === '' && place( 'یک انگشتر نقره زیبا', rings.slice( 0, 3 ).map( ( t ) => T( t.id, t.title, t.phrases, { product: true } ) ) ) === 'انگشتر نقره', 'links, a keyphrase in the names of many products leads to none of them' );
 	check( place( 'یک انگشتر نقره زیبا', rings.concat( T( 't5', 'انگشتر نقره' ) ) ) === 'انگشتر نقره', 'links, but to their category' );
 	check( place( 'یک انگشتر نقره زیبا', rings.map( ( t ) => T( t.id, t.title, t.phrases ) ) ) === 'انگشتر نقره', 'links, articles on one subject still have a main page' );
-	check( place( 'با سایر زیورآلات', [ T( 't6', 'سایر' ) ] ) === '', 'links, not to the category «سایر»' );
+	check( place( 'با سایر زیورآلات', [ T( 't6', 'سایر' ) ] ) === '' && place( 'دوره‌های آموزشی ما', [ T( 't7', 'آموزشی' ) ] ) === '' && place( 'آموزش موسیقی', [ T( 't8', 'موسیقی' ) ] ) === 'موسیقی', 'links, not to the categories «سایر» and «آموزشی»' );
 	check( place( 'یک تست ساده', [ T( 2, 'خرید میز', [ 'تست' ] ) ] ) === '' && place( 'یک میز ساده', [ T( 2, 'خرید میز', [ 'میز' ] ) ] ) === 'میز', 'links, a keyphrase of one word must be in the title' );
 	const pair = [ T( 2, 'x', [ 'کفش ورزشی' ] ), T( 3, 'x', [ 'کفش ورزشی مردانه' ] ) ];
 	check( L.find( text, pair, null, { 3: true } ).length === 0 && L.find( text, pair, pair[ 1 ] ).length === 0, 'links, not inside the longer phrase of a page that is linked, or of the page itself' );

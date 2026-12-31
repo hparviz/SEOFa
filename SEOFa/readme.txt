@@ -225,7 +225,7 @@ Yoast SEO compares the keyphrase with the slug in a background worker that SEOfa
 == Changelog ==
 
 = 0.11.1 =
-* Internal links in shops: words that are in the names of many products, such as «گردنبند نقره», no longer lead to one of those products, only to their category. No links to a category named «سایر».
+* Internal links in shops: words that are in the names of many products, such as «گردنبند نقره», no longer lead to one of those products, only to their category. No links to categories whose name is an ordinary word, such as «سایر» and «آموزشی».
 * The writing check also finds «کریستال:سواروسکی» and «ارزنده تر», removes the space in “کوبیک ”, and leaves quotes inside other quotes alone.
 
 = 0.11.0 =
