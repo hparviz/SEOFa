@@ -20,6 +20,7 @@ $seofa_uninstall_site = static function () {
 	}
 	delete_option( 'seofa_settings' );
 	delete_option( 'seofa_db_version' );
+	delete_option( 'seofa_merged_terms' );
 	delete_option( 'seofa_searches_db_version' );
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'seofa_backups' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- removes the plugin's own table.
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'seofa_searches' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- removes the plugin's own table.

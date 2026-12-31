@@ -27,6 +27,25 @@ foreach ( $fixture['cases'] as $case ) {
 	}
 }
 
+$spellings = array(
+	array( true, "دستبند\u{200C}نقره", 'دست بند نقره' ),
+	array( true, 'گلابي', ' گلابی ' ),
+	array( true, 'سایز ۶', 'سایز6' ),
+	array( true, 'MY CU BIC', 'mycubic' ),
+	array( true, "طلا\u{00A0}سفید", 'طــلا سفید' ),
+	array( false, 'سایز 6 5', 'سایز 65' ),
+	array( false, 'C++', 'C' ),
+	array( false, 'دستبند نقره', 'دستبندهای نقره' ),
+	array( false, 'آرد', 'ارد' ),
+);
+foreach ( $spellings as list( $want, $a, $b ) ) {
+	++$total;
+	if ( ( Normalizer::spelling_key( $a ) === Normalizer::spelling_key( $b ) ) !== $want ) {
+		++$failed;
+		echo 'FAIL spelling_key(' . json_encode( array( $a, $b ), JSON_UNESCAPED_UNICODE ) . ")\n";
+	}
+}
+
 $search = json_decode( (string) file_get_contents( __DIR__ . '/../fixtures/search.json' ), true );
 foreach ( $search['cases'] as $case ) {
 	++$total;

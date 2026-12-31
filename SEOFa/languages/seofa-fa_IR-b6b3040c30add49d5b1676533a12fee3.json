@@ -25,6 +25,12 @@
 			"%s restored": [
 				"%s مورد بازگردانی شده"
 			],
+			"%s tags merged": [
+				"%s برچسب ادغام‌شده"
+			],
+			"%s tags were merged": [
+				"%s برچسب ادغام شد"
+			],
 			"A visitor who has read one of these has nowhere to go next. Add a link to a related page where it fits.": [
 				"کسی که یکی از این‌ها را خوانده راهی به صفحه‌ی بعدی ندارد. هر جا مناسب است به یک صفحه‌ی مرتبط لینک بدهید."
 			],
@@ -43,8 +49,8 @@
 			"Alternative text": [
 				"متن جایگزین"
 			],
-			"Another category or tag already has this name: merge them first": [
-				"دسته یا برچسب دیگری همین نام را دارد؛ اول آن دو را یکی کنید"
+			"Another category or tag already has this name: merge them first (for tags, under «Duplicate tags»)": [
+				"دسته یا برچسب دیگری همین نام را دارد: اول آن‌ها را ادغام کنید (برچسب‌ها در زبانهٔ «برچسب‌های تکراری»)"
 			],
 			"Arabic letters «ي» or «ك»": [
 				"حرف عربی «ي» یا «ك»"
@@ -63,6 +69,9 @@
 			],
 			"Checking…": [
 				"در حال بررسی…"
+			],
+			"Choose all groups": [
+				"انتخاب همهٔ گروه‌ها"
 			],
 			"Choose the sentences where a link helps the reader. Pages with the fewest links come first, and only a few links are suggested on each page.": [
 				"جمله‌هایی را انتخاب کنید که لینک در آن‌ها به خواننده کمک می‌کند. صفحه‌هایی که کمترین لینک را گرفته‌اند اول می‌آیند و برای هر صفحه فقط چند لینک پیشنهاد می‌شود."
@@ -97,8 +106,11 @@
 			"Draft": [
 				"پیش‌نویس"
 			],
-			"Each time you correct texts from the site check or add internal links, the old texts are stored here.": [
-				"هر بار که از بررسی سایت متنی را اصلاح کنید یا لینک داخلی اضافه کنید، متن‌های قبلی اینجا نگه داشته می‌شوند."
+			"Duplicate tags": [
+				"برچسب‌های تکراری"
+			],
+			"Each time you correct texts from the site check, add internal links or merge tags, the old state is stored here.": [
+				"هر بار که متن‌ها را از بررسی سایت اصلاح کنید، لینک داخلی اضافه کنید یا برچسب‌ها را ادغام کنید، وضعیت قبلی اینجا ذخیره می‌شود."
 			],
 			"Edited after the correction": [
 				"بعد از اصلاح ویرایش شده است"
@@ -163,6 +175,18 @@
 			"Look through the corrections that need a look, and click «Ignore» for one that is wrong on your site.": [
 				"اصلاح‌هایی را که نیاز به نگاه دارند مرور کنید و برای موردی که در سایت شما درست نیست «نادیده بگیر» را بزنید."
 			],
+			"Merge %s tags into the ones you keep, and delete them? Their posts and addresses go to the tag you keep. A backup is stored first, and you can undo this.": [
+				"%s برچسب در برچسب‌های اصلی ادغام و حذف شوند؟ نوشته‌ها و آدرس‌هایشان به برچسب اصلی می‌رسد. اول پشتیبان ذخیره می‌شود و می‌توانید ادغام را برگردانید."
+			],
+			"Merge the chosen groups (%s)": [
+				"ادغام گروه‌های انتخاب‌شده (%s)"
+			],
+			"Merge the group of «%s»": [
+				"ادغام گروه «%s»"
+			],
+			"Merging the tags… Keep this page open.": [
+				"در حال ادغام برچسب‌ها… این صفحه را باز نگه دارید."
+			],
 			"Need a look (%s different)": [
 				"نیاز به نگاه (%s مورد متفاوت)"
 			],
@@ -181,11 +205,17 @@
 			"No places for new links were found. SEOfa looks for the focus keyphrases and titles of your pages in the texts of the others; more focus keyphrases give more suggestions.": [
 				"جایی برای لینک تازه پیدا نشد. سئوفا عبارت‌های کلیدی و عنوان صفحه‌های شما را در متن صفحه‌های دیگر جستجو می‌کند؛ هر چه عبارت کلیدی بیشتری وارد کرده باشید، پیشنهاد بیشتری می‌گیرید."
 			],
+			"No tags that differ only in spelling were found.": [
+				"برچسبی که فقط در املا فرق داشته باشد پیدا نشد."
+			],
 			"Not added": [
 				"اضافه نشد"
 			],
 			"Not corrected": [
 				"اصلاح نشد"
+			],
+			"Not merged": [
+				"ادغام نشد"
 			],
 			"Nothing to change": [
 				"چیزی برای تغییر نبود"
@@ -277,8 +307,20 @@
 			"Sure (%s different)": [
 				"مطمئن (%s مورد متفاوت)"
 			],
+			"Tag to keep": [
+				"برچسبی که می‌ماند"
+			],
+			"Tags that differ only in spelling have two half-empty pages in Google in place of one good page. Choose the tag to keep in each group; the posts and the addresses of the others go to it. Nothing changes until you click «Merge».": [
+				"برچسب‌هایی که فقط در املا فرق دارند، به جای یک صفحهٔ خوب، دو صفحهٔ نیمه‌خالی در گوگل دارند. در هر گروه برچسبی را که می‌ماند انتخاب کنید؛ نوشته‌ها و آدرس‌های بقیه به آن می‌رسد. تا «ادغام» را نزنید چیزی تغییر نمی‌کند."
+			],
 			"The backup was deleted.": [
 				"نسخه‌ی پشتیبان حذف شد."
+			],
+			"The names are no longer alike": [
+				"نام‌ها دیگر شبیه هم نیستند"
+			],
+			"The old addresses now lead to the tags you kept. If you use a cache plugin, clear the cache now.": [
+				"آدرس‌های قبلی حالا به برچسب‌های اصلی می‌رسند. اگر افزونهٔ کش دارید، الان کش را پاک کنید."
 			],
 			"The old texts are in the backups. If you use a cache plugin, clear the cache now.": [
 				"متن‌های قبلی در بخش پشتیبان هستند. اگر افزونه‌ی کش دارید، حالا کش را پاک کنید."
@@ -319,6 +361,9 @@
 			"Title": [
 				"عنوان"
 			],
+			"Undo this merge? The tags come back with their addresses and their posts.": [
+				"این ادغام برگردد؟ برچسب‌ها با آدرس و نوشته‌هایشان برمی‌گردند."
+			],
 			"You may not edit this": [
 				"اجازه‌ی ویرایش این مورد را ندارید"
 			],
@@ -336,6 +381,12 @@
 			],
 			"checked": [
 				"بررسی‌شده"
+			],
+			"groups of duplicates": [
+				"گروه تکراری"
+			],
+			"has a description": [
+				"توضیح دارد"
 			],
 			"linked from %s pages": [
 				"از %s صفحه لینک دارد"
@@ -357,6 +408,15 @@
 			],
 			"sure corrections": [
 				"اصلاح مطمئن"
+			],
+			"tags checked": [
+				"برچسب بررسی‌شده"
+			],
+			"tags that can go": [
+				"برچسب اضافی"
+			],
+			"used: %s": [
+				"استفاده: %s"
 			],
 			"with corrections": [
 				"دارای اصلاح"

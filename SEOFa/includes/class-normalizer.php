@@ -186,6 +186,22 @@ final class Normalizer {
 	}
 
 	/**
+	 * The same for every spelling of a name: Persian letters and Latin digits, no diacritics, lower case, and
+	 * no spaces or ZWNJ except between two digits, so «سایز 6» is «سایز6» but «6 5» is not «65».
+	 *
+	 * @param string $name Name.
+	 * @return string
+	 */
+	public static function spelling_key( $name ) {
+		$key = mb_strtolower( self::normalize( $name ), 'UTF-8' );
+		foreach ( self::DIGITS as $digit => $forms ) {
+			$key = str_replace( $forms, (string) $digit, $key );
+		}
+		$key = (string) preg_replace( '/[\s\x{00A0}\x{200B}-\x{200F}\x{FEFF}]+/u', ' ', $key );
+		return (string) preg_replace( '/(?<![0-9]) | (?![0-9])/', '', $key );
+	}
+
+	/**
 	 * Light stemmer for one search term: drops the plural «ها(ی|یی)» and the ezafe «ی» after a
 	 * vowel, so «ترازوهای» and «ترازوی» also find «ترازو». The stem is matched as a substring,
 	 * so it still finds the plural forms. Short words are kept as they are («تنها»).

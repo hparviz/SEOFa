@@ -101,7 +101,7 @@ class Admin {
 			return;
 		}
 		wp_enqueue_style( 'seofa-admin', SEOFA_URL . 'assets/css/seofa-admin.css', array(), Editor_Analysis::asset_version( 'assets/css/seofa-admin.css' ) );
-		if ( ! in_array( self::tab(), array( 'check', 'links', 'backups' ), true ) ) {
+		if ( ! in_array( self::tab(), array( 'check', 'links', 'duplicates', 'backups' ), true ) ) {
 			return;
 		}
 		Writing::enqueue_engine();
@@ -135,12 +135,13 @@ class Admin {
 	 */
 	private static function tabs() {
 		$tabs = array(
-			'check'    => __( 'Check and fix the site', 'seofa' ),
-			'links'    => __( 'Internal links', 'seofa' ),
-			'backups'  => __( 'Backups and restore', 'seofa' ),
-			'searches' => __( 'Site searches', 'seofa' ),
-			'settings' => __( 'Settings', 'seofa' ),
-			'guide'    => __( 'Guide', 'seofa' ),
+			'check'      => __( 'Check and fix the site', 'seofa' ),
+			'links'      => __( 'Internal links', 'seofa' ),
+			'duplicates' => __( 'Duplicate tags', 'seofa' ),
+			'backups'    => __( 'Backups and restore', 'seofa' ),
+			'searches'   => __( 'Site searches', 'seofa' ),
+			'settings'   => __( 'Settings', 'seofa' ),
+			'guide'      => __( 'Guide', 'seofa' ),
 		);
 		if ( ! Settings::is_on( 'links' ) ) {
 			unset( $tabs['links'] );
@@ -472,6 +473,16 @@ class Admin {
 					__( 'Better keyphrases give better suggestions: a page without a focus keyphrase is only found by its title.', 'seofa' ),
 					__( 'The new links are undone from «Backups and restore», like the corrections.', 'seofa' ),
 					__( 'While you write: the «Internal links (SEOfa)» section of the block editor and the classic editor.', 'seofa' ),
+				),
+			),
+			array(
+				'dashicons-tag',
+				__( 'Duplicate tags', 'seofa' ),
+				array(
+					__( 'Open «Duplicate tags». SEOfa shows the tags that differ only in spelling, such as «دستبند نقره» and «دست بند نقره».', 'seofa' ),
+					__( 'In each group choose the tag to keep, tick the groups that really mean the same, and click «Merge the chosen groups».', 'seofa' ),
+					__( 'The posts and products of the other tags get the tag you kept, and the old addresses lead there (redirect 301) as long as SEOfa is active.', 'seofa' ),
+					__( 'A merge is undone from «Backups and restore»: the tag comes back with its address and its posts.', 'seofa' ),
 				),
 			),
 			array(
