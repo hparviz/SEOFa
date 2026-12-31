@@ -130,13 +130,13 @@ $visit = static function ( $value ) {
 		$got = $status . ' ' . $url;
 		throw new Exception( 'stop' );
 	};
-	add_filter( 'wp_redirect', $stop, 10, 2 );
+	add_filter( 'wp_redirect', $stop, 1, 2 ); // WP-CLI has its own filter at 10, which empties the address.
 	try {
 		( new Duplicates() )->redirect();
 	} catch ( Exception $e ) {
 		unset( $e );
 	}
-	remove_filter( 'wp_redirect', $stop, 10 );
+	remove_filter( 'wp_redirect', $stop, 1 );
 	list( $GLOBALS['wp_query'], $GLOBALS['wp_the_query'] ) = $before; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- as it was.
 	return $got;
 };

@@ -202,8 +202,8 @@ final class Duplicates {
 		$objects = self::objects( $lose );
 		$menus   = array_map( 'intval', wp_get_associated_nav_menu_items( $lose->term_id, 'taxonomy', $taxonomy ) );
 		if ( ! Backups::find( $run, $lose->term_id, self::KIND ) ) {
-			$all  = get_option( Term_Content::YOAST );
-			$old  = array(
+			$all = get_option( Term_Content::YOAST );
+			$old = array(
 				'taxonomy'    => $taxonomy,
 				'name'        => (string) $lose->name,
 				'slug'        => (string) $lose->slug,
